@@ -1,0 +1,83 @@
+"""PDF loading with layout-aware line reconstruction.
+
+Sustainability reports keep most KPIs in tables. Plain text extraction often emits one
+table cell per line, which breaks the link between a row label ("Scope 1 emissions") and
+its numbers. We rebuild *visual* lines by clustering words that share a baseline, so a
+table row comes back as a single line: "Scope 1 (tCO2e) 12,345 11,980 10,876".
+"""
+
+from __future__ import annotations
+
+import io
+import re
+from pathlib import Path
+
+from .lang import detect_language
+from .models import Document, Page
+
+
+def _visual_lines(words: list[tuple], y_tol: float = 3.0) -> list[str]:
+    """Group PyMuPDF words (x0, y0, x1, y1, text, block, line, wno) into visual lines."""
+    if not words:
+        return []
+    items = sorted(words, key=lambda w: ((w[1] + w[3]) / 2, w[0]))
+    lines: list[list[tuple]] = []
+    cur: list[tuple] = []
+    cur_y = None
+    for w in items:
+        yc = (w[1] + w[3]) / 2
+        h = max(w[3] - w[1], 1.0)
+        tol = max(y_tol, 0.45 * h)
+        if cur_y is None or abs(yc - cur_y) <= tol:
+            cur.append(w)
+            cur_y = yc if cur_y is None else (cur_y * (len(cur) - 1) + yc) / len(cur)
+        else:
+            lines.append(cur)
+            cur, cur_y = [w], yc
+    if cur:
+        lines.append(cur)
+    out = []
+    for ln in lines:
+        ln.sort(key=lambda w: w[0])
+        parts = [ln[0][4]]
+        for prev, w in zip(ln, ln[1:], strict=False):
+            gap = w[0] - prev[2]
+            # a wide horizontal gap usually means a new table column
+            parts.append(" | " if gap > 18 else " ")
+            parts.append(w[4])
+        out.append(re.sub(r"\s+", " ", "".join(parts)).strip())
+    return [x for x in out if x]
+
+
+def load_pdf(source: str | Path | bytes, name: str | None = None, max_pages: int | None = None) -> Document:
+    import fitz  # PyMuPDF
+
+    if isinstance(source, (bytes, bytearray)):
+        doc = fitz.open(stream=io.BytesIO(source), filetype="pdf")
+        name = name or "uploaded.pdf"
+    else:
+        path = Path(source)
+        doc = fitz.open(path)
+        name = name or path.name
+    pages = []
+    try:
+        for i, page in enumerate(doc):
+            if max_pages is not None and i >= max_pages:
+                break
+            words = page.get_text("words")
+            lines = _visual_lines(words)
+            pages.append(Page(number=i + 1, text="\n".join(lines), lines=lines))
+    finally:
+        doc.close()
+    lang = detect_language(" ".join(p.text for p in pages[:40]))
+    return Document(name=name, language=lang, pages=pages)
+
+
+def document_from_text(text: str, name: str = "text", language: str | None = None) -> Document:
+    """Build a Document from plain text; form feeds (\\f) separate pages."""
+    chunks = text.split("\f")
+    pages = []
+    for i, chunk in enumerate(chunks):
+        lines = [ln.strip() for ln in chunk.splitlines() if ln.strip()]
+        pages.append(Page(number=i + 1, text="\n".join(lines), lines=lines))
+    return Document(name=name, language=language or detect_language(text), pages=pages)

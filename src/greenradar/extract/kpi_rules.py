@@ -1,0 +1,260 @@
+"""Deterministic (rule-based) KPI extractor for TR/EN sustainability reports.
+
+Pipeline per visual line:
+  1. match a metric label (bilingual regexes) and reject lines that describe intensities,
+     targets or reductions rather than absolute values;
+  2. tokenise the remainder into numeric cells (placeholders like "-" or "n/a" keep their
+     column position);
+  3. map cells to years using the nearest table header above the row;
+  4. resolve the unit from the row, the header, the caption or a table scale word.
+
+It is deliberately transparent: every KPI carries the page, the raw line and a confidence.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import Counter
+from dataclasses import dataclass
+
+from ..models import CANONICAL_UNIT, KPI, Document, Metric
+from .numbers import YEAR_RE, find_unit, parse_number, scale_word_multiplier
+
+_S = r"[\s\-–:]*"
+
+LABELS: list[tuple[Metric, re.Pattern[str]]] = [
+    (Metric.SCOPE2_LOCATION, re.compile(rf"(scope|kapsam){_S}2\b.*?(location|lokasyon|konum)|(location|lokasyon|konum)[\s\-]*(based|bazl[ıi]|esasl[ıi]).*?(scope|kapsam){_S}2\b", re.I)),
+    (Metric.SCOPE2_MARKET, re.compile(rf"(scope|kapsam){_S}2\b.*?(market|piyasa|pazar)|(market|piyasa|pazar)[\s\-]*(based|bazl[ıi]|esasl[ıi]).*?(scope|kapsam){_S}2\b", re.I)),
+    (Metric.SCOPE1, re.compile(rf"(scope|kapsam){_S}1\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*2)|\bdirect\s+(ghg\s+)?emissions|doğrudan\s+(sera\s+gaz[ıi]\s+)?emisyon", re.I)),
+    (Metric.SCOPE2, re.compile(rf"(scope|kapsam){_S}2\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*3)|energy\s+indirect\s+(ghg\s+)?emissions|enerji\s+(kaynakl[ıi]\s+)?dolayl[ıi]", re.I)),
+    (Metric.SCOPE3, re.compile(rf"(scope|kapsam){_S}3\b|other\s+indirect\s+(ghg\s+)?emissions|diğer\s+dolayl[ıi]", re.I)),
+    (Metric.TOTAL_GHG, re.compile(r"total\s+(ghg|greenhouse\s+gas|carbon|co2e?)\s+emissions|toplam\s+(sera\s+gaz[ıi]|karbon|ghg|sg)\s+emisyon|(scope|kapsam)\s*1\s*(\+|&|and|ve|,)\s*2\s*(\+|&|and|ve|,)\s*3", re.I)),
+    (Metric.RENEWABLE_SHARE, re.compile(r"(renewable|yenilenebilir).*?(share|ratio|percentage|proportion|%|oran|pay)|(share|percentage|proportion|oran[ıi]|pay[ıi])\s+(of\s+)?(renewable|yenilenebilir)", re.I)),
+    (Metric.ENERGY, re.compile(r"total\s+energy\s+(consumption|use|consumed)|energy\s+consumption\s+(total|within\s+the\s+organi[sz]ation)|toplam\s+enerji\s+(tüketimi|kullan[ıi]m[ıi])|^energy\s+consumption\b|^enerji\s+tüketimi\b", re.I)),
+    (Metric.WATER_WITHDRAWAL, re.compile(r"(total\s+)?water\s+withdra(wal|wn)|su\s+çekimi|çekilen\s+(toplam\s+)?su", re.I)),
+    (Metric.WATER_CONSUMPTION, re.compile(r"(total\s+)?water\s+consum(ption|ed)|(toplam\s+)?su\s+tüketimi", re.I)),
+    (Metric.WASTE, re.compile(r"total\s+(amount\s+of\s+)?waste(\s+generated)?|waste\s+generated|toplam\s+atık|atık\s+miktar[ıi]|oluşan\s+atık", re.I)),
+]
+
+# Lines that mention a metric but are not an absolute value of it.
+REJECT = re.compile(
+    r"intensity|yoğunlu|per\s+(unit|employee|tonne|ton|revenue|m|million|\$|€)|/\s*(revenue|ciro|ton|tonne|unit)|"
+    r"reduction|azalt|target|hedef|goal|amaç|avoided|önlenen|biogenic|biyojenik|"
+    r"\bchange\b|değişim|compared|kıyasla|vs\.?\s|increase|decrease|artış|düşüş|"
+    r"\bcategory\b(?!.*total)|kategori\s*\d|\bcat\.?\s*\d|"
+    r"\brecycl|geri\s+dönüş|hazardous(?!.*total)|tehlikeli|offset|dengeleme",
+    re.I,
+)
+PLACEHOLDER = re.compile(r"^(?:-|–|—|n/?a|na|n\.a\.|nd|n/?r|yok|\*)$", re.I)
+TOKEN_RE = re.compile(r"[-−]?\(?\d[\d.,  ]*\d\)?%?|[-−]?\d%?|(?<!\w)(?:-|–|—|n/?a|N/?A|n\.a\.)(?!\w)")
+UNIT_STRIP = re.compile(
+    r"co\s?[2₂]\s*-?\s*e?q?|m[3³]|ch4|n2o|sf6|hfcs?|pfcs?|nf3|(scope|kapsam)\s*\d(\s*(\+|&|and|ve|,)\s*\d)*|"
+    r"gri\s*\d+(-\d+)?|tsrs\s*\d+|s\d|\b[a-z]\d\b|\[\d+\]|\(\d\)|\b\d\)|\(\w\)",
+    re.I,
+)
+
+
+@dataclass
+class Candidate:
+    metric: Metric
+    year: int | None
+    value: float
+    unit: str
+    page: int
+    line: str
+    raw_value: str
+    raw_unit: str
+    confidence: float
+
+
+def _year_header(lines: list[str], idx: int, lookback: int = 25) -> list[int] | None:
+    for j in range(idx - 1, max(-1, idx - lookback - 1), -1):
+        ln = lines[j]
+        years = [int(y) for y in YEAR_RE.findall(ln)]
+        if len(years) >= 2:
+            nums = TOKEN_RE.findall(ln)
+            if len(years) >= 0.6 * max(len(nums), 1) and len(set(years)) == len(years):
+                return years
+    return None
+
+
+def _same_line_years(rest: str) -> list[int] | None:
+    years = [int(y) for y in YEAR_RE.findall(rest)]
+    return years if len(years) >= 2 else None
+
+
+def _cells(rest: str, lang: str) -> list[tuple[str, float | None]]:
+    cleaned = UNIT_STRIP.sub(" ", rest)
+    cells: list[tuple[str, float | None]] = []
+    for tok in TOKEN_RE.findall(cleaned):
+        t = tok.strip()
+        if PLACEHOLDER.match(t):
+            cells.append((t, None))
+            continue
+        if t.endswith("%"):
+            cells.append((t, None))  # percentage column (e.g. YoY change)
+            continue
+        v = parse_number(t, lang)
+        cells.append((t, v))
+    return cells
+
+
+def _context_unit(lines: list[str], idx: int, metric: Metric, page_text: str) -> tuple[str, float, str, float] | None:
+    canon = CANONICAL_UNIT[metric]
+    for j in range(idx - 1, max(-1, idx - 12), -1):
+        u = find_unit(lines[j], canon)
+        if u:
+            return (*u, 0.1)
+    if canon == "tCO2e":
+        u = find_unit(page_text, canon)
+        if u:
+            return (*u, 0.0)
+    return None
+
+
+def extract_from_line(lines: list[str], idx: int, page_no: int, lang: str, page_text: str) -> list[Candidate]:
+    line = lines[idx]
+    if len(line) > 400:
+        return []
+    metric = None
+    m = None
+    for met, pat in LABELS:
+        m = pat.search(line)
+        if m:
+            metric = met
+            break
+    if metric is None or m is None:
+        return []
+    if metric != Metric.RENEWABLE_SHARE and REJECT.search(line):
+        return []
+    if metric == Metric.RENEWABLE_SHARE and re.search(r"target|hedef|goal", line, re.I):
+        return []
+    rest = line[m.end():]
+    canon = CANONICAL_UNIT[metric]
+    conf = 0.45
+
+    unit = find_unit(line, canon) if canon != "%" else ("%", 1.0, "%")
+    if canon == "%" and "%" not in line:
+        return []
+    if unit:
+        conf += 0.25
+    else:
+        unit_ctx = _context_unit(lines, idx, metric, page_text)
+        if unit_ctx:
+            unit = unit_ctx[:3]
+            conf += unit_ctx[3]
+        elif canon == "tCO2e":
+            unit = ("tCO2e", scale_word_multiplier(" ".join(lines[max(0, idx - 8): idx + 1])), "")
+            conf -= 0.1
+        else:
+            return []
+    canon_unit, mult, raw_unit = unit
+
+    # avoid numbers that are part of the unit text, e.g. "tCO2e"
+    rest_wo_unit = rest.replace(raw_unit, " ") if raw_unit and canon != "%" else rest
+    years_inline = _same_line_years(rest_wo_unit)
+    if years_inline and len(TOKEN_RE.findall(UNIT_STRIP.sub(" ", rest_wo_unit))) <= len(years_inline) + 1:
+        return []  # this is a header row, not a data row
+    cells = _cells(rest_wo_unit, lang)
+    if canon == "%":
+        cells = [(t, parse_number(t, lang)) if t.endswith("%") else (t, None) for t, _ in cells]
+        cells = [c for c in cells if c[1] is not None or PLACEHOLDER.match(c[0])]
+    else:
+        cells = [c for c in cells if not c[0].endswith("%")]
+    # drop stray years inside prose rows; remember one as the value's year
+    prose_year = None
+    filtered = []
+    for t, v in cells:
+        if v is not None and t.isdigit() and len(t) == 4 and 1990 <= v <= 2060:
+            prose_year = int(v)
+            continue
+        filtered.append((t, v))
+    cells = filtered
+    if not any(v is not None for _, v in cells):
+        return []
+
+    is_table = " | " in line
+    line_years = [int(y) for y in YEAR_RE.findall(line)]
+    if not is_table and len(line_years) == 1:
+        prose_year = line_years[0]
+    header = _year_header(lines, idx) if (is_table or sum(v is not None for _, v in cells) >= 2) and prose_year is None else None
+    out: list[Candidate] = []
+    if is_table:
+        conf += 0.1
+    if header:
+        conf += 0.15
+        for year, (tok, v) in zip(header, cells, strict=False):
+            if v is None or v < 0:
+                continue
+            out.append(Candidate(metric, year, v * mult, canon_unit, page_no, line, tok, raw_unit, min(conf, 0.98)))
+    else:
+        tok, v = next((c for c in cells if c[1] is not None), (None, None))
+        if v is None or v < 0:
+            return []
+        out.append(Candidate(metric, prose_year, v * mult, canon_unit, page_no, line, tok, raw_unit, min(conf - 0.1, 0.9)))
+    # implausible values (e.g. footnote markers) are dropped
+    out = [c for c in out if not (c.unit != "%" and c.value < 1) and not (c.unit == "%" and c.value > 100)]
+    return out
+
+
+def extract_candidates(doc: Document) -> list[Candidate]:
+    cands: list[Candidate] = []
+    for page in doc.pages:
+        lines = page.lines or page.text.splitlines()
+        for i in range(len(lines)):
+            cands.extend(extract_from_line(lines, i, page.number, doc.language, page.text))
+    return cands
+
+
+def infer_reporting_year(doc: Document, cands: list[Candidate]) -> int | None:
+    years = Counter(c.year for c in cands if c.year)
+    if years:
+        top = max(years)
+        # the reporting year is the latest year with reasonably many values
+        for y in sorted(years, reverse=True):
+            if years[y] >= max(2, 0.25 * years.most_common(1)[0][1]):
+                return y
+        return top
+    m = re.findall(r"(20[1-4]\d)\s*(?:sustainability|annual|integrated|esg|impact|sürdürülebilirlik|faaliyet|entegre)", doc.text[:20000], re.I)
+    if m:
+        return int(Counter(m).most_common(1)[0][0])
+    return None
+
+
+def select_kpis(cands: list[Candidate], reporting_year: int | None) -> list[KPI]:
+    """Pick one value per (metric, year): highest confidence, then most frequent value."""
+    groups: dict[tuple[Metric, int | None], list[Candidate]] = {}
+    for c in cands:
+        year = c.year if c.year is not None else reporting_year
+        groups.setdefault((c.metric, year), []).append(c)
+    kpis: list[KPI] = []
+    for (metric, year), cs in groups.items():
+        # values seen several times across the report are more trustworthy
+        counts = Counter(round(c.value, 1) for c in cs)
+
+        def score(c: Candidate, counts: Counter = counts) -> float:
+            return c.confidence + 0.05 * (counts[round(c.value, 1)] - 1)
+
+        best = max(cs, key=score)
+        kpis.append(
+            KPI(
+                metric=metric,
+                value=best.value,
+                unit=best.unit,
+                year=year,
+                page=best.page,
+                evidence=best.line[:300],
+                raw_value=best.raw_value,
+                raw_unit=best.raw_unit,
+                confidence=round(min(score(best), 0.99), 2),
+                method="rule",
+            )
+        )
+    kpis.sort(key=lambda k: (k.metric.value, k.year or 0))
+    return kpis
+
+
+def extract_kpis(doc: Document) -> tuple[list[KPI], list[Candidate], int | None]:
+    cands = extract_candidates(doc)
+    ry = infer_reporting_year(doc, cands)
+    return select_kpis(cands, ry), cands, ry
