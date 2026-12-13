@@ -1,0 +1,164 @@
+{
+  "id": "sasa-2025-tr",
+  "company": "SASA Polyester Sanayi A.Ş.",
+  "country": "TR",
+  "sector": "chemicals",
+  "language": "tr",
+  "report_year": 2025,
+  "url": "https://kap.org.tr/tr/api/file/download/4028328d9f52dddd019fe7d5f3d11a6a",
+  "sha256": "3a480cd7bd2e0a19fe86183812c7c5ead17d8752b16b7f8a5347070d957e97fc",
+  "pages": 62,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 215189.02,
+      "unit": "tCO2e",
+      "page": 45,
+      "as_printed": "Toplam 215.189,02",
+      "note": "location-based scope 2 report; Adana + İskenderun"
+    },
+    {
+      "metric": "scope1",
+      "year": 2025,
+      "value": 347400.0,
+      "unit": "tCO2e",
+      "page": 45,
+      "as_printed": "Toplam ... 347.400",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2024,
+      "value": 180367.8,
+      "unit": "tCO2e",
+      "page": 45,
+      "as_printed": "Toplam ... 180.367,80",
+      "note": "location-based per text"
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2025,
+      "value": 170453.36,
+      "unit": "tCO2e",
+      "page": 45,
+      "as_printed": "Toplam ... 170.453,36",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2024,
+      "value": 395557.0,
+      "unit": "tCO2e",
+      "page": 45,
+      "as_printed": "Toplam ... 395.557",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2025,
+      "value": 517853.0,
+      "unit": "tCO2e",
+      "page": 45,
+      "as_printed": "Toplam ... 517.853",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "energy",
+      "year": 2024,
+      "value": 1225071.5,
+      "unit": "MWh",
+      "page": 45,
+      "as_printed": "Toplam Enerji Tüketimi 4.410.222",
+      "note": "GJ -> MWh (x0.27778)"
+    },
+    {
+      "metric": "energy",
+      "year": 2025,
+      "value": 1995944.9,
+      "unit": "MWh",
+      "page": 45,
+      "as_printed": "Toplam Enerji Tüketimi 7.185.344",
+      "note": "GJ -> MWh"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2024,
+      "value": 1.19,
+      "unit": "%",
+      "page": 45,
+      "as_printed": "Yenilenebilir Kaynaklardan ... Toplam 52.411 1,19",
+      "note": "share of total energy"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2025,
+      "value": 4.55,
+      "unit": "%",
+      "page": 45,
+      "as_printed": "Yenilenebilir Kaynaklardan ... Toplam 327.192 4,55",
+      "note": "share of total energy"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2024,
+      "value": 3031000.0,
+      "unit": "m3",
+      "page": 46,
+      "as_printed": "Çekilen Toplam Su Miktarı 3.031",
+      "note": "1.000 m3 -> m3"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2025,
+      "value": 9988000.0,
+      "unit": "m3",
+      "page": 46,
+      "as_printed": "Çekilen Toplam Su Miktarı 9.988",
+      "note": "1.000 m3 -> m3"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2024,
+      "value": 1338000.0,
+      "unit": "m3",
+      "page": 46,
+      "as_printed": "Toplam Tüketilen Su Miktarı 1.338",
+      "note": "1.000 m3 -> m3"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2025,
+      "value": 4293000.0,
+      "unit": "m3",
+      "page": 46,
+      "as_printed": "Toplam Tüketilen Su Miktarı 4.293",
+      "note": "1.000 m3 -> m3"
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 73,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 39,
+      "text": "2030 yılına kadar (2019 baz yılına göre) üretilen ton ürün başına Kapsam-1 ve Kapsam-2 emisyonlarından kaynaklanan karbon yoğunluğunun %73 oranında azaltılması ... 0,185 t CO2e/ton"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 50,
+      "target_year": 2030,
+      "page": 36,
+      "text": "2030 yılına kadar elektrik tüketiminde yenilenebilir enerji payını %50 seviyesine çıkarmaktır"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: emissions table with per-site rows and a 2024/2025 x (Scope 1, Scope 2, Total) column block whose header is split over lines; mixes decimal commas ('215.189,02') and integers in the same row. Absolute emissions rise 31% while the company reports a 73% intensity target (production nearly doubled). Energy in GJ; water in 1.000 m3. Scope 3 not disclosed (TSRS transition relief) - must not be labelled."
+}

@@ -1,0 +1,88 @@
+{
+  "id": "kocmetalurji-2025-tr",
+  "company": "Koç Metalurji A.Ş.",
+  "country": "TR",
+  "sector": "steel",
+  "language": "tr",
+  "report_year": 2025,
+  "url": "https://kap.org.tr/tr/api/file/download/4028328c9f52dc40019ffbb295cb444d",
+  "sha256": "51893bbe5b87f9bd2b9d148fcbc4ea765d8814dd78d37683ac7e5ab297a183ab",
+  "pages": 49,
+  "kpis": [
+    {
+      "metric": "energy",
+      "year": 2024,
+      "value": 529833.3,
+      "unit": "MWh",
+      "page": 43,
+      "as_printed": "Tüketilen toplam enerji (GJ) 1.907.384,762",
+      "note": "GJ -> MWh (x0.27778); note 3-decimal comma"
+    },
+    {
+      "metric": "energy",
+      "year": 2025,
+      "value": 516765.8,
+      "unit": "MWh",
+      "page": 43,
+      "as_printed": "Tüketilen toplam enerji (GJ) 1.860.342",
+      "note": "GJ -> MWh"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2024,
+      "value": 0.0,
+      "unit": "%",
+      "page": 43,
+      "as_printed": "Tüketilen yenilenebilir enerji yüzdesi % 0",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2025,
+      "value": 0.0,
+      "unit": "%",
+      "page": 43,
+      "as_printed": "Tüketilen yenilenebilir enerji yüzdesi % 0 0",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2024,
+      "value": 1768131.0,
+      "unit": "m3",
+      "page": 44,
+      "as_printed": "Çekilen toplam su m3 1.768.131",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2025,
+      "value": 1711306.0,
+      "unit": "m3",
+      "page": 44,
+      "as_printed": "Çekilen toplam su m3 1.768.131 1.711.306",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2024,
+      "value": 1768131.0,
+      "unit": "m3",
+      "page": 44,
+      "as_printed": "Tüketilen toplam su m3 1.768.131",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2025,
+      "value": 1539611.0,
+      "unit": "m3",
+      "page": 44,
+      "as_printed": "Tüketilen toplam su m3 1.539.611",
+      "note": ""
+    }
+  ],
+  "targets": [],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: TSRS steel report where scope 1 and scope 2 are printed ONLY per site (Genel Merkez / Hatay-Payas / Osmaniye) for 2024 and 2025 with no company total - gold labels no scope values because totals would have to be computed. Numbers wrap inside narrow cells ('81.423,5' + '7' on the next line = 81.423,57; '164.466,' + '71'). Market-based scope 2 row repeats location-based (no certificates). Report explicitly says no quantified emission-reduction target was set - targets must be empty. Scope 3 exempt."
+}

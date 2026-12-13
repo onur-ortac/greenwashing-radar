@@ -1,0 +1,79 @@
+{
+  "id": "demisas-2024-tr",
+  "company": "Demisaş Döküm Emaye Mamülleri Sanayi A.Ş.",
+  "country": "TR",
+  "sector": "metals",
+  "language": "tr",
+  "report_year": 2024,
+  "url": "https://kap.org.tr/tr/api/file/download/4028328d998eebe8019a354c95210ac0",
+  "sha256": "363575bea95916fdb0c4e77666667893e61aa2afcc9546b651fe72bae8113d71",
+  "pages": 22,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 31853.0,
+      "unit": "tCO2e",
+      "page": 16,
+      "as_printed": "Sera gazı emisyonu (Kapsam1) 31.853",
+      "note": "unit column prints 'MtonCO2e' (misprint; 50.558 t production makes Mt impossible) - read as tCO2e"
+    },
+    {
+      "metric": "scope2",
+      "year": 2024,
+      "value": 42544.0,
+      "unit": "tCO2e",
+      "page": 16,
+      "as_printed": "Sera gazı emisyonu (Kapsam2) MtonCO2e 42.544",
+      "note": "location-based per method text (national grid factor), but not labelled as such; unit misprint as above"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2024,
+      "value": 74397.0,
+      "unit": "tCO2e",
+      "page": 16,
+      "as_printed": "Toplam (Kapsam1 ve 2) 74.397",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "energy",
+      "year": 2024,
+      "value": 185438.4,
+      "unit": "MWh",
+      "page": 17,
+      "as_printed": "Tüketilen Toplam Enerji GJ 667.572,94",
+      "note": "GJ -> MWh (x0.27778)"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2024,
+      "value": 0.0,
+      "unit": "%",
+      "page": 17,
+      "as_printed": "Yenilenebilir Enerji Oranı % 0*",
+      "note": "footnote: 2% of grid electricity covered by YEK-G certificates"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2024,
+      "value": 222700.0,
+      "unit": "m3",
+      "page": 17,
+      "as_printed": "Çekilen Toplam Su binM3 222,7",
+      "note": "bin m3 (thousand m3) -> m3"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2024,
+      "value": 222700.0,
+      "unit": "m3",
+      "page": 17,
+      "as_printed": "Tüketilen Toplam Su binM3 222,7",
+      "note": "bin m3 -> m3"
+    }
+  ],
+  "targets": [],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: small first-year TSRS report (22 pages). Emission unit column says 'MtonCO2e' for values that are tonnes (31.853 = 31,853 t) - a unit-misprint trap. Single-year data. Water in 'binM3' with decimal comma (222,7 = 222,700 m3). Renewable share printed as 0 with footnote saying 2% is certificate-backed. Scope 3 exempt. No quantified climate target (only qualitative 2030/2050 references)."
+}

@@ -115,7 +115,7 @@ REJECT = re.compile(
     r"\bchange\b|değişim|compared|kıyasla|vs\.?\s|increase|decrease|artış|düşüş|"
     r"\bcategory\b(?!.*total)|kategori\s*\d|\bcat\.?\s*\d|"
     r"\brecycl|geri\s+dönüş|hazardous(?!.*total)|tehlikeli|offset|dengeleme|başına|\bper\s+capita|"
-    r"(co2e?|m3|m³|gj|mwh|kwh|tonnes?|ton|t)\s*/\s*[a-zçğıöşü$€£]|tasarruf|savings?|saved|hariç|excluding|\bexcl\b",
+    r"(co2e?|m3|m³|gj|mwh|kwh|tonnes?|ton|t)\s*/\s*(?!yıl|year|yr\b|annum|a\b)[a-zçğıöşü$€£]|tasarruf|savings?|saved|hariç|excluding|\bexcl\b",
     re.I,
 )
 PER_UNIT = re.compile(
@@ -238,8 +238,18 @@ def _align_by_x(
     if len(segs) < start_seg + 2:
         return None
     label_end = segs[start_seg][1]
-    if start_seg:
-        centers = [(y, c) for y, c in centers if c > label_end]
+    centers = [(y, c) for y, c in centers if c > label_end] if start_seg else centers
+    if len({y for y, _ in centers}) != len(centers):
+        # side-by-side tables repeat the year columns: use the block nearest right of the label
+        seen, block = set(), []
+        for y, c in sorted(centers, key=lambda t: t[1]):
+            if c <= label_end:
+                continue
+            if y in seen:
+                break
+            seen.add(y)
+            block.append((y, c))
+        centers = block
     if len(centers) < 2 or len({y for y, _ in centers}) != len(centers):
         return None
     xs = sorted(c for _, c in centers)

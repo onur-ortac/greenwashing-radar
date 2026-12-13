@@ -1,0 +1,279 @@
+{
+  "id": "holmen-2023-en",
+  "company": "Holmen AB",
+  "country": "SE",
+  "sector": "forest_products",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://mb.cision.com/Main/308/3941445/2650777.pdf",
+  "sha256": "d5f1b2e5970ea5f511ba65777c02e0acc2299e9e1412e71eba8f064796ba99a3",
+  "pages": 120,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 54000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 1: Direct greenhouse gas emissions 54",
+      "note": "'000 tonnes CO2e -> t"
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 58000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 1: Direct greenhouse gas emissions 58",
+      "note": "'000 tonnes CO2e -> t"
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 97000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 1: Direct greenhouse gas emissions 97",
+      "note": "'000 tonnes CO2e -> t"
+    },
+    {
+      "metric": "scope1",
+      "year": 2020,
+      "value": 79000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 1: Direct greenhouse gas emissions 79",
+      "note": "'000 tonnes CO2e -> t"
+    },
+    {
+      "metric": "scope1",
+      "year": 2019,
+      "value": 86000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 1: Direct greenhouse gas emissions 86",
+      "note": "'000 tonnes CO2e -> t"
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 12000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 2: Indirect greenhouse gas emissions from purchased electrical energy 12",
+      "note": "'000 t -> t; market-based per p100 ('in line with market-based methodology')"
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 29000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 2: Indirect greenhouse gas emissions from purchased electrical energy 29",
+      "note": "'000 t -> t; market-based per p100 ('in line with market-based methodology')"
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2021,
+      "value": 60000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 2: Indirect greenhouse gas emissions from purchased electrical energy 60",
+      "note": "'000 t -> t; market-based per p100 ('in line with market-based methodology')"
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2020,
+      "value": 38000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 2: Indirect greenhouse gas emissions from purchased electrical energy 38",
+      "note": "'000 t -> t; market-based per p100 ('in line with market-based methodology')"
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2019,
+      "value": 46000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 2: Indirect greenhouse gas emissions from purchased electrical energy 46",
+      "note": "'000 t -> t; market-based per p100 ('in line with market-based methodology')"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 609000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 3: Emissions in the value chain 609",
+      "note": "'000 t -> t"
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 604000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 3: Emissions in the value chain 604",
+      "note": "'000 t -> t"
+    },
+    {
+      "metric": "scope3",
+      "year": 2021,
+      "value": 550000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 3: Emissions in the value chain 550",
+      "note": "'000 t -> t"
+    },
+    {
+      "metric": "scope3",
+      "year": 2020,
+      "value": 460000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 3: Emissions in the value chain 460",
+      "note": "'000 t -> t"
+    },
+    {
+      "metric": "scope3",
+      "year": 2019,
+      "value": 453000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Scope 3: Emissions in the value chain 453",
+      "note": "'000 t -> t"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 675000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Total emissions 675",
+      "note": "scope 1+2+3; '000 t -> t"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 691000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Total emissions 691",
+      "note": "scope 1+2+3; '000 t -> t"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2021,
+      "value": 707000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Total emissions 707",
+      "note": "scope 1+2+3; '000 t -> t"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2020,
+      "value": 577000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Total emissions 577",
+      "note": "scope 1+2+3; '000 t -> t"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2019,
+      "value": 585000.0,
+      "unit": "tCO2e",
+      "page": 114,
+      "as_printed": "Total emissions 585",
+      "note": "scope 1+2+3; '000 t -> t"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 68000000.0,
+      "unit": "m3",
+      "page": 114,
+      "as_printed": "Water use, million m3 68",
+      "note": "labelled 'water use'; p100 describes it as water taken for production (surface water); million m3 -> m3"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 71000000.0,
+      "unit": "m3",
+      "page": 114,
+      "as_printed": "Water use, million m3 71",
+      "note": "labelled 'water use'; p100 describes it as water taken for production (surface water); million m3 -> m3"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2021,
+      "value": 70000000.0,
+      "unit": "m3",
+      "page": 114,
+      "as_printed": "Water use, million m3 70",
+      "note": "labelled 'water use'; p100 describes it as water taken for production (surface water); million m3 -> m3"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2020,
+      "value": 69000000.0,
+      "unit": "m3",
+      "page": 114,
+      "as_printed": "Water use, million m3 69",
+      "note": "labelled 'water use'; p100 describes it as water taken for production (surface water); million m3 -> m3"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2019,
+      "value": 70000000.0,
+      "unit": "m3",
+      "page": 114,
+      "as_printed": "Water use, million m3 70",
+      "note": "labelled 'water use'; p100 describes it as water taken for production (surface water); million m3 -> m3"
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 15,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 100,
+      "text": "Scope 1 and 2 by 15% per tonne of paper and pulp (SBTi, vs 2019, by 2030)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 22,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 100,
+      "text": "Scope 3 from transport to and from our industrial facilities by 22% per tonne kilometre"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 22,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 100,
+      "text": "Scope 3 from forest machinery by 22% per tonne wood raw material"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: Swedish forest company; values in '000 tonnes with space thousands separators elsewhere (1 676); five-year review with reverse-chronological columns (2023..2019). Biogenic CO2 (1 676 kt) is reported next to fossil CO2 and must not be taken as scope 1. 'Climate benefit' (-million tonnes) and percent-progress rows (-48, -6, 9) are not emissions. All targets are intensity-based. Energy reported only as thermal and electrical separately (no total); waste only hazardous / landfill."
+}

@@ -1,0 +1,191 @@
+{
+  "id": "turkiyesigorta-2025-tr",
+  "company": "Türkiye Sigorta A.Ş.",
+  "country": "TR",
+  "sector": "insurance",
+  "language": "tr",
+  "report_year": 2025,
+  "url": "https://s3.eu-central-1.amazonaws.com/turkiyesigorta.com.tr/staticPages/tsg-tsrs-tr-2025-02-02-2026-sustable20260202165852.pdf",
+  "sha256": "a45cbc131de2858f8c69760a04ce6bfc9cd252d8a0144b619824dd03f2ce9f1c",
+  "pages": 40,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 1334.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 1 1.334",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 1474.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 1 1.474",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2025,
+      "value": 1525.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 1 1.525",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2023,
+      "value": 332.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 2-Konum Temelli 332",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2024,
+      "value": 671.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 2-Konum Temelli 671",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2025,
+      "value": 547.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 2-Konum Temelli 547",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 136.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 2-Piyasa Temelli 136",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2024,
+      "value": 94.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 2-Piyasa Temelli 94",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2025,
+      "value": 88.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 2-Piyasa Temelli 88",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 1670.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 3* 1.670",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2024,
+      "value": 4659.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 3* 4.659",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2025,
+      "value": 309598.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 3* 309.598",
+      "note": "2025 includes financed emissions (category 15) for the first time: ~66x jump is a boundary change, not real growth"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 3140.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Toplam Emisyonlar (Kapsam 1&2&3) 3.140",
+      "note": "scope 1 + market scope 2 + scope 3"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2024,
+      "value": 6227.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Toplam Emisyonlar (Kapsam 1&2&3) 6.227",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2025,
+      "value": 311211.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Toplam Emisyonlar (Kapsam 1&2&3) 311.211",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2023,
+      "value": 59.0,
+      "unit": "%",
+      "page": 29,
+      "as_printed": "2023 5.443 3.211 %59",
+      "note": "renewable (YEK-G) share of electricity only"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2024,
+      "value": 86.0,
+      "unit": "%",
+      "page": 29,
+      "as_printed": "2024 5.468 4.702 %86",
+      "note": "electricity only"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2025,
+      "value": 84.0,
+      "unit": "%",
+      "page": 29,
+      "as_printed": "2025 4.539 3.810 %84",
+      "note": "electricity only"
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "base_year": 2024,
+      "target_year": 2053,
+      "page": 34,
+      "text": "Türkiye Sigorta’nın 2053 Net Sıfır Emisyon hedefi ile 2030 yılına kadar enerji tüketiminde %15 azaltım hedefi korunmakta"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: insurer TSRS report. Scope 3 jumps from 4.659 to 309.598 tCO2e because financed emissions were added in 2025 (boundary change). 'Toplam Emisyonlar (Kapsam 1&2)' uses market-based scope 2. Electricity is reported in GJ with a renewable share column, but there is no total-energy figure. The 2030 target (-15% energy consumption vs 2024) is an energy target, not an emissions target, so only net zero 2053 is labelled."
+}
