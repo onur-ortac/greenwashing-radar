@@ -144,7 +144,9 @@ def find_unit(text: str, expected: str | None = None) -> tuple[str, float, str] 
     if canon in ("MWh", "m3", "t") or (canon == "tCO2e" and mult == 1.0):
         # scale word right before the unit: "million GJ", "bin m³", "thousand tonnes"
         before = text[max(0, start - 14) : start].lower()
-        if re.search(r"(million|mn|milyon|mio)\.?\s*$", before):
+        if re.search(r"(million|mn|milyon|mio)\.?\s*$", before) or re.search(
+            r"(?:^|[\s(])M\s*$", text[max(0, start - 14) : start]
+        ):
             mult *= 1e6
             matched = before.strip().split()[-1] + " " + matched
         elif re.search(r"(thousand|bin|'000|1[,.]000)\s*$", before) and not re.search(
