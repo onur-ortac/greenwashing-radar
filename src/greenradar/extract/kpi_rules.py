@@ -414,6 +414,11 @@ def _with_wrapped_label(lines: list[str], idx: int) -> str:
     return f"{label} | {cells}"
 
 
+_BARE_TOTAL = re.compile(
+    r"^\s*(?:toplam|total|grand\s+total|genel\s+toplam)\s*(?:\(t?co2e?\)|\(ton\s*co2e?\))?\s*$",
+    re.I,
+)
+_SCOPE_ROW = re.compile(r"(?:^|\| )(?:kapsam|scope)\s*-?\s*[23]\b[^|]{0,40} \| ", re.I)
 _CODE_CELL = re.compile(
     r"^\s*(?:[A-Z]{2}-[A-Z]{2,3}-\d{3}[a-z]\.\d|GRI\s*\d{3}(?:-\d+)?|\d{3}-\d{1,2}|TSRS\s*\d)[\s,;]*$"
 )
@@ -1005,6 +1010,21 @@ def extract_candidates(doc: Document) -> list[Candidate]:
                 extract_from_line(lines, i, page.number, doc.language, page.text, page.boxes)
             )
             segs = lines[i].split(" | ")
+            for k, seg in enumerate(segs[:-1]):
+                if not _BARE_TOTAL.match(seg) or len(segs) - k < 2:
+                    continue
+                if k and not _HAS_NUM.search(UNIT_STRIP.sub(" ", segs[k - 1])):
+                    continue
+                if not any(_SCOPE_ROW.search(lines[j]) for j in range(max(0, i - 3), i)):
+                    continue
+                # a bare "Toplam" row right under the scope rows is the GHG total
+                new_line = " | ".join([*segs[:k], "Total GHG emissions", *segs[k + 1 :]])
+                relabeled = [*lines[:i], new_line, *lines[i + 1 :]]
+                for c in extract_from_line(
+                    relabeled, i, page.number, doc.language, page.text, page.boxes, from_seg=k
+                ):
+                    c.confidence -= 0.1
+                    cands.append(c)
             for k in range(2, len(segs) - 1):
                 hit = _match_label(segs[k])
                 if (

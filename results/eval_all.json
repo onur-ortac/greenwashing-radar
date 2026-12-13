@@ -2,9 +2,9 @@
   "summary": {
     "documents": 41,
     "gold_kpis": 558,
-    "kpi_recall": 0.722,
+    "kpi_recall": 0.728,
     "kpi_precision": 0.886,
-    "reporting_year_kpi_accuracy": 0.687,
+    "reporting_year_kpi_accuracy": 0.691,
     "target_recall": 0.57,
     "target_precision": 0.405,
     "by_metric": {
@@ -45,8 +45,8 @@
       },
       "total_ghg": {
         "gold": 87,
-        "recall": 0.621,
-        "precision": 0.794
+        "recall": 0.655,
+        "precision": 0.803
       },
       "waste": {
         "gold": 37,
@@ -72,11 +72,11 @@
       },
       "tr": {
         "gold": 385,
-        "recall": 0.714,
-        "precision": 0.881
+        "recall": 0.722,
+        "precision": 0.883
       }
     },
-    "seconds_per_doc": 2.32
+    "seconds_per_doc": 2.287
   },
   "per_doc": [
     {
@@ -417,13 +417,15 @@
           "metric": "total_ghg",
           "year": 2024,
           "gold": 4466618.0,
-          "pred": null
+          "pred": 1504701.0
         }
       ],
       "flags": [
-        "TARGET_WITHOUT_BASELINE"
+        "EMISSIONS_RISING",
+        "TARGET_WITHOUT_BASELINE",
+        "SCOPE_SUM_MISMATCH"
       ],
-      "risk_score": 5
+      "risk_score": 22
     },
     {
       "id": "cimsa-2024-tr",
@@ -619,31 +621,10 @@
       "id": "enka-2023-tr",
       "language": "tr",
       "gold": 13,
-      "correct": 10,
-      "errors": [
-        {
-          "metric": "total_ghg",
-          "year": 2023,
-          "gold": 3223784.0,
-          "pred": 6.89
-        },
-        {
-          "metric": "total_ghg",
-          "year": 2022,
-          "gold": 5412012.0,
-          "pred": null
-        },
-        {
-          "metric": "total_ghg",
-          "year": 2021,
-          "gold": 5766347.0,
-          "pred": null
-        }
-      ],
-      "flags": [
-        "SCOPE_SUM_MISMATCH"
-      ],
-      "risk_score": 5
+      "correct": 13,
+      "errors": [],
+      "flags": [],
+      "risk_score": 0
     },
     {
       "id": "garanti-2023-tr",
@@ -1012,9 +993,13 @@
       ],
       "flags": [
         "NEUTRALITY_VIA_OFFSETS",
-        "TARGET_WITHOUT_BASELINE"
+        "TARGET_WITHOUT_BASELINE",
+        "INCONSISTENT_FIGURES",
+        "INCONSISTENT_FIGURES",
+        "INCONSISTENT_FIGURES",
+        "INCONSISTENT_FIGURES"
       ],
-      "risk_score": 17
+      "risk_score": 37
     },
     {
       "id": "sasa-2025-tr",
@@ -1142,13 +1127,13 @@
           "metric": "total_ghg",
           "year": 2023,
           "gold": 182000.0,
-          "pred": 414.2
+          "pred": 182.0
         },
         {
           "metric": "total_ghg",
           "year": 2022,
           "gold": 215000.0,
-          "pred": 451.0
+          "pred": 215.0
         },
         {
           "metric": "renewable_share",
