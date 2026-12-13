@@ -5,8 +5,8 @@
     "kpi_recall": 0.728,
     "kpi_precision": 0.886,
     "reporting_year_kpi_accuracy": 0.691,
-    "target_recall": 0.57,
-    "target_precision": 0.405,
+    "target_recall": 0.559,
+    "target_precision": 0.437,
     "by_metric": {
       "energy": {
         "gold": 56,
@@ -76,7 +76,7 @@
         "precision": 0.873
       }
     },
-    "seconds_per_doc": 2.31
+    "seconds_per_doc": 2.346
   },
   "per_doc": [
     {
@@ -265,12 +265,11 @@
       ],
       "flags": [
         "NEUTRALITY_VIA_OFFSETS",
-        "TARGET_WITHOUT_BASELINE",
         "VAGUE_GREEN_CLAIMS",
         "INCONSISTENT_FIGURES",
         "SCOPE_SUM_MISMATCH"
       ],
-      "risk_score": 32
+      "risk_score": 27
     },
     {
       "id": "arcelik-2022-trsum",
@@ -311,10 +310,9 @@
       ],
       "flags": [
         "NET_ZERO_WITHOUT_SCOPE3",
-        "NEUTRALITY_VIA_OFFSETS",
-        "TARGET_WITHOUT_BASELINE"
+        "NEUTRALITY_VIA_OFFSETS"
       ],
-      "risk_score": 42
+      "risk_score": 37
     },
     {
       "id": "brisa-2022-tr",
@@ -742,10 +740,9 @@
         }
       ],
       "flags": [
-        "NEUTRALITY_VIA_OFFSETS",
-        "TARGET_WITHOUT_BASELINE"
+        "NEUTRALITY_VIA_OFFSETS"
       ],
-      "risk_score": 17
+      "risk_score": 12
     },
     {
       "id": "holcim-2023-en",
@@ -890,6 +887,7 @@
         }
       ],
       "flags": [
+        "VAGUE_GREEN_CLAIMS",
         "TARGET_WITHOUT_BASELINE",
         "INCONSISTENT_FIGURES",
         "INCONSISTENT_FIGURES",
@@ -898,7 +896,7 @@
         "INCONSISTENT_FIGURES",
         "SCOPE_SUM_MISMATCH"
       ],
-      "risk_score": 35
+      "risk_score": 47
     },
     {
       "id": "migros-2020-tr",
@@ -1083,7 +1081,7 @@
       ],
       "flags": [
         "MISSING_CORE_GHG_DATA",
-        "TARGET_WITHOUT_BASELINE"
+        "INTENSITY_ONLY_TARGETS"
       ],
       "risk_score": 17
     },

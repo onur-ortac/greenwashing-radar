@@ -68,7 +68,15 @@ def _year_near(sentence: str, pos: int, window: int = 80, after: int | None = No
 
 
 NATIONAL_CTX = re.compile(
-    r"türkiye|turkey|ülkemiz|\bcountry\b|national|ulusal|paris\s+(anlaşma|agreement)", re.I
+    r"türkiye|turkey|ülkemiz|\bcountry\b|national|ulusal|paris\s+(anlaşma|agreement)|"
+    r"\beu\b|avrupa|europe|government|hükümet|\biea\b|\bipcc\b|fit\s+for\s+55|55[’']e\s+uyum|"
+    r"küresel|\bglobal\b|dünya|\bworld\b|sektör|\bsector\b|\bindustry\b",
+    re.I,
+)
+PAST = re.compile(
+    r"\b(reduced|reached|achieved|cut|lowered|decreased)\b|azalttık|azaltılmıştır|azaltmıştır|"
+    r"sağladık|sağlanmıştır|gerçekleştirdik|düşürdük|düşürülmüştür|ulaştık",
+    re.I,
 )
 FIRST_PERSON = re.compile(
     r"\b(we|our|us)\b|[ıiuü]m[ıiuü]z\b|[ıiuü]m[ıiuü]z[ıiuüdaenl]|yoruz\b|şirket|company|group\b|grup",
@@ -168,7 +176,7 @@ def extract_targets(doc: Document) -> list[Target]:
                 found.append((TargetType.CARBON_NEUTRAL, None, y, s))
                 claimed_years.add(y)
             rm = RENEW.search(s)
-            if rm and t_year and COMMIT.search(s):
+            if rm and t_year and COMMIT.search(s) and not national:
                 found.append(
                     (
                         TargetType.RENEWABLE,
@@ -181,18 +189,25 @@ def extract_targets(doc: Document) -> list[Target]:
                 REDUCE.search(s)
                 and t_year
                 and COMMIT.search(s)
+                and not national
                 and re.search(r"emission|emisyon|ghg|co2|carbon|karbon|sera\s+gaz", s, re.I)
             ):
                 for pm in list(PCT.finditer(s)) + list(PCT_TR_WORD.finditer(s)):
                     pct = float(next(g for g in pm.groups() if g).replace(",", "."))
                     if not 0 < pct <= 100:
                         continue
+                    if PAST.search(s[max(0, pm.start() - 80) : pm.end() + 40]) and not re.search(
+                        r"\b(will|aim|target|plan)\b|hedef|amaçl|taahhüt",
+                        s[pm.end() : pm.end() + 80],
+                        re.I,
+                    ):
+                        continue  # an achievement ("we reduced ... by 22%"), not a target
                     y = _target_year_near(s, pm.start(), lang, after=b_year, avoid=claimed_years)
                     win = s[max(0, pm.start() - 150) : pm.end() + 60]
                     found.append((TargetType.REDUCTION, pct, y, win))
                     break
             for kind, pct, year, ctx in found:
-                if year is None:
+                if year is None or (kind == TargetType.RENEWABLE and not pct):
                     continue
                 scopes = _scopes_near(ctx) if kind == TargetType.REDUCTION else []
                 key = (kind, pct, year)
