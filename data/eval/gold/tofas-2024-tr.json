@@ -1,0 +1,75 @@
+{
+  "id": "tofas-2024-tr",
+  "company": "Tofaş Türk Otomobil Fabrikası A.Ş.",
+  "country": "TR",
+  "sector": "automotive",
+  "language": "tr",
+  "report_year": 2024,
+  "url": "https://www.tofas.com.tr/Surdurulebilirlik/SurdurulebilirlikRaporlari/PublishingImages/Tofa%C5%9F_TSRS_Uyumlu_Surdurulebilirlik_Raporu_2024.pdf",
+  "sha256": "1507fa5d9b7f2cefc733ac498d6748aabd70930065861e9a894dc98320ed98f3",
+  "pages": 27,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 21385.0,
+      "unit": "tCO2e",
+      "page": 21,
+      "as_printed": "Toplam Doğrudan Sera Gazı Emisyonları (SY + HY + DD) 21.385 tCO₂e",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2024,
+      "value": 26330.0,
+      "unit": "tCO2e",
+      "page": 21,
+      "as_printed": "Toplam Dolaylı Sera Gazı Emisyonları (ED) 26.330 tCO₂e",
+      "note": "report states scope 2 is location-based"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2024,
+      "value": 47715.0,
+      "unit": "tCO2e",
+      "page": 21,
+      "as_printed": "Toplam Sera Gazı Emisyonları (SY+HY+DD+ED) 47.715 tCO₂e",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2021,
+      "value": 98894.0,
+      "unit": "tCO2e",
+      "page": 24,
+      "as_printed": "Kapsam 1 ve 2 toplam ... 2021–2024 döneminde 98.894 tCO₂e’den 47.715 tCO₂e’ye",
+      "note": "scope 1+2, base year"
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 50,
+      "base_year": 2021,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 24,
+      "text": "Kapsam 1 ve Kapsam 2 sera gazı emisyonlarını 2030 yılına kadar 2021 yılına oranla %50 oranında azaltmayı"
+    },
+    {
+      "type": "carbon_neutral",
+      "scopes": [],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 24,
+      "text": "2050 yılı itibarıyla ise karbon nötr ... tesis haline gelmeyi"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)"
+}

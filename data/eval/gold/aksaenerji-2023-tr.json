@@ -1,0 +1,115 @@
+{
+  "id": "aksaenerji-2023-tr",
+  "company": "Aksa Enerji Üretim A.Ş.",
+  "country": "TR",
+  "sector": "energy",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://www.aksaenerji.com.tr/media/qj1npiij/2023-surdurulebilirlik-raporu.pdf",
+  "sha256": "f788cbadede198a13b14b0610c9f5dbf46a0f9909fef481050f17797bb06a669",
+  "pages": 116,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 6902004.04,
+      "unit": "tCO2e",
+      "page": 79,
+      "as_printed": "Kapsam 1 Toplam tCO2eş 6.902.004,04",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 3266804.0,
+      "unit": "tCO2e",
+      "page": 79,
+      "as_printed": "Kapsam 1 Toplam tCO2eş 2022: 3.266.804",
+      "note": "2021-2022 domestic plants only (footnote *)"
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 4026325.0,
+      "unit": "tCO2e",
+      "page": 79,
+      "as_printed": "Kapsam 1 Toplam tCO2eş 2021: 4.026.325",
+      "note": "domestic plants only"
+    },
+    {
+      "metric": "scope2",
+      "year": 2023,
+      "value": 10496.33,
+      "unit": "tCO2e",
+      "page": 79,
+      "as_printed": "Kapsam 2 Toplam tCO2eş 10.496,33",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 1616614.02,
+      "unit": "tCO2e",
+      "page": 79,
+      "as_printed": "Kapsam 3 Toplam tCO2eş 1.616.614,02",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 868042.1,
+      "unit": "t",
+      "page": 87,
+      "as_printed": "Atık Değerleri Toplam ton 868.042,1",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 879416.6,
+      "unit": "t",
+      "page": 87,
+      "as_printed": "Toplam ton 2022: 879.416,6",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2021,
+      "value": 859482.2,
+      "unit": "t",
+      "page": 87,
+      "as_printed": "Toplam ton 2021: 859.482,2",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2023,
+      "value": 24842077.0,
+      "unit": "m3",
+      "page": 88,
+      "as_printed": "Toplam Su Tüketimi 24.842.077,00",
+      "note": "table is by source (municipal/surface/sea/ground), i.e. effectively withdrawal, but labelled consumption"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2022,
+      "value": 20705372.0,
+      "unit": "m3",
+      "page": 88,
+      "as_printed": "Toplam Su Tüketimi 2022: 20.705.372,00",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2021,
+      "value": 10088904.4,
+      "unit": "m3",
+      "page": 88,
+      "as_printed": "Toplam Su Tüketimi 2021: 10.088.904,40",
+      "note": ""
+    }
+  ],
+  "targets": [],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Energy table on p81 is electricity consumption only (Toplam 588.680,6 MWh in 2023), not total energy, so not labelled as 'energy'. No quantified company-level climate target found. Scope 1 jump 2022->2023 is partly boundary change (international plants added)."
+}

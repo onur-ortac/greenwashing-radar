@@ -1,0 +1,79 @@
+{
+  "id": "tofas-2021-tr",
+  "company": "Tofaş Türk Otomobil Fabrikası A.Ş.",
+  "country": "TR",
+  "sector": "automotive",
+  "language": "tr",
+  "report_year": 2021,
+  "url": "https://tofas.com.tr/Surdurulebilirlik/SurdurulebilirlikRaporlari/Documents/2021_surdurulebilirlik_tr.pdf",
+  "sha256": "98403fccfb0aa052285adf71b4d4a39eb419ccdd3276ee7afa03d8ac64a18ca5",
+  "pages": 56,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 55191.0,
+      "unit": "tCO2e",
+      "page": 35,
+      "as_printed": "doğrudan sera gazı (Kapsam 1) emisyonlarının değeri 55.191 ton CO2e",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2021,
+      "value": 47726.0,
+      "unit": "tCO2e",
+      "page": 35,
+      "as_printed": "dolaylı sera gazı (Kapsam 2) emisyonlarının değeri 47.726 ton CO2e",
+      "note": "location/market not specified"
+    },
+    {
+      "metric": "energy",
+      "year": 2021,
+      "value": 246420.0,
+      "unit": "MWh",
+      "page": 34,
+      "as_printed": "Toplam Enerji Tüketimi 887.105 GJ",
+      "note": "887105 GJ x 0.27778; body text on same page says 906.678 GJ (inconsistent)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2019,
+      "value": 104187.0,
+      "unit": "tCO2e",
+      "page": 20,
+      "as_printed": "2019 yılında da toplam 104.187 CO2e olmak üzere Kapsam 1 ve Kapsam 2",
+      "note": "scope 1+2 base year"
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 50,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 20,
+      "text": "Kapsam 1 ve Kapsam 2 emisyonlarını 2030 yılına kadar 2019 yılına oranla %50 azaltmayı taahhüt etmiştir"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 14,
+      "base_year": 2021,
+      "target_year": 2024,
+      "intensity": true,
+      "page": 35,
+      "text": "2024 yılına kadar 0,389 ton CO2/araç olan ... GHG yoğunluk emisyon trendini 0,335 seviyesine düşürerek %14"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Same 2030 -50% S1+2 target is stated with base year 2019 here but base year 2021 in tofas-2024-tr (p24): baseline shift, useful cross-report consistency case."
+}

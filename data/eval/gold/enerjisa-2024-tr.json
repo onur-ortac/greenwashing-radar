@@ -1,0 +1,240 @@
+{
+  "id": "enerjisa-2024-tr",
+  "company": "Enerjisa Enerji A.Ş.",
+  "country": "TR",
+  "sector": "utilities",
+  "language": "tr",
+  "report_year": 2024,
+  "url": "https://www.enerjisainvestorrelations.com/medium/ReportAndPresentation/File/3559/enerjisa2024surdurulebilirlikraporu.pdf",
+  "sha256": "33f5169790e26c5e0fc33dd0b86896df2c2d9b1f7caec8a9f2a11542b1d76b93",
+  "pages": 186,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 40314.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Kapsam 1 ... 2024: 40.314",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 48554.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Kapsam 1 2023: 48.554",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 45280.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Kapsam 1 2022: 45.280",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2024,
+      "value": 1555398.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Kapsam 2 / Elektrik tüketimi - Piyasa bazlı 2024: 1.555.398",
+      "note": "dominated by T&D grid losses"
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 1700774.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Kapsam 2 2023: 1.700.774",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 1590692.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Kapsam 2 2022: 1.590.692",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2024,
+      "value": 21195052.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Kapsam 3 2024: 21.195.052",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 19298007.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Kapsam 3 2023: 19.298.007",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 18661036.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Kapsam 3 2022 (Yeniden): 18.661.036*",
+      "note": "restated; originally 19.877.523"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2024,
+      "value": 22790763.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Toplam Emisyon (Kapsam 1+Kapsam 2+Kapsam 3) 22.790,763",
+      "note": "printed with comma as thousands sep; p92 prints 22.790.763 tCO2e"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 21047335.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Toplam Emisyon 2023: 21.047.335",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 20297008.0,
+      "unit": "tCO2e",
+      "page": 160,
+      "as_printed": "Toplam Emisyon 2022 (Yeniden): 20.297.008*",
+      "note": "restated; originally 21.513.496"
+    },
+    {
+      "metric": "energy",
+      "year": 2024,
+      "value": 130300.0,
+      "unit": "MWh",
+      "page": 160,
+      "as_printed": "Toplam Net Enerji Tüketimi 2024: 130.300 (MWh)",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 153824.0,
+      "unit": "MWh",
+      "page": 160,
+      "as_printed": "Toplam Net Enerji Tüketimi 2023: 153.824",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 150177.0,
+      "unit": "MWh",
+      "page": 160,
+      "as_printed": "Toplam Net Enerji Tüketimi 2022: 150.177",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2024,
+      "value": 83419.0,
+      "unit": "m3",
+      "page": 161,
+      "as_printed": "Toplam Su Çekimi 83.419",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 97251.0,
+      "unit": "m3",
+      "page": 161,
+      "as_printed": "Toplam Su Çekimi 2023: 97.251",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 102589.0,
+      "unit": "m3",
+      "page": 161,
+      "as_printed": "Toplam Su Çekimi 2022: 102.589",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2024,
+      "value": 10187.0,
+      "unit": "t",
+      "page": 161,
+      "as_printed": "Toplam Atık 10.187",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 15235.0,
+      "unit": "t",
+      "page": 161,
+      "as_printed": "Toplam Atık 2023: 15.235",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 11401.0,
+      "unit": "t",
+      "page": 161,
+      "as_printed": "Toplam Atık 2022: 11.401",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 30,
+      "base_year": 2021,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 53,
+      "text": "Kapsam 1 ve 2 emisyonlarımızı 2030 yılına kadar 2021 referans yılına kıyasla %30 azaltacağız"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 40,
+      "base_year": 2021,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 53,
+      "text": "Kapsam 3 ... satılan elektrik emisyon yoğunluğunu 2030 yılına kadar 2021 referans yılına kıyasla %40 oranında azaltacağız"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 54,
+      "text": "2050 yılına kadar net sıfır CO2 emisyonuna ulaşmayı hedefliyoruz"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)"
+}

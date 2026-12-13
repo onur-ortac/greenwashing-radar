@@ -1,0 +1,86 @@
+{
+  "id": "brisa-2022-tr",
+  "company": "Brisa Bridgestone Sabancı Lastik A.Ş.",
+  "country": "TR",
+  "sector": "manufacturing",
+  "language": "tr",
+  "report_year": 2022,
+  "url": "https://www.brisa.com.tr/uploads/docs/Brisa_2022_Surdurulebilirlik_Raporu_TR.pdf",
+  "sha256": "1c61cb34b6d0b493cb4ea8b76b10bee1c6e8e95b9a91471603b8023716f5e7dd",
+  "pages": 88,
+  "kpis": [
+    {
+      "metric": "renewable_share",
+      "year": 2022,
+      "value": 44.0,
+      "unit": "%",
+      "page": 59,
+      "as_printed": "Yenilenebilir Enerji Oranı (%) (Yenilenebilir Elektrik Tüketiminin Toplam Elektrik Tüketimdeki Payı) 44",
+      "note": "share of electricity"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 101909.0,
+      "unit": "m3",
+      "page": 59,
+      "as_printed": "Kaynaklarına Göre Toplam Su Kullanımı (m3) Şebeke Suyu (İzmit+Aksaray) 101.909",
+      "note": "only municipal source row printed"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2021,
+      "value": 103765.0,
+      "unit": "m3",
+      "page": 59,
+      "as_printed": "Şebeke Suyu (İzmit+Aksaray) 2021: 103.765",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2020,
+      "value": 117040.0,
+      "unit": "m3",
+      "page": 59,
+      "as_printed": "Şebeke Suyu (İzmit+Aksaray) 2020: 117.040",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 56,
+      "base_year": 2020,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 30,
+      "text": "2020 yılını ve 1.5 derece senaryosunu baz alarak 2030’da Kapsam 1 ve Kapsam 2 doğrudan emisyonlarımızı %56 azaltmayı"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 30,
+      "text": "2050’de ise net sıfıra ulaşmayı"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 50,
+      "base_year": null,
+      "target_year": null,
+      "intensity": false,
+      "page": 15,
+      "text": "Yenilenebilir enerji (elektrik) tüketim oranımızı %50 'ye çıkarmak (Yeni Hedef)"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Scope 1/2 emissions are disclosed ONLY as intensity indices (2012=100 / 2018=100), no absolute tCO2e (p59) - good test case for 'no absolute emissions' flag. Waste given only by hazardous/non-hazardous split (p60)."
+}

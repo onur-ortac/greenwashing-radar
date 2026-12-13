@@ -99,13 +99,35 @@ def target_match(pred_targets, gold_targets) -> int:
     return hits
 
 
+def split_of(doc_id: str, forced_dev: tuple[str, ...] = ("thy-2023-tr",)) -> str:
+    """Deterministic dev/test split (~40/60) by hashing the id.
+
+    Extractor rules may only be tuned by looking at *dev* errors; the README reports *test*.
+    Reports inspected during development before the split existed are forced into dev.
+    """
+    import hashlib
+
+    if doc_id in forced_dev:
+        return "dev"
+    return "dev" if int(hashlib.sha1(doc_id.encode()).hexdigest(), 16) % 10 < 4 else "test"
+
+
 def evaluate(
-    gold_dir: Path, reports_dir: Path, tol: float = 0.01, llm=None, ids: list[str] | None = None
+    gold_dir: Path,
+    reports_dir: Path,
+    tol: float = 0.01,
+    llm=None,
+    ids: list[str] | None = None,
+    split: str | None = None,
 ) -> EvalReport:
     rep = EvalReport()
     for gp in sorted(Path(gold_dir).glob("*.json")):
         gold = json.loads(gp.read_text(encoding="utf-8"))
         if ids and gold["id"] not in ids:
+            continue
+        if split and split_of(gold["id"]) != split:
+            continue
+        if split and split_of(gold["id"]) != split:
             continue
         pdf = Path(reports_dir) / f"{gold['id']}.pdf"
         if not pdf.exists():

@@ -109,7 +109,9 @@ REJECT = re.compile(
 )
 PLACEHOLDER = re.compile(r"^(?:-|–|—|n/?a|na|n\.a\.|nd|n/?r|yok|\*)$", re.I)
 TOKEN_RE = re.compile(
-    r"%\s?\d{1,3}(?:[.,]\d+)?(?![\d])|[-−]?\(?\d[\d.,  ]*\d\)?%?|[-−]?\d%?|(?<!\w)(?:-|–|—|n/?a|N/?A|n\.a\.)(?!\w)"
+    r"%\s?\d{1,3}(?:[.,]\d+)?(?![\d])"
+    r"|[-−]?\(?(?<![\d.,])(?:\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?|\d{1,3}(?:[  ]\d{3})+(?![.,]?\d)(?:[.,]\d+)?|\d+(?:[.,]\d+)?)\)?%?"
+    r"|(?<!\w)(?:-|–|—|n/?a|N/?A|n\.a\.)(?!\w)"
 )
 UNIT_STRIP = re.compile(
     r"co\s?[2₂]\s*-?\s*e?q?|m[3³]|ch4|n2o|sf6|hfcs?|pfcs?|nf3|(scope|kapsam)\s*\d(\s*(\+|&|and|ve|,)\s*\d)*|"
@@ -306,7 +308,11 @@ def extract_from_line(
         conf += 0.1
     if header:
         conf += 0.15
-        for year, (tok, v) in zip(header, cells, strict=False):
+        # Align cells to years from the right: extra leading columns are usually restated or
+        # base-year figures ("2022 | 2022 (restated) | 2023 | 2024"); trailing "% change"
+        # columns were already removed above.
+        n = min(len(header), len(cells))
+        for year, (tok, v) in zip(header[-n:], cells[-n:], strict=True):
             if v is None or v < 0:
                 continue
             out.append(

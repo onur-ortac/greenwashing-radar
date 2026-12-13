@@ -24,6 +24,7 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--reports", default="data/reports")
     e.add_argument("--llm", default="none")
     e.add_argument("--out", default=None)
+    e.add_argument("--split", choices=["dev", "test"], default=None)
     s = sub.add_parser("bench", help="synthetic benchmark")
     s.add_argument("-n", type=int, default=200)
     args = ap.parse_args(argv)
@@ -66,7 +67,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "eval":
         from .evaluation import evaluate
 
-        rep = evaluate(Path(args.gold), Path(args.reports), llm=get_provider(args.llm))
+        rep = evaluate(Path(args.gold), Path(args.reports), llm=get_provider(args.llm), split=args.split)
         out = {"summary": rep.summary(), "per_doc": rep.per_doc}
         txt = json.dumps(out, ensure_ascii=False, indent=2)
         if args.out:

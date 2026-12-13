@@ -1,0 +1,133 @@
+{
+  "id": "aygaz-2024-tr",
+  "company": "Aygaz A.Ş.",
+  "country": "TR",
+  "sector": "energy",
+  "language": "tr",
+  "report_year": 2024,
+  "url": "https://kurumsal.aygaz.com.tr/uploads/kurumsal/surdurulebilirlik/281475fc_7cdb_47bb_81a7_387d4bfa3b16__aygaz-2024-tsrs.pdf",
+  "sha256": "dae374183090fc7c8f75f4e5a2058f35d2539c46398e399de067ebf803c58ff2",
+  "pages": 25,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 4200.0,
+      "unit": "tCO2e",
+      "page": 16,
+      "as_printed": "Kapsam 1 (ton CO2e) 4.200",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2024,
+      "value": 7717.0,
+      "unit": "tCO2e",
+      "page": 16,
+      "as_printed": "Kapsam 2 (ton CO2e)* 7.717",
+      "note": "* lokasyon bazlı"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2024,
+      "value": 11917.0,
+      "unit": "tCO2e",
+      "page": 16,
+      "as_printed": "Toplam (Kapsam 1 ve 2) 11.917",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 6550.0,
+      "unit": "tCO2e",
+      "page": 15,
+      "as_printed": "2023 yılında 6.550 ton CO2e olan Kapsam 1 emisyonu",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2023,
+      "value": 8355.0,
+      "unit": "tCO2e",
+      "page": 15,
+      "as_printed": "2023 yılında 8.355 ton CO2e olan Kapsam 2 emisyonu",
+      "note": "location-based per p15"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 14905.0,
+      "unit": "tCO2e",
+      "page": 13,
+      "as_printed": "2023 yılında 14.905 ton CO₂e olan toplam Kapsam 1 ve 2",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 15050.0,
+      "unit": "tCO2e",
+      "page": 13,
+      "as_printed": "2022 yılında 15.050 ton CO₂e ... toplam Kapsam 1 ve 2",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2024,
+      "value": 167707.0,
+      "unit": "m3",
+      "page": 16,
+      "as_printed": "(1): Çekilen Toplam Su Miktarı = 167.707 m3",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2024,
+      "value": 69348.0,
+      "unit": "m3",
+      "page": 16,
+      "as_printed": "Tablo 4. Temiz Su Tüketimi Metrikleri 2024 69.348",
+      "note": "SASB line on same page prints 69.347 m3"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2023,
+      "value": 94278.0,
+      "unit": "m3",
+      "page": 15,
+      "as_printed": "2023 yılında temiz su tüketimi 94.278 m³",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 50,
+      "base_year": 2017,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 14,
+      "text": "2017 baz yılına göre 2030 yılına kadar Kapsam 1 ve Kapsam 2 emisyonlarında %50 azaltım"
+    },
+    {
+      "type": "carbon_neutral",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 16,
+      "text": "Aygaz’ın 2050 yılına kadar karbon nötr olma ... hedefleri"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Also targets: process hazardous waste -50% vs 2017 by 2030; clean water consumption -25% vs 2023 by 2030 (p14) - non-climate, not encoded."
+}

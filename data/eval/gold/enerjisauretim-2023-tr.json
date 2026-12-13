@@ -1,0 +1,61 @@
+{
+  "id": "enerjisauretim-2023-tr",
+  "company": "Enerjisa Üretim Santralleri A.Ş.",
+  "country": "TR",
+  "sector": "energy",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://enerjisauretim.com.tr/_assets/pdf/enerjisa-uretim-2023-surdurulebilirlik-raporu.pdf",
+  "sha256": "84ef16a5cf17b990ff155aca267085f619ffbc238062a2c5e562edc22575518b",
+  "pages": 19,
+  "kpis": [
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 69770.0,
+      "unit": "tCO2e",
+      "page": 7,
+      "as_printed": "(Baz yıl 2022, 69.770 ton CO2-e)",
+      "note": "scope 3 base-year value"
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2045,
+      "intensity": false,
+      "page": 7,
+      "text": "En geç 2045 yılında net sıfır karbon şirket olmayı hedefliyoruz"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 18,
+      "base_year": 2021,
+      "target_year": 2026,
+      "intensity": true,
+      "page": 7,
+      "text": "2026’ya kadar Kapsam 1 + Kapsam 2 emisyon yoğunluğunda %18 azalma (Baz yıl 2021, 458 g CO2-e/kWh)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 20,
+      "base_year": 2022,
+      "target_year": 2035,
+      "intensity": false,
+      "page": 7,
+      "text": "2022 temel yılı ile karşılaştırıldığında, 2035’e kadar Kapsam 3 emisyonlarımızı %20 azaltacağız"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "19-page summary edition: targets stated, but no current-year scope 1/2 absolute figures in the document."
+}
