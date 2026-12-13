@@ -56,7 +56,7 @@ def is_year(v: float, raw: str) -> bool:
 
 # ---------------------------------------------------------------- units
 # (regex, canonical unit, multiplier to canonical)
-_MILLION = r"(?:million|mn|mio|milyon|m)"
+_MILLION = r"(?:million|mn|mio|milyon)"
 _THOUSAND = r"(?:thousand|'000|000s|bin|k|1[,.]000)"
 UNIT_PATTERNS: list[tuple[re.Pattern[str], str, float]] = [
     # emissions
@@ -68,7 +68,10 @@ UNIT_PATTERNS: list[tuple[re.Pattern[str], str, float]] = [
         "tCO2e",
         1e6,
     ),
-    (re.compile(r"\bmt\s*co\s?[2₂]\s*-?\s*e?(?:q)?\b", re.I), "tCO2e", 1e6),
+    # "MtCO2e" (capital M, small t) = million tonnes; "mtCO2e"/"MTCO2e"/"MT CO2e" = metric tonnes (US usage)
+    (re.compile(r"\bMt\s*CO\s?[2₂]\s*-?\s*e?(?:q)?\b|\bMt\b"), "tCO2e", 1e6),
+    (re.compile(r"\b(?:mt|MT|mT)\s*co\s?[2₂]\s*-?\s*e?(?:q)?\b|\bmetric\s+tons?\b", re.I), "tCO2e", 1.0),
+    (re.compile(r"\bkt\b"), "tCO2e", 1e3),
     (
         re.compile(
             rf"\b{_THOUSAND}\s*(?:metric\s+)?(?:tonnes?|tons?|t)\s*(?:of\s*)?co\s?[2₂]", re.I

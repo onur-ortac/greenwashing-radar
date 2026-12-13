@@ -39,3 +39,11 @@ def test_parse_number(raw, expected):
 def test_find_unit(text, unit, mult):
     u = find_unit(text)
     assert u[0] == unit and u[1] == pytest.approx(mult)
+
+
+@pytest.mark.parametrize(
+    "text,mult",
+    [("MtCO2e", 1e6), ("Mt", 1e6), ("mt CO2e", 1), ("MTCO2e", 1), ("metric tons CO2e", 1), ("kt", 1e3)],
+)
+def test_megatonne_vs_metric_ton(text, mult):
+    assert find_unit(text, "tCO2e")[1] == mult

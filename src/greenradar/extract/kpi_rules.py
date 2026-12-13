@@ -115,8 +115,8 @@ PER_UNIT = re.compile(
 )
 PLACEHOLDER = re.compile(r"^(?:-|–|—|n/?a|na|n\.a\.|nd|n/?r|yok|\*)$", re.I)
 TOKEN_RE = re.compile(
-    r"%\s?\d{1,3}(?:[.,]\d+)?(?![\d])"
-    r"|[-−]?\(?(?<![\d.,])(?:\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?|\d{1,3}(?:[  ]\d{3})+(?![.,]?\d)(?:[.,]\d+)?|\d+(?:[.,]\d+)?)\)?%?"
+    r"%\s?\(?\d{1,3}(?:[.,]\d+)?\)?(?![\d])|\(%\s?\d{1,3}(?:[.,]\d+)?\)"
+    r"|[-−]?\(?(?<![\d.,A-Za-z])(?:\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?|\d{1,3}(?:[  ]\d{3})+(?![.,]?\d)(?:[.,]\d+)?|\d+(?:[.,]\d+)?)\)?%?"
     r"|(?<!\w)(?:-|–|—|n/?a|N/?A|n\.a\.)(?!\w)"
 )
 UNIT_STRIP = re.compile(
@@ -179,7 +179,7 @@ def _cells(rest: str, lang: str) -> list[tuple[str, float | None]]:
         if PLACEHOLDER.match(t):
             cells.append((t, None))
             continue
-        if t.endswith("%") or t.startswith("%"):
+        if "%" in t:
             cells.append((t, None))  # percentage column (e.g. YoY change)
             continue
         v = parse_number(t, lang)
@@ -325,11 +325,11 @@ def extract_from_line(
     if unit:
         conf += 0.25
     else:
-        unit_ctx = _context_unit(lines, idx, metric, page_text)
+        unit_ctx = _context_unit(lines, idx, metric, page_text) if " | " in line else None
         if unit_ctx:
             unit = unit_ctx[:3]
             conf += unit_ctx[3]
-        elif canon == "tCO2e":
+        elif canon == "tCO2e" and " | " in line:
             unit = ("tCO2e", scale_word_multiplier(" ".join(lines[max(0, idx - 8) : idx + 1])), "")
             conf -= 0.1
         else:
