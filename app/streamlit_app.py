@@ -26,6 +26,8 @@ T = {
         "flags": "Flags",
         "noflags": "No flags raised.",
         "kpis": "Extracted KPIs",
+        "calib": "On the 41 development reports, values with confidence ≥ 0.9 were right 95% of the time, values below 0.7 about 70%. Rows marked 'check' deserve a look at the cited page.",
+        "check": "check",
         "targets": "Climate targets",
         "trend": "Emissions vs. target path",
         "ask": "Ask the report",
@@ -43,6 +45,8 @@ T = {
         "flags": "Uyarılar",
         "noflags": "Uyarı yok.",
         "kpis": "Çıkarılan göstergeler",
+        "calib": "41 geliştirme raporunda güveni 0,9 ve üstü olan değerler %95 oranında doğruydu, 0,7'nin altındakiler ise yaklaşık %70. 'kontrol et' işaretli satırlar için kaynak sayfaya bakmak gerekir.",
+        "check": "kontrol et",
         "targets": "İklim hedefleri",
         "trend": "Emisyonlar ve hedef yolu",
         "ask": "Rapora soru sorun",
@@ -189,6 +193,7 @@ if data:
             )
 
     st.subheader(t["kpis"])
+    st.caption(t["calib"])
     st.dataframe(
         pd.DataFrame(
             [
@@ -199,6 +204,7 @@ if data:
                     "unit": k.unit,
                     "page": k.page,
                     "confidence": k.confidence,
+                    "": "⚠ " + t["check"] if k.confidence < 0.7 else "",
                     "method": k.method,
                     "evidence": k.evidence,
                 }
