@@ -10,8 +10,22 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass, field
 
-COMPANIES_EN = ["Northwind Metals", "Bluepeak Foods", "Helios Cement", "Arcadia Textiles", "Vertex Logistics", "Lumen Chemicals"]
-COMPANIES_TR = ["Anadolu Çimento A.Ş.", "Ege Tekstil A.Ş.", "Marmara Gıda A.Ş.", "Toros Kimya A.Ş.", "Kuzey Lojistik A.Ş.", "Boğaziçi Metal A.Ş."]
+COMPANIES_EN = [
+    "Northwind Metals",
+    "Bluepeak Foods",
+    "Helios Cement",
+    "Arcadia Textiles",
+    "Vertex Logistics",
+    "Lumen Chemicals",
+]
+COMPANIES_TR = [
+    "Anadolu Çimento A.Ş.",
+    "Ege Tekstil A.Ş.",
+    "Marmara Gıda A.Ş.",
+    "Toros Kimya A.Ş.",
+    "Kuzey Lojistik A.Ş.",
+    "Boğaziçi Metal A.Ş.",
+]
 
 
 @dataclass
@@ -65,7 +79,11 @@ def generate(seed: int, language: str | None = None) -> SyntheticReport:
     s2 = {y: round(v) for y, v in s2.items()}
     disclose_s3 = rng.random() < 0.6
     s3_ratio = rng.uniform(3, 8)
-    s3 = {y: round((s1[y] + s2[y]) * s3_ratio * rng.uniform(0.98, 1.02)) for y in years} if disclose_s3 else {}
+    s3 = (
+        {y: round((s1[y] + s2[y]) * s3_ratio * rng.uniform(0.98, 1.02)) for y in years}
+        if disclose_s3
+        else {}
+    )
     energy = {y: round(s1[y] * rng.uniform(3, 6)) for y in years}  # MWh
     water = {y: round(rng.uniform(50_000, 5_000_000)) for y in years}  # m3
     renew = {y: round(rng.uniform(5, 60)) for y in years}
@@ -76,12 +94,22 @@ def generate(seed: int, language: str | None = None) -> SyntheticReport:
     if offsets:
         planted.add("NEUTRALITY_VIA_OFFSETS")
 
-    kpis = {"scope1": s1, "scope2_market": s2, "energy": energy, "water_withdrawal": water, "renewable_share": renew}
+    kpis = {
+        "scope1": s1,
+        "scope2_market": s2,
+        "energy": energy,
+        "water_withdrawal": water,
+        "renewable_share": renew,
+    }
     if s3:
         kpis["scope3"] = s3
 
     # unit variants exercise normalisation
-    ghg_unit = rng.choice(["tCO2e", "ktCO2e"]) if lang == "en" else rng.choice(["ton CO2e", "bin ton CO2e"])
+    ghg_unit = (
+        rng.choice(["tCO2e", "ktCO2e"])
+        if lang == "en"
+        else rng.choice(["ton CO2e", "bin ton CO2e"])
+    )
     ghg_div = 1000 if ghg_unit.startswith(("kt", "bin")) else 1
     energy_unit = rng.choice(["MWh", "GJ"])
     energy_mult = 3.6 if energy_unit == "GJ" else 1
@@ -95,19 +123,37 @@ def generate(seed: int, language: str | None = None) -> SyntheticReport:
     tr = lang == "tr"
     pages: list[list[tuple[float, float, str]]] = []
     # page 1: narrative
-    p1 = [(50, 60, f"{company} - {ry} {'Sürdürülebilirlik Raporu' if tr else 'Sustainability Report'}")]
+    p1 = [
+        (
+            50,
+            60,
+            f"{company} - {ry} {'Sürdürülebilirlik Raporu' if tr else 'Sustainability Report'}",
+        )
+    ]
     if tr:
         sentences = [
             f"Kapsam 1 ve 2 emisyonlarımızı {tgt_year} yılına kadar {base_year} yılına göre %{target_pct} azaltmayı hedefliyoruz.",
-            *(["2050 yılına kadar net sıfır emisyona ulaşmayı taahhüt ediyoruz."] if net_zero else []),
-            *(["Bu hedefe ulaşmak için karbon kredisi ve dengeleme projelerinden yararlanıyoruz."] if offsets else []),
+            *(
+                ["2050 yılına kadar net sıfır emisyona ulaşmayı taahhüt ediyoruz."]
+                if net_zero
+                else []
+            ),
+            *(
+                ["Bu hedefe ulaşmak için karbon kredisi ve dengeleme projelerinden yararlanıyoruz."]
+                if offsets
+                else []
+            ),
             "Çevre dostu ürünlerimizle yeşil bir gelecek inşa ediyoruz.",
         ]
     else:
         sentences = [
             f"We aim to reduce absolute Scope 1 and 2 emissions by {target_pct}% by {tgt_year} from a {base_year} baseline.",
             *(["We are committed to reaching net zero emissions by 2050."] if net_zero else []),
-            *(["We will use carbon credits and offset projects on the way to net zero."] if offsets else []),
+            *(
+                ["We will use carbon credits and offset projects on the way to net zero."]
+                if offsets
+                else []
+            ),
             "Our eco-friendly products help build a greener future.",
         ]
     y = 100
@@ -117,17 +163,56 @@ def generate(seed: int, language: str | None = None) -> SyntheticReport:
     pages.append(p1)
     # page 2: KPI table
     cols = [300, 380, 460]
-    p2 = [(50, 60, "Çevresel Performans Göstergeleri" if tr else "Environmental Performance Indicators")]
-    p2 += [(50, 100, "Gösterge" if tr else "Indicator")] + [(x, 100, str(yv)) for x, yv in zip(cols, years, strict=True)]
+    p2 = [
+        (
+            50,
+            60,
+            "Çevresel Performans Göstergeleri" if tr else "Environmental Performance Indicators",
+        )
+    ]
+    p2 += [(50, 100, "Gösterge" if tr else "Indicator")] + [
+        (x, 100, str(yv)) for x, yv in zip(cols, years, strict=True)
+    ]
     rows = [
-        (f"Kapsam 1 emisyonları ({ghg_unit})" if tr else f"Scope 1 emissions ({ghg_unit})", s1, ghg_div, 1),
-        (f"Kapsam 2 emisyonları - piyasa bazlı ({ghg_unit})" if tr else f"Scope 2 emissions - market-based ({ghg_unit})", s2, ghg_div, 1),
+        (
+            f"Kapsam 1 emisyonları ({ghg_unit})" if tr else f"Scope 1 emissions ({ghg_unit})",
+            s1,
+            ghg_div,
+            1,
+        ),
+        (
+            f"Kapsam 2 emisyonları - piyasa bazlı ({ghg_unit})"
+            if tr
+            else f"Scope 2 emissions - market-based ({ghg_unit})",
+            s2,
+            ghg_div,
+            1,
+        ),
     ]
     if s3:
-        rows.append((f"Kapsam 3 emisyonları ({ghg_unit})" if tr else f"Scope 3 emissions ({ghg_unit})", s3, ghg_div, 1))
+        rows.append(
+            (
+                f"Kapsam 3 emisyonları ({ghg_unit})" if tr else f"Scope 3 emissions ({ghg_unit})",
+                s3,
+                ghg_div,
+                1,
+            )
+        )
     rows += [
-        (f"Toplam enerji tüketimi ({energy_unit})" if tr else f"Total energy consumption ({energy_unit})", energy, 1, energy_mult),
-        (f"Toplam su çekimi ({water_unit})" if tr else f"Total water withdrawal ({water_unit})", water, water_div, 1),
+        (
+            f"Toplam enerji tüketimi ({energy_unit})"
+            if tr
+            else f"Total energy consumption ({energy_unit})",
+            energy,
+            1,
+            energy_mult,
+        ),
+        (
+            f"Toplam su çekimi ({water_unit})" if tr else f"Total water withdrawal ({water_unit})",
+            water,
+            water_div,
+            1,
+        ),
     ]
     y = 125
     for label, series, div, mult in rows:
@@ -135,15 +220,28 @@ def generate(seed: int, language: str | None = None) -> SyntheticReport:
         for x, yr in zip(cols, years, strict=True):
             p2.append((x, y, cell(series[yr], div, mult)))
         y += 22
-    p2.append((50, y, "Yenilenebilir elektrik oranı (%)" if tr else "Renewable electricity share (%)"))
+    p2.append(
+        (50, y, "Yenilenebilir elektrik oranı (%)" if tr else "Renewable electricity share (%)")
+    )
     for x, yr in zip(cols, years, strict=True):
         p2.append((x, y, f"{renew[yr]}%" if not tr else f"%{renew[yr]}"))
     pages.append(p2)
 
     return SyntheticReport(
-        id=f"synthetic-{seed}-{lang}", language=lang, company=company, years=years, kpis=kpis,
-        target={"type": "reduction", "scopes": ["scope1", "scope2"], "target_pct": target_pct, "base_year": base_year, "target_year": tgt_year},
-        planted_flags=planted, pages=pages,
+        id=f"synthetic-{seed}-{lang}",
+        language=lang,
+        company=company,
+        years=years,
+        kpis=kpis,
+        target={
+            "type": "reduction",
+            "scopes": ["scope1", "scope2"],
+            "target_pct": target_pct,
+            "base_year": base_year,
+            "target_year": tgt_year,
+        },
+        planted_flags=planted,
+        pages=pages,
     )
 
 
@@ -156,7 +254,11 @@ def to_pdf_bytes(rep: SyntheticReport) -> bytes:
         for x, y, text in items:
             right = (560 if len(text) > 60 else 290) if x < 100 else x + 78
             # insert_htmlbox ships Unicode fallback fonts, so Turkish glyphs (ı, ş, ğ, İ) survive
-            page.insert_htmlbox(pymupdf.Rect(x, y - 10, right, y + 30), text, css="* {font-size: 8.5px; font-family: sans-serif;}")
+            page.insert_htmlbox(
+                pymupdf.Rect(x, y - 10, right, y + 30),
+                text,
+                css="* {font-size: 8.5px; font-family: sans-serif;}",
+            )
     data = doc.tobytes()
     doc.close()
     return data

@@ -23,7 +23,11 @@ def get_provider(name: str | None = None) -> LLMProvider | None:
 
     "anthropic" (default when ANTHROPIC_API_KEY is set) | "mock" | "none".
     """
-    name = (name or os.getenv("GREENRADAR_LLM") or ("anthropic" if os.getenv("ANTHROPIC_API_KEY") else "none")).lower()
+    name = (
+        name
+        or os.getenv("GREENRADAR_LLM")
+        or ("anthropic" if os.getenv("ANTHROPIC_API_KEY") else "none")
+    ).lower()
     if name == "none":
         return None
     if name == "mock":

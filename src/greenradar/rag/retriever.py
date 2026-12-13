@@ -70,7 +70,12 @@ class BM25:
             for q in query:
                 f = tf.get(q)
                 if f:
-                    s += self.idf[q] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * self.len[i] / max(self.avg, 1)))
+                    s += (
+                        self.idf[q]
+                        * f
+                        * (self.k1 + 1)
+                        / (f + self.k1 * (1 - self.b + self.b * self.len[i] / max(self.avg, 1)))
+                    )
             out[i] = s
         return out
 
@@ -81,7 +86,9 @@ class HybridRetriever:
 
         self.chunks = chunks
         self.bm25 = BM25([_tok(c.text) for c in chunks])
-        self.vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=1, sublinear_tf=True, lowercase=True)
+        self.vec = TfidfVectorizer(
+            analyzer="char_wb", ngram_range=(3, 5), min_df=1, sublinear_tf=True, lowercase=True
+        )
         texts = [c.text for c in chunks] or [""]
         self.mat = self.vec.fit_transform(texts)
 

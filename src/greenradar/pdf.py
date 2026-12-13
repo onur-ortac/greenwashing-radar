@@ -50,7 +50,9 @@ def _visual_lines(words: list[tuple], y_tol: float = 3.0) -> list[str]:
     return [x for x in out if x]
 
 
-def load_pdf(source: str | Path | bytes, name: str | None = None, max_pages: int | None = None) -> Document:
+def load_pdf(
+    source: str | Path | bytes, name: str | None = None, max_pages: int | None = None
+) -> Document:
     import pymupdf
 
     if isinstance(source, (bytes, bytearray)):
@@ -66,7 +68,10 @@ def load_pdf(source: str | Path | bytes, name: str | None = None, max_pages: int
             if max_pages is not None and i >= max_pages:
                 break
             # NFKC folds ligatures (ﬁ, ﬂ) and full-width digits that break keyword matching
-            words = [(*w[:4], unicodedata.normalize("NFKC", w[4]), *w[5:]) for w in page.get_text("words")]
+            words = [
+                (*w[:4], unicodedata.normalize("NFKC", w[4]), *w[5:])
+                for w in page.get_text("words")
+            ]
             lines = _visual_lines(words)
             pages.append(Page(number=i + 1, text="\n".join(lines), lines=lines))
     finally:

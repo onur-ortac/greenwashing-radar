@@ -13,7 +13,11 @@ T = TypeVar("T", bound=BaseModel)
 class MockProvider:
     name = "mock"
 
-    def __init__(self, responses: dict | None = None, fn: Callable[[str, str, type | None], object] | None = None):
+    def __init__(
+        self,
+        responses: dict | None = None,
+        fn: Callable[[str, str, type | None], object] | None = None,
+    ):
         self.responses = responses or {}
         self.fn = fn
         self.calls: list[tuple[str, str]] = []

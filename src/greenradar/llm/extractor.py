@@ -93,9 +93,20 @@ def llm_kpis_to_model(ext: LLMExtraction, doc: Document) -> list[KPI]:
         u = ("%", 1.0, "%") if canon == "%" else find_unit(k.unit_as_printed, canon)
         if v is None or u is None:
             continue
-        out.append(KPI(metric=k.metric, value=v * u[1], unit=canon, year=k.year, page=k.page,
-                       evidence=f"LLM: {k.value_as_printed} {k.unit_as_printed}", raw_value=k.value_as_printed,
-                       raw_unit=k.unit_as_printed, confidence=0.85, method="llm"))
+        out.append(
+            KPI(
+                metric=k.metric,
+                value=v * u[1],
+                unit=canon,
+                year=k.year,
+                page=k.page,
+                evidence=f"LLM: {k.value_as_printed} {k.unit_as_printed}",
+                raw_value=k.value_as_printed,
+                raw_unit=k.unit_as_printed,
+                confidence=0.85,
+                method="llm",
+            )
+        )
     return out
 
 
@@ -113,7 +124,9 @@ def merge_kpis(rule: list[KPI], llm: list[KPI]) -> list[KPI]:
     return sorted(merged.values(), key=lambda k: (k.metric.value, k.year or 0))
 
 
-def refine_with_llm(doc: Document, kpis: list[KPI], targets: list[Target], llm, reporting_year: int | None = None):
+def refine_with_llm(
+    doc: Document, kpis: list[KPI], targets: list[Target], llm, reporting_year: int | None = None
+):
     ctx = build_context(doc)
     prompt = (
         f"Report: {doc.name} (language: {doc.language}, reporting year: {reporting_year or 'unknown'}).\n"
@@ -130,8 +143,19 @@ def refine_with_llm(doc: Document, kpis: list[KPI], targets: list[Target], llm, 
     for t in ext.targets:
         if (t.type, t.target_year, t.target_pct) in keys:
             continue
-        new_targets.append(Target(type=t.type, scopes=sorted(set(t.scopes)), target_pct=t.target_pct, base_year=t.base_year,
-                                  target_year=t.target_year, intensity=t.intensity, text=t.quote[:400], page=t.page, method="llm"))
+        new_targets.append(
+            Target(
+                type=t.type,
+                scopes=sorted(set(t.scopes)),
+                target_pct=t.target_pct,
+                base_year=t.base_year,
+                target_year=t.target_year,
+                intensity=t.intensity,
+                text=t.quote[:400],
+                page=t.page,
+                method="llm",
+            )
+        )
     return new_kpis, new_targets
 
 

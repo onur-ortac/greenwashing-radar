@@ -60,11 +60,35 @@ _MILLION = r"(?:million|mn|mio|milyon|m)"
 _THOUSAND = r"(?:thousand|'000|000s|bin|k)"
 UNIT_PATTERNS: list[tuple[re.Pattern[str], str, float]] = [
     # emissions
-    (re.compile(rf"\b{_MILLION}\s*(?:metric\s+)?(?:tonnes?|tons?|t)\s*(?:of\s*)?co\s?[2₂]\s*-?\s*e?", re.I), "tCO2e", 1e6),
+    (
+        re.compile(
+            rf"\b{_MILLION}\s*(?:metric\s+)?(?:tonnes?|tons?|t)\s*(?:of\s*)?co\s?[2₂]\s*-?\s*e?",
+            re.I,
+        ),
+        "tCO2e",
+        1e6,
+    ),
     (re.compile(r"\bmt\s*co\s?[2₂]\s*-?\s*e?(?:q)?\b", re.I), "tCO2e", 1e6),
-    (re.compile(rf"\b{_THOUSAND}\s*(?:metric\s+)?(?:tonnes?|tons?|t)\s*(?:of\s*)?co\s?[2₂]", re.I), "tCO2e", 1e3),
-    (re.compile(r"\bkt\s*co\s?[2₂]|\bkilotonnes?\s*co\s?[2₂]|\bkton\s*co\s?[2₂]", re.I), "tCO2e", 1e3),
-    (re.compile(r"\b(?:metric\s+)?(?:tonnes?|tons?|ton|t)\s*(?:of\s*)?co\s?[2₂]\s*-?\s*(?:e|eq|eşd|eşdeğer)?", re.I), "tCO2e", 1.0),
+    (
+        re.compile(
+            rf"\b{_THOUSAND}\s*(?:metric\s+)?(?:tonnes?|tons?|t)\s*(?:of\s*)?co\s?[2₂]", re.I
+        ),
+        "tCO2e",
+        1e3,
+    ),
+    (
+        re.compile(r"\bkt\s*co\s?[2₂]|\bkilotonnes?\s*co\s?[2₂]|\bkton\s*co\s?[2₂]", re.I),
+        "tCO2e",
+        1e3,
+    ),
+    (
+        re.compile(
+            r"\b(?:metric\s+)?(?:tonnes?|tons?|ton|t)\s*(?:of\s*)?co\s?[2₂]\s*-?\s*(?:e|eq|eşd|eşdeğer)?",
+            re.I,
+        ),
+        "tCO2e",
+        1.0,
+    ),
     (re.compile(r"\btco\s?[2₂]", re.I), "tCO2e", 1.0),
     # energy
     (re.compile(r"\btwh\b", re.I), "MWh", 1e6),

@@ -23,17 +23,78 @@ from .numbers import YEAR_RE, find_unit, parse_number, scale_word_multiplier
 _S = r"[\s\-–:]*"
 
 LABELS: list[tuple[Metric, re.Pattern[str]]] = [
-    (Metric.SCOPE2_LOCATION, re.compile(rf"(scope|kapsam){_S}2\b.*?(location|lokasyon|konum)|(location|lokasyon|konum)[\s\-]*(based|bazl[ıi]|esasl[ıi]).*?(scope|kapsam){_S}2\b", re.I)),
-    (Metric.SCOPE2_MARKET, re.compile(rf"(scope|kapsam){_S}2\b.*?(market|piyasa|pazar)|(market|piyasa|pazar)[\s\-]*(based|bazl[ıi]|esasl[ıi]).*?(scope|kapsam){_S}2\b", re.I)),
-    (Metric.SCOPE1, re.compile(rf"(scope|kapsam){_S}1\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*2)|\bdirect\s+(ghg\s+)?emissions|doğrudan\s+(sera\s+gaz[ıi]\s+)?emisyon", re.I)),
-    (Metric.SCOPE2, re.compile(rf"(scope|kapsam){_S}2\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*3)|energy\s+indirect\s+(ghg\s+)?emissions|enerji\s+(kaynakl[ıi]\s+)?dolayl[ıi]", re.I)),
-    (Metric.SCOPE3, re.compile(rf"(scope|kapsam){_S}3\b|other\s+indirect\s+(ghg\s+)?emissions|diğer\s+dolayl[ıi]", re.I)),
-    (Metric.TOTAL_GHG, re.compile(r"total\s+(ghg|greenhouse\s+gas|carbon|co2e?)\s+emissions|toplam\s+(sera\s+gaz[ıi]|karbon|ghg|sg)\s+emisyon|(scope|kapsam)\s*1\s*(\+|&|and|ve|,)\s*2\s*(\+|&|and|ve|,)\s*3", re.I)),
-    (Metric.RENEWABLE_SHARE, re.compile(r"(renewable|yenilenebilir).*?(share|ratio|percentage|proportion|%|oran|pay)|(share|percentage|proportion|oran[ıi]|pay[ıi])\s+(of\s+)?(renewable|yenilenebilir)", re.I)),
-    (Metric.ENERGY, re.compile(r"total\s+energy\s+(consumption|use|consumed)|energy\s+consumption\s+(total|within\s+the\s+organi[sz]ation)|toplam\s+enerji\s+(tüketimi|kullan[ıi]m[ıi])|^energy\s+consumption\b|^enerji\s+tüketimi\b", re.I)),
-    (Metric.WATER_WITHDRAWAL, re.compile(r"(total\s+)?water\s+withdra(wal|wn)|su\s+çekimi|çekilen\s+(toplam\s+)?su", re.I)),
-    (Metric.WATER_CONSUMPTION, re.compile(r"(total\s+)?water\s+consum(ption|ed)|(toplam\s+)?su\s+tüketimi", re.I)),
-    (Metric.WASTE, re.compile(r"total\s+(amount\s+of\s+)?waste(\s+generated)?|waste\s+generated|toplam\s+atık|atık\s+miktar[ıi]|oluşan\s+atık", re.I)),
+    (
+        Metric.SCOPE2_LOCATION,
+        re.compile(
+            rf"(scope|kapsam){_S}2\b.*?(location|lokasyon|konum)|(location|lokasyon|konum)[\s\-]*(based|bazl[ıi]|esasl[ıi]).*?(scope|kapsam){_S}2\b",
+            re.I,
+        ),
+    ),
+    (
+        Metric.SCOPE2_MARKET,
+        re.compile(
+            rf"(scope|kapsam){_S}2\b.*?(market|piyasa|pazar)|(market|piyasa|pazar)[\s\-]*(based|bazl[ıi]|esasl[ıi]).*?(scope|kapsam){_S}2\b",
+            re.I,
+        ),
+    ),
+    (
+        Metric.SCOPE1,
+        re.compile(
+            rf"(scope|kapsam){_S}1\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*2)|\bdirect\s+(ghg\s+)?emissions|doğrudan\s+(sera\s+gaz[ıi]\s+)?emisyon",
+            re.I,
+        ),
+    ),
+    (
+        Metric.SCOPE2,
+        re.compile(
+            rf"(scope|kapsam){_S}2\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*3)|energy\s+indirect\s+(ghg\s+)?emissions|enerji\s+(kaynakl[ıi]\s+)?dolayl[ıi]",
+            re.I,
+        ),
+    ),
+    (
+        Metric.SCOPE3,
+        re.compile(
+            rf"(scope|kapsam){_S}3\b|other\s+indirect\s+(ghg\s+)?emissions|diğer\s+dolayl[ıi]", re.I
+        ),
+    ),
+    (
+        Metric.TOTAL_GHG,
+        re.compile(
+            r"total\s+(ghg|greenhouse\s+gas|carbon|co2e?)\s+emissions|toplam\s+(sera\s+gaz[ıi]|karbon|ghg|sg)\s+emisyon|(scope|kapsam)\s*1\s*(\+|&|and|ve|,)\s*2\s*(\+|&|and|ve|,)\s*3",
+            re.I,
+        ),
+    ),
+    (
+        Metric.RENEWABLE_SHARE,
+        re.compile(
+            r"(renewable|yenilenebilir).*?(share|ratio|percentage|proportion|%|oran|pay)|(share|percentage|proportion|oran[ıi]|pay[ıi])\s+(of\s+)?(renewable|yenilenebilir)",
+            re.I,
+        ),
+    ),
+    (
+        Metric.ENERGY,
+        re.compile(
+            r"total\s+energy\s+(consumption|use|consumed)|energy\s+consumption\s+(total|within\s+the\s+organi[sz]ation)|toplam\s+enerji\s+(tüketimi|kullan[ıi]m[ıi])|^energy\s+consumption\b|^enerji\s+tüketimi\b",
+            re.I,
+        ),
+    ),
+    (
+        Metric.WATER_WITHDRAWAL,
+        re.compile(
+            r"(total\s+)?water\s+withdra(wal|wn)|su\s+çekimi|çekilen\s+(toplam\s+)?su", re.I
+        ),
+    ),
+    (
+        Metric.WATER_CONSUMPTION,
+        re.compile(r"(total\s+)?water\s+consum(ption|ed)|(toplam\s+)?su\s+tüketimi", re.I),
+    ),
+    (
+        Metric.WASTE,
+        re.compile(
+            r"total\s+(amount\s+of\s+)?waste(\s+generated)?|waste\s+generated|toplam\s+atık|atık\s+miktar[ıi]|oluşan\s+atık",
+            re.I,
+        ),
+    ),
 ]
 
 # Lines that mention a metric but are not an absolute value of it.
@@ -46,7 +107,9 @@ REJECT = re.compile(
     re.I,
 )
 PLACEHOLDER = re.compile(r"^(?:-|–|—|n/?a|na|n\.a\.|nd|n/?r|yok|\*)$", re.I)
-TOKEN_RE = re.compile(r"%\s?\d{1,3}(?:[.,]\d+)?(?![\d])|[-−]?\(?\d[\d.,  ]*\d\)?%?|[-−]?\d%?|(?<!\w)(?:-|–|—|n/?a|N/?A|n\.a\.)(?!\w)")
+TOKEN_RE = re.compile(
+    r"%\s?\d{1,3}(?:[.,]\d+)?(?![\d])|[-−]?\(?\d[\d.,  ]*\d\)?%?|[-−]?\d%?|(?<!\w)(?:-|–|—|n/?a|N/?A|n\.a\.)(?!\w)"
+)
 UNIT_STRIP = re.compile(
     r"co\s?[2₂]\s*-?\s*e?q?|m[3³]|ch4|n2o|sf6|hfcs?|pfcs?|nf3|(scope|kapsam)\s*\d(\s*(\+|&|and|ve|,)\s*\d)*|"
     r"gri\s*\d+(-\d+)?|tsrs\s*\d+|s\d|\b[a-z]\d\b|\[\d+\]|\(\d\)|\b\d\)|\(\w\)",
@@ -99,7 +162,9 @@ def _cells(rest: str, lang: str) -> list[tuple[str, float | None]]:
     return cells
 
 
-def _context_unit(lines: list[str], idx: int, metric: Metric, page_text: str) -> tuple[str, float, str, float] | None:
+def _context_unit(
+    lines: list[str], idx: int, metric: Metric, page_text: str
+) -> tuple[str, float, str, float] | None:
     canon = CANONICAL_UNIT[metric]
     for j in range(idx - 1, max(-1, idx - 12), -1):
         u = find_unit(lines[j], canon)
@@ -140,7 +205,12 @@ def _with_wrapped_label(lines: list[str], idx: int) -> str:
     if " | " not in line:
         return line
     label, _, cells = line.partition(" | ")
-    if idx > 0 and _is_text_only(lines[idx - 1]) and not _match_label(lines[idx - 1]) and len(lines[idx - 1]) < 60:
+    if (
+        idx > 0
+        and _is_text_only(lines[idx - 1])
+        and not _match_label(lines[idx - 1])
+        and len(lines[idx - 1]) < 60
+    ):
         prev = lines[idx - 1]
         # only a real continuation if the previous fragment is not itself a heading of a table
         if not _year_header([prev], 1, 1):
@@ -150,7 +220,9 @@ def _with_wrapped_label(lines: list[str], idx: int) -> str:
     return f"{label} | {cells}"
 
 
-def extract_from_line(lines: list[str], idx: int, page_no: int, lang: str, page_text: str) -> list[Candidate]:
+def extract_from_line(
+    lines: list[str], idx: int, page_no: int, lang: str, page_text: str
+) -> list[Candidate]:
     line = _with_wrapped_label(lines, idx)
     if len(line) > 400:
         return []
@@ -164,7 +236,7 @@ def extract_from_line(lines: list[str], idx: int, page_no: int, lang: str, page_
         return []
     if metric == Metric.RENEWABLE_SHARE and re.search(r"target|hedef|goal", line, re.I):
         return []
-    rest = line[m.end():]
+    rest = line[m.end() :]
     canon = CANONICAL_UNIT[metric]
     conf = 0.45
 
@@ -179,7 +251,7 @@ def extract_from_line(lines: list[str], idx: int, page_no: int, lang: str, page_
             unit = unit_ctx[:3]
             conf += unit_ctx[3]
         elif canon == "tCO2e":
-            unit = ("tCO2e", scale_word_multiplier(" ".join(lines[max(0, idx - 8): idx + 1])), "")
+            unit = ("tCO2e", scale_word_multiplier(" ".join(lines[max(0, idx - 8) : idx + 1])), "")
             conf -= 0.1
         else:
             return []
@@ -188,11 +260,16 @@ def extract_from_line(lines: list[str], idx: int, page_no: int, lang: str, page_
     # avoid numbers that are part of the unit text, e.g. "tCO2e"
     rest_wo_unit = rest.replace(raw_unit, " ") if raw_unit and canon != "%" else rest
     years_inline = _same_line_years(rest_wo_unit)
-    if years_inline and len(TOKEN_RE.findall(UNIT_STRIP.sub(" ", rest_wo_unit))) <= len(years_inline) + 1:
+    if (
+        years_inline
+        and len(TOKEN_RE.findall(UNIT_STRIP.sub(" ", rest_wo_unit))) <= len(years_inline) + 1
+    ):
         return []  # this is a header row, not a data row
     cells = _cells(rest_wo_unit, lang)
     if canon == "%":
-        cells = [(t, parse_number(t.lstrip("%"), lang)) if "%" in t else (t, None) for t, _ in cells]
+        cells = [
+            (t, parse_number(t.lstrip("%"), lang)) if "%" in t else (t, None) for t, _ in cells
+        ]
         cells = [c for c in cells if c[1] is not None or PLACEHOLDER.match(c[0])]
     else:
         cells = [c for c in cells if "%" not in c[0]]
@@ -212,7 +289,11 @@ def extract_from_line(lines: list[str], idx: int, page_no: int, lang: str, page_
     line_years = [int(y) for y in YEAR_RE.findall(line)]
     if not is_table and len(line_years) == 1:
         prose_year = line_years[0]
-    header = _year_header(lines, idx) if (is_table or sum(v is not None for _, v in cells) >= 2) and prose_year is None else None
+    header = (
+        _year_header(lines, idx)
+        if (is_table or sum(v is not None for _, v in cells) >= 2) and prose_year is None
+        else None
+    )
     out: list[Candidate] = []
     if is_table:
         conf += 0.1
@@ -221,14 +302,42 @@ def extract_from_line(lines: list[str], idx: int, page_no: int, lang: str, page_
         for year, (tok, v) in zip(header, cells, strict=False):
             if v is None or v < 0:
                 continue
-            out.append(Candidate(metric, year, v * mult, canon_unit, page_no, line, tok, raw_unit, min(conf, 0.98)))
+            out.append(
+                Candidate(
+                    metric,
+                    year,
+                    v * mult,
+                    canon_unit,
+                    page_no,
+                    line,
+                    tok,
+                    raw_unit,
+                    min(conf, 0.98),
+                )
+            )
     else:
         tok, v = next((c for c in cells if c[1] is not None), (None, None))
         if v is None or v < 0:
             return []
-        out.append(Candidate(metric, prose_year, v * mult, canon_unit, page_no, line, tok, raw_unit, min(conf - 0.1, 0.9)))
+        out.append(
+            Candidate(
+                metric,
+                prose_year,
+                v * mult,
+                canon_unit,
+                page_no,
+                line,
+                tok,
+                raw_unit,
+                min(conf - 0.1, 0.9),
+            )
+        )
     # implausible values (e.g. footnote markers) are dropped
-    out = [c for c in out if not (c.unit != "%" and c.value < 1) and not (c.unit == "%" and c.value > 100)]
+    out = [
+        c
+        for c in out
+        if not (c.unit != "%" and c.value < 1) and not (c.unit == "%" and c.value > 100)
+    ]
     return out
 
 
@@ -250,7 +359,11 @@ def infer_reporting_year(doc: Document, cands: list[Candidate]) -> int | None:
             if years[y] >= max(2, 0.25 * years.most_common(1)[0][1]):
                 return y
         return top
-    m = re.findall(r"(20[1-4]\d)\s*(?:sustainability|annual|integrated|esg|impact|sürdürülebilirlik|faaliyet|entegre)", doc.text[:20000], re.I)
+    m = re.findall(
+        r"(20[1-4]\d)\s*(?:sustainability|annual|integrated|esg|impact|sürdürülebilirlik|faaliyet|entegre)",
+        doc.text[:20000],
+        re.I,
+    )
     if m:
         return int(Counter(m).most_common(1)[0][0])
     return None
