@@ -952,15 +952,21 @@ def extract_transposed(page, lang: str) -> list[Candidate]:
         spacing = min(b - a for a, b in zip(cols, cols[1:], strict=False))
         tol = max(0.5 * spacing, 8)
         # header words: up to 5 lines above the block, stop at another data row
-        hdr_words = []
+        hdr_lines = []
         for j in range(start - 1, max(-1, start - 6), -1):
             if j >= len(boxes) or _year_row(boxes[j]) is not None:
                 break
-            hdr_words = list(boxes[j]) + hdr_words
-        labels = []
-        for c in cols:
-            ws = [w for w in hdr_words if w[0] > year_x1 and abs((w[0] + w[1]) / 2 - c) <= tol]
-            labels.append(" ".join(w[2] for w in ws))
+            hdr_lines.insert(0, boxes[j])
+        parts: list[list[str]] = [[] for _ in cols]
+        for hb in hdr_lines:
+            for x0, x1, t in _segments(hb, gap=10):
+                if x1 <= year_x1:
+                    continue
+                cx = (x0 + x1) / 2
+                k = min(range(len(cols)), key=lambda q: abs(cols[q] - cx))
+                if abs(cols[k] - cx) <= 1.5 * tol:
+                    parts[k].append(t)
+        labels = [" ".join(p) for p in parts]
         for c, text in zip(cols, labels, strict=True):
             if not text:
                 continue
