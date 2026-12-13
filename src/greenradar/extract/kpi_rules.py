@@ -47,7 +47,7 @@ LABELS: list[tuple[Metric, re.Pattern[str]]] = [
     (
         Metric.SCOPE2,
         re.compile(
-            rf"(scope|kapsam){_S}2\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*3)|energy\s+indirect\s+(ghg\s+)?emissions|enerji\s+(kaynakl[ıi]\s+)?dolayl[ıi]",
+            rf"(scope|kapsam){_S}2\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*3)|energy\s+indirect\s+(ghg\s+)?emissions|enerji\s+(kaynakl[ıi]\s+)?dolayl[ıi]|(?<!diğer\s)(?<!other\s)(toplam\s+)?dolayl[ıi]\s+sera\s+gaz[ıi]\s+emisyon",
             re.I,
         ),
     ),
@@ -97,6 +97,8 @@ LABELS: list[tuple[Metric, re.Pattern[str]]] = [
     ),
 ]
 
+LABELS_BY_METRIC = dict(LABELS)
+
 # Lines that mention a metric but are not an absolute value of it.
 REJECT = re.compile(
     r"intensity|yoğunlu|per\s+(unit|employee|tonne|ton|revenue|m|million|\$|€)|/\s*(revenue|ciro|ton|tonne|unit)|"
@@ -107,6 +109,7 @@ REJECT = re.compile(
     r"(co2e?|m3|m³|gj|mwh|kwh|tonnes?|ton|t)\s*/\s*[a-zçğıöşü$€£]|tasarruf|savings?|saved|hariç|excluding|\bexcl\b",
     re.I,
 )
+PER_UNIT = re.compile(r"/\s*[a-zçğıöşü€$£]|başına|\bper\s+(unit|car|vehicle|employee|revenue|ton|tonne)", re.I)
 PLACEHOLDER = re.compile(r"^(?:-|–|—|n/?a|na|n\.a\.|nd|n/?r|yok|\*)$", re.I)
 TOKEN_RE = re.compile(
     r"%\s?\d{1,3}(?:[.,]\d+)?(?![\d])"
@@ -234,8 +237,30 @@ def extract_from_line(
         return []
     metric, m = hit
     if " | " in line and m.start() > line.index(" | "):
-        return []  # label must be in the first column
-    if metric != Metric.RENEWABLE_SHARE and REJECT.search(line):
+        # Label is not in the first segment. On two-column pages a prose column can sit left
+        # of a table; drop leading text-only segments, otherwise reject.
+        segs = line.split(" | ")
+        pos, k = 0, 0
+        while k < len(segs) and pos + len(segs[k]) < m.start():
+            pos += len(segs[k]) + 3
+            k += 1
+        if any(_HAS_NUM.search(UNIT_STRIP.sub(" ", g)) for g in segs[:k]):
+            return []
+        line = " | ".join(segs[k:])
+        hit = _match_label(line)
+        if hit is None:
+            return []
+        metric, m = hit
+    if " | " in line:
+        # table row: only the label decides rejection; per-unit cells ("152 kg CO2e / car")
+        # are dropped so that an absolute and an intensity column can share a row
+        label_part, *segs = line.split(" | ")
+        if metric != Metric.RENEWABLE_SHARE and REJECT.search(label_part):
+            return []
+        segs = [g for g in segs if not PER_UNIT.search(g)]
+        line = " | ".join([label_part, *segs]) if segs else label_part
+        m = LABELS_BY_METRIC[metric].search(line) or m
+    elif metric != Metric.RENEWABLE_SHARE and REJECT.search(line):
         return []
     if metric == Metric.RENEWABLE_SHARE and re.search(r"target|hedef|goal", line, re.I):
         return []
@@ -463,13 +488,19 @@ def infer_reporting_year(doc: Document, cands: list[Candidate]) -> int | None:
             if years[y] >= max(2, 0.25 * years.most_common(1)[0][1]):
                 return y
         return top
-    m = re.findall(
-        r"(20[1-4]\d)\s*(?:sustainability|annual|integrated|esg|impact|sürdürülebilirlik|faaliyet|entegre)",
-        doc.text[:20000],
-        re.I,
-    )
+    text = doc.text
+    pats = [
+        r"(20[1-4]\d)\s*(?:yılı\s+)?(?:sustainability|annual|integrated|esg|impact|tsrs|sürdürülebilirlik|faaliyet|entegre)\s+(?:report|raporu|rapor)",
+        r"(?:sustainability|annual|integrated|esg|impact)\s+report\s+(?:fy\s?)?(20[1-4]\d)",
+        r"(?:sürdürülebilirlik|faaliyet|entegre|tsrs)\s+raporu\s+(20[1-4]\d)",
+        r"(?:reporting\s+(?:period|year)|raporlama\s+(?:dönemi|yılı))[^.\n]{0,40}?(20[1-4]\d)",
+    ]
+    found = [y for pat in pats for y in re.findall(pat, text, re.I)]
+    if found:
+        return int(Counter(found).most_common(1)[0][0])
+    m = re.findall(r"(?<!\d)(20[1-4]\d)(?!\d)", doc.name)
     if m:
-        return int(Counter(m).most_common(1)[0][0])
+        return int(m[0])
     return None
 
 
