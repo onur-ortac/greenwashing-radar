@@ -175,11 +175,74 @@ def _header_years(ln: str) -> list[int] | None:
 
 
 def _year_header(lines: list[str], idx: int, lookback: int = 60) -> list[int] | None:
+    hit = _year_header_idx(lines, idx, lookback)
+    return hit[0] if hit else None
+
+
+def _year_header_idx(lines: list[str], idx: int, lookback: int = 60) -> tuple[list[int], int] | None:
     for j in range(idx - 1, max(-1, idx - lookback - 1), -1):
         years = _header_years(lines[j])
         if years:
-            return years
+            return years, j
     return None
+
+
+def _segments(boxes: list[tuple[float, float, str]], gap: float = 18) -> list[tuple[float, float, str]]:
+    segs: list[list] = []
+    for x0, x1, t in boxes:
+        if segs and x0 - segs[-1][1] <= gap:
+            segs[-1][1] = x1
+            segs[-1][2] += " " + t
+        else:
+            segs.append([x0, x1, t])
+    return [tuple(s) for s in segs]
+
+
+def _align_by_x(header_boxes, row_boxes, lang: str) -> list[tuple[int, str, float | None]] | None:
+    """Map row numbers to year columns by horizontal position.
+
+    Each header cell that is exactly a year defines a column centre; each number in the row
+    goes to the nearest centre (within ~half a column). This survives restated columns,
+    "% change" columns, target columns, empty cells and two tables printed side by side,
+    which positional (left/right) alignment cannot.
+    """
+    centers = []
+    for x0, x1, t in _segments(header_boxes):
+        m = _YEAR_CELL.match(t) or _FY2_CELL.match(t)
+        if m:
+            y = int(m.group(1))
+            centers.append((y + 2000 if y < 100 else y, (x0 + x1) / 2))
+    if len(centers) < 2 or len({y for y, _ in centers}) != len(centers):
+        return None
+    xs = sorted(c for _, c in centers)
+    spacing = min(b - a for a, b in zip(xs, xs[1:], strict=False))
+    tol = max(0.55 * spacing, 10)
+    segs = _segments(row_boxes)
+    if len(segs) < 2:
+        return None
+    label_end = segs[0][1]
+    nums = []
+    for x0, x1, t in row_boxes:
+        if x0 <= label_end:
+            continue
+        t = t.strip().rstrip("*")
+        if "%" in t:
+            continue
+        if PLACEHOLDER.match(t):
+            nums.append(((x0 + x1) / 2, t, None))
+            continue
+        if re.fullmatch(r"\(?\d[\d.,]*\)?", t):
+            nums.append(((x0 + x1) / 2, t, parse_number(t, lang)))
+    if not nums:
+        return None
+    out, used = [], set()
+    for year, cx in centers:
+        best = min(((abs(n[0] - cx), i) for i, n in enumerate(nums) if i not in used), default=None)
+        if best and best[0] <= tol:
+            used.add(best[1])
+            _, tok, v = nums[best[1]]
+            out.append((year, tok, v))
+    return out if any(v is not None for _, _, v in out) else None
 
 
 def _same_line_years(rest: str) -> list[int] | None:
@@ -274,7 +337,7 @@ def _with_wrapped_label(lines: list[str], idx: int) -> str:
 
 
 def extract_from_line(
-    lines: list[str], idx: int, page_no: int, lang: str, page_text: str
+    lines: list[str], idx: int, page_no: int, lang: str, page_text: str, boxes: list | None = None
 ) -> list[Candidate]:
     line = _with_wrapped_label(lines, idx)
     if len(line) > 400:
@@ -396,7 +459,18 @@ def extract_from_line(
     out: list[Candidate] = []
     if is_table:
         conf += 0.1
-    if header:
+    aligned = None
+    if header and boxes and " | " in lines[idx]:
+        hj = _year_header_idx(lines, idx)
+        if hj and hj[1] < len(boxes) and idx < len(boxes):
+            aligned = _align_by_x(boxes[hj[1]], boxes[idx], lang)
+    if aligned:
+        conf += 0.2
+        for year, tok, v in aligned:
+            if v is None or v < 0:
+                continue
+            out.append(Candidate(metric, year, v * mult, canon_unit, page_no, line, tok, raw_unit, min(conf, 0.98)))
+    elif header:
         conf += 0.15
         # Align cells to years from the right: extra leading columns are usually restated or
         # base-year figures ("2022 | 2022 (restated) | 2023 | 2024"); trailing "% change"
@@ -586,7 +660,7 @@ def extract_candidates(doc: Document) -> list[Candidate]:
     for page in doc.pages:
         lines = page.lines or page.text.splitlines()
         for i in range(len(lines)):
-            cands.extend(extract_from_line(lines, i, page.number, doc.language, page.text))
+            cands.extend(extract_from_line(lines, i, page.number, doc.language, page.text, page.boxes))
     cands.extend(extract_prose(doc))
     cands.extend(extract_renewable_prose(doc))
     return cands

@@ -17,10 +17,14 @@ from .lang import detect_language
 from .models import Document, Page
 
 
-def _visual_lines(words: list[tuple], y_tol: float = 3.0) -> list[str]:
-    """Group PyMuPDF words (x0, y0, x1, y1, text, block, line, wno) into visual lines."""
+def _visual_lines(words: list[tuple], y_tol: float = 3.0) -> tuple[list[str], list[list[tuple]]]:
+    """Group PyMuPDF words (x0, y0, x1, y1, text, block, line, wno) into visual lines.
+
+    Returns the line strings (cells separated by " | ") and, per line, the word boxes
+    (x0, x1, text) used later for column alignment.
+    """
     if not words:
-        return []
+        return [], []
     items = sorted(words, key=lambda w: ((w[1] + w[3]) / 2, w[0]))
     lines: list[list[tuple]] = []
     cur: list[tuple] = []
@@ -37,7 +41,7 @@ def _visual_lines(words: list[tuple], y_tol: float = 3.0) -> list[str]:
             cur, cur_y = [w], yc
     if cur:
         lines.append(cur)
-    out = []
+    out, boxes = [], []
     for ln in lines:
         ln.sort(key=lambda w: w[0])
         parts = [ln[0][4]]
@@ -46,8 +50,11 @@ def _visual_lines(words: list[tuple], y_tol: float = 3.0) -> list[str]:
             # a wide horizontal gap usually means a new table column
             parts.append(" | " if gap > 18 else " ")
             parts.append(w[4])
-        out.append(re.sub(r"\s+", " ", "".join(parts)).strip())
-    return [x for x in out if x]
+        text = re.sub(r"\s+", " ", "".join(parts)).strip()
+        if text:
+            out.append(text)
+            boxes.append([(round(w[0], 1), round(w[2], 1), w[4]) for w in ln])
+    return out, boxes
 
 
 def load_pdf(
@@ -72,12 +79,12 @@ def load_pdf(
                 (*w[:4], unicodedata.normalize("NFKC", w[4]), *w[5:])
                 for w in page.get_text("words")
             ]
-            lines = _visual_lines(words)
+            lines, boxes = _visual_lines(words)
             # Prose keeps PyMuPDF's block reading order (handles multi-column layouts);
             # tables use the visual lines, which keep a row's cells together.
             native = unicodedata.normalize("NFKC", page.get_text("text", sort=False))
             native = re.sub(r"-\n(?=[a-zçğıöşü])", "", native)  # de-hyphenate line breaks
-            pages.append(Page(number=i + 1, text=native.strip(), lines=lines))
+            pages.append(Page(number=i + 1, text=native.strip(), lines=lines, boxes=boxes))
     finally:
         doc.close()
     lang = detect_language(" ".join(p.text for p in pages[:40]))

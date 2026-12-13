@@ -51,6 +51,8 @@ class Page(BaseModel):
     number: int  # 1-based
     text: str
     lines: list[str] = Field(default_factory=list)  # layout-reconstructed visual lines
+    # word boxes (x0, x1, text) per visual line, for column alignment; not serialised
+    boxes: list[list[tuple[float, float, str]]] = Field(default_factory=list, exclude=True)
 
 
 class Document(BaseModel):
