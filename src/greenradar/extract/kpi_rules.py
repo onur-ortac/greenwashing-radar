@@ -173,6 +173,9 @@ def _header_years(ln: str) -> list[int] | None:
                     years.append(2000 + int(m.group(1)))
         if len(years) >= 2 and len(set(years)) == len(years):
             return years
+        u = len(set(years))
+        if u >= 2 and len(years) % u == 0 and years == years[:u] * (len(years) // u):
+            return years  # the same year columns repeated by side-by-side tables
     years = [int(y) for y in YEAR_RE.findall(ln)]
     if len(years) >= 2:
         nums = TOKEN_RE.findall(UNIT_STRIP.sub(" ", ln))
@@ -209,7 +212,9 @@ def _segments(
     return [tuple(s) for s in segs]
 
 
-def _align_by_x(header_boxes, row_boxes, lang: str) -> list[tuple[int, str, float | None]] | None:
+def _align_by_x(
+    header_boxes, row_boxes, lang: str, start_seg: int = 0
+) -> list[tuple[int, str, float | None]] | None:
     """Map row numbers to year columns by horizontal position.
 
     Each header cell that is exactly a year defines a column centre; each number in the row
@@ -229,15 +234,17 @@ def _align_by_x(header_boxes, row_boxes, lang: str) -> list[tuple[int, str, floa
             if m:
                 y = int(m.group(1))
                 centers.append((y + 2000 if y < 100 else y, (cx0 + cx1) / 2))
+    segs = _segments(row_boxes)
+    if len(segs) < start_seg + 2:
+        return None
+    label_end = segs[start_seg][1]
+    if start_seg:
+        centers = [(y, c) for y, c in centers if c > label_end]
     if len(centers) < 2 or len({y for y, _ in centers}) != len(centers):
         return None
     xs = sorted(c for _, c in centers)
     spacing = min(b - a for a, b in zip(xs, xs[1:], strict=False))
     tol = max(0.55 * spacing, 10)
-    segs = _segments(row_boxes)
-    if len(segs) < 2:
-        return None
-    label_end = segs[0][1]
     nums = []
     for x0, x1, t in row_boxes:
         if x0 <= label_end:
@@ -365,6 +372,7 @@ def extract_from_line(
     lines: list[str], idx: int, page_no: int, lang: str, page_text: str, boxes: list | None = None
 ) -> list[Candidate]:
     line = _with_wrapped_label(lines, idx)
+    seg_offset = 0
     if len(line) > 400:
         return []
     hit = _match_label(line)
@@ -384,6 +392,7 @@ def extract_from_line(
         ) and not _label_starts_cell(segs, k, m.start()):
             return []
         line = " | ".join(segs[k:])
+        seg_offset = k
         hit = _match_label(line)
         if hit is None:
             return []
@@ -490,7 +499,7 @@ def extract_from_line(
     if header and boxes and " | " in lines[idx]:
         hj = _year_header_idx(lines, idx)
         if hj and hj[1] < len(boxes) and idx < len(boxes):
-            aligned = _align_by_x(boxes[hj[1]], boxes[idx], lang)
+            aligned = _align_by_x(boxes[hj[1]], boxes[idx], lang, seg_offset)
     if aligned:
         conf += 0.2
         for year, tok, v in aligned:
@@ -524,6 +533,9 @@ def extract_from_line(
             ),
             None,
         )
+        if len(set(header)) != len(header):
+            header = header[-len(set(header)) :]
+            cut = None
         if cut is not None:
             hdr, cl = header[:cut], cells[:cut]
         else:
