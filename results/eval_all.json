@@ -2,16 +2,16 @@
   "summary": {
     "documents": 25,
     "gold_kpis": 264,
-    "kpi_recall": 0.583,
-    "kpi_precision": 0.79,
-    "reporting_year_kpi_accuracy": 0.575,
+    "kpi_recall": 0.61,
+    "kpi_precision": 0.809,
+    "reporting_year_kpi_accuracy": 0.583,
     "target_recall": 0.682,
     "target_precision": 0.425,
     "by_metric": {
       "energy": {
         "gold": 23,
-        "recall": 0.435,
-        "precision": 0.667
+        "recall": 0.565,
+        "precision": 0.867
       },
       "renewable_share": {
         "gold": 13,
@@ -20,8 +20,8 @@
       },
       "scope1": {
         "gold": 49,
-        "recall": 0.776,
-        "precision": 0.884
+        "recall": 0.796,
+        "precision": 0.886
       },
       "scope2": {
         "gold": 16,
@@ -30,8 +30,8 @@
       },
       "scope2_location": {
         "gold": 15,
-        "recall": 0.4,
-        "precision": 0.5
+        "recall": 0.467,
+        "precision": 0.538
       },
       "scope2_market": {
         "gold": 21,
@@ -45,8 +45,8 @@
       },
       "total_ghg": {
         "gold": 47,
-        "recall": 0.404,
-        "precision": 0.679
+        "recall": 0.447,
+        "precision": 0.7
       },
       "waste": {
         "gold": 19,
@@ -67,16 +67,16 @@
     "by_language": {
       "en": {
         "gold": 117,
-        "recall": 0.521,
-        "precision": 0.735
+        "recall": 0.547,
+        "precision": 0.771
       },
       "tr": {
         "gold": 147,
-        "recall": 0.633,
-        "precision": 0.83
+        "recall": 0.66,
+        "precision": 0.836
       }
     },
-    "seconds_per_doc": 1.826
+    "seconds_per_doc": 3.232
   },
   "per_doc": [
     {
@@ -206,32 +206,8 @@
       "id": "aygaz-2024-tr",
       "language": "tr",
       "gold": 10,
-      "correct": 4,
+      "correct": 8,
       "errors": [
-        {
-          "metric": "scope1",
-          "year": 2023,
-          "gold": 6550.0,
-          "pred": null
-        },
-        {
-          "metric": "scope2_location",
-          "year": 2023,
-          "gold": 8355.0,
-          "pred": null
-        },
-        {
-          "metric": "total_ghg",
-          "year": 2023,
-          "gold": 14905.0,
-          "pred": null
-        },
-        {
-          "metric": "total_ghg",
-          "year": 2022,
-          "gold": 15050.0,
-          "pred": null
-        },
         {
           "metric": "water_consumption",
           "year": 2024,
@@ -619,27 +595,8 @@
       "id": "holcim-2023-en",
       "language": "en",
       "gold": 15,
-      "correct": 12,
-      "errors": [
-        {
-          "metric": "energy",
-          "year": 2023,
-          "gold": 116667600.0,
-          "pred": 116.66666759999998
-        },
-        {
-          "metric": "energy",
-          "year": 2022,
-          "gold": 119723180.0,
-          "pred": 119.72222317999999
-        },
-        {
-          "metric": "energy",
-          "year": 2021,
-          "gold": 121389860.0,
-          "pred": 121.38888985999999
-        }
-      ],
+      "correct": 15,
+      "errors": [],
       "flags": [
         "NEUTRALITY_VIA_OFFSETS",
         "TARGET_WITHOUT_BASELINE",

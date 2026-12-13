@@ -642,6 +642,64 @@ def extract_prose(doc: Document) -> list[Candidate]:
     return out
 
 
+_YEAR_VALUE = re.compile(
+    r"(?P<year>(?:19|20)\d{2})(?:\s+(?:yılında|yılı\s+sonu(?:nda)?(?:\s+itibarıyla)?|yılı)|\s*:)?,?\s+"
+    r"(?:(?:it\s+)?(?:was|were|stood\s+at|amounted\s+to|totall?ed)\s+)?"
+    r"(?P<vu>" + _VALUE_UNIT.pattern + r")"
+    r"|\bin\s+(?P<year2>(?:19|20)\d{2}),?\s+(?:(?:it\s+)?(?:was|were)\s+)?(?P<vu2>"
+    + _VALUE_UNIT.pattern.replace("?P<num>", "?P<num2>").replace("?P<unit>", "?P<unit2>")
+    + r")",
+    re.I,
+)
+_TARGET_CTX = re.compile(r"hedef|target|aim|goal|plan|commit|by\s+20\d\d|kadar", re.I)
+
+
+def extract_year_value_prose(doc: Document) -> list[Candidate]:
+    """Year-tagged values in prose with exactly one metric label in the sentence.
+
+    '2022 yılında 15.050 ton CO2e ve 2023 yılında 14.905 ton CO2e olan toplam Kapsam 1 ve 2
+    emisyonları' -> total_ghg 2022 = 15,050 and 2023 = 14,905.
+    """
+    from .targets import split_sentences
+
+    out: list[Candidate] = []
+    for page in doc.pages:
+        for sent in split_sentences(page.text):
+            if len(sent) > 600:
+                continue
+            mets = set()
+            for met, pat in LABELS:
+                if met != Metric.RENEWABLE_SHARE and pat.search(sent):
+                    mets.add(met)
+            if len(mets) != 1:
+                continue
+            met = mets.pop()
+            canon = CANONICAL_UNIT[met]
+            if re.search(
+                r"intensity|yoğunlu|per\s+(unit|employee|ton)|başına|avoided|önlenen|offset",
+                sent,
+                re.I,
+            ):
+                continue
+            for m in _YEAR_VALUE.finditer(sent):
+                year = int(m.group("year") or m.group("year2"))
+                num = m.group("num") or m.group("num2")
+                unit = m.group("unit") or m.group("unit2")
+                before = sent[max(0, m.start() - 40) : m.start()]
+                if _TARGET_CTX.search(before) and not re.search(
+                    r"olan|was|were", sent[m.end() : m.end() + 30]
+                ):
+                    continue
+                u = find_unit(unit, canon)
+                v = parse_number(num, doc.language)
+                if u is None or v is None or v <= 0 or (1900 <= v <= 2100 and u[1] == 1.0):
+                    continue
+                out.append(
+                    Candidate(met, year, v * u[1], u[0], page.number, sent[:300], num, unit, 0.55)
+                )
+    return out
+
+
 _RENEW_PROSE = re.compile(
     r"(?:(?P<a>\d{1,3}(?:[.,]\d+)?)\s?%|%\s?(?P<b>\d{1,3}(?:[.,]\d+)?))\s+(?:of\s+(?:our|the|its)\s+)?(?:total\s+)?"
     r"(?:electricity|power|energy|elektri\w*|enerji\w*)[^.%]{0,80}?(?:renewable|yenilenebilir)"
@@ -693,6 +751,7 @@ def extract_candidates(doc: Document) -> list[Candidate]:
                 extract_from_line(lines, i, page.number, doc.language, page.text, page.boxes)
             )
     cands.extend(extract_prose(doc))
+    cands.extend(extract_year_value_prose(doc))
     cands.extend(extract_renewable_prose(doc))
     return cands
 
