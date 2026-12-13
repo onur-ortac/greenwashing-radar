@@ -9,11 +9,11 @@ with the page numbers to check.
 ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 > **Measured result.** On a hold-out set of 13 real sustainability reports (5 Turkish, 8 English,
-> companies never seen during development, 147 hand-labelled values), the rule-based extractor
-> recovers **49% of the labelled KPI values, and 72% of the values it outputs are correct**
-> (±1%). On the core GHG metrics (Scope 1/2/3) it reaches **63% recall at 78% precision**. The
-> first version scored 22% / 38% on unseen reports; the [evaluation log](results/HISTORY.md)
-> keeps every number, including the bad ones.
+> companies never used for tuning, 147 hand-labelled values), the current rule set (`rules-v3`)
+> recovers **53% of the labelled KPI values, and 66% of the values it outputs are correct** (±1%).
+> On the core GHG metrics (Scope 1/2/3) it reaches **64% recall at 73% precision**. On the 41
+> development reports it reaches 73% / 89%, so expect roughly that gap on new reports. The
+> [evaluation log](results/HISTORY.md) keeps every number, including the bad ones.
 
 ![Demo (English)](docs/img/demo_en.png)
 
@@ -57,26 +57,32 @@ A flag is a reason to look closer, not a verdict.
 
 ## Evaluation
 
-**Data.** 38 public sustainability, integrated and TSRS reports (20 Turkish-language, 18 English;
-energy, airlines, automotive, banking, cement, telecom, retail, tech and more). 411 KPI values and
-102 targets were labelled by hand from the PDFs, with page numbers. Only values printed in the
-report were labelled, never computed totals. The PDFs are not redistributed: each gold file stores
-the URL and SHA-256 (see [`docs/gold_format.md`](docs/gold_format.md)).
+**Data.** 54 public sustainability, integrated and TSRS reports (34 Turkish-language, 20 English;
+energy, airlines, automotive, banking, cement, steel, chemicals, telecom, retail, tech and more).
+705 KPI values and 129 targets were labelled by hand from the PDFs, with page numbers. Only values
+printed in the report were labelled, never computed totals. The PDFs are not redistributed: each
+gold file stores the URL and SHA-256 (see [`docs/gold_format.md`](docs/gold_format.md)).
 
 **Protocol.**
 1. 25 reports were split deterministically into dev and test halves. Rules were tuned only on dev errors.
 2. v1 on the untouched test half: **22% recall / 38% precision.** The rules had overfit badly.
 3. All 25 reports then became the development set, and 13 *new* reports were labelled separately as a
-   hold-out set. Nobody looked at their errors before the single run.
-4. v2 (git tag `rules-v2`) on the hold-out: **49% recall / 72% precision.**
+   hold-out set. v2 (tag `rules-v2`) was run on it once: 49% / 72%.
+4. Round 2 added 16 harder reports to the dev set (scored 32% recall before any tuning on them) and
+   tuned until dev gains plateaued. v3 (tag `rules-v3`) was run on the same hold-out a second time.
+   No rule was changed after either hold-out run.
 
 | Set | Docs | Labels | KPI recall | KPI precision | Reporting-year values | Target recall | Target precision |
 |---|---|---|---|---|---|---|---|
-| Dev (25, tuned on) | 25 | 264 | 0.58 | 0.79 | 0.58 | 0.68 | 0.43 |
-| **Hold-out (13, run once)** | 13 | 147 | **0.49** | **0.72** | 0.50 | 0.58 | 0.44 |
-| Hold-out, Turkish only | 5 | 73 | 0.51 | 0.73 | | | |
-| Hold-out, English only | 8 | 74 | 0.47 | 0.71 | | | |
-| Hold-out, Scope 1/2/3 only | 13 | 80 | 0.63 | 0.78 | | | |
+| Dev (41, tuned on) | 41 | 558 | 0.73 | 0.89 | 0.69 | 0.56 | 0.44 |
+| **Hold-out, rules-v3** | 13 | 147 | **0.53** | **0.66** | 0.52 | 0.58 | 0.46 |
+| Hold-out, rules-v2 (earlier run) | 13 | 147 | 0.49 | 0.72 | 0.50 | 0.58 | 0.44 |
+| Hold-out v3, Turkish only | 5 | 73 | 0.59 | 0.69 | | | |
+| Hold-out v3, English only | 8 | 74 | 0.47 | 0.61 | | | |
+| Hold-out v3, Scope 1/2/3 only | 13 | 80 | 0.64 | 0.73 | | | |
+
+v3 finds more values than v2 but is less precise on the unseen reports; F1 is about the same
+(0.58 vs 0.59). Turkish reports improved, English ones lost precision.
 
 A value counts as correct within ±1% after unit conversion. Speed is about 2.7 s per report on a
 laptop CPU, with no API calls.
@@ -92,23 +98,26 @@ greenradar bench -n 200                                             # synthetic
 
 ## Where it fails, and what I learned
 
-Of the hold-out errors, **63% are misses** (no value found), **35% are wrong values** and 3% are
-unit-scale errors. The main causes:
+On the hold-out, v3 makes 69 errors on 147 labels: **28 misses** (no value found) and **41 wrong
+values**. The main causes:
 
-1. **Layout, not language.** Turkish and English score about the same. The hard part is visual:
-   tables split across two columns, row labels that wrap to three lines, country-by-country tables
-   where the total is the 12th column, and values printed inside infographics.
-2. **"Total" means different things.** Scope 1+2 in one report, 1+2+3 in another, and "net of
-   offsets" in a third. Total GHG is the weakest metric (21% recall on hold-out).
-3. **Units are ambiguous.** `mtCO2e` means *metric tons* in US reports, while `MtCO2e` means
-   *megatonnes*. Footnote markers glued to numbers (`180,5381` is 180,538 with footnote 1) look
-   like decimals.
-4. **Overfitting is easy to miss.** The first rule set looked like 70% on the reports I tuned it on
+1. **Layout, not language.** The hard part is visual: two tables printed side by side whose rows
+   interleave, tables with years as rows instead of columns, row labels that wrap onto the next
+   line, country-by-country tables where the total is the 12th column, and values inside charts.
+2. **More rules move errors around.** Round 2 cut hold-out misses from 47 to 28, but wrong values
+   rose from 28 to 41. Each new layout rule also fires on layouts it was not written for.
+3. **"Total" means different things.** Scope 1+2 in one report, 1+2+3 in another, and "net of
+   offsets" in a third. Total GHG is still the weakest metric (29% recall on hold-out).
+4. **Units are ambiguous.** `mtCO2e` means *metric tons* in US reports, while `MtCO2e` means
+   *megatonnes*. "M GJ", "’000 tonnes", "milyon ton" and footnote markers glued to numbers
+   (`180,5381` is 180,538 with footnote 1; a `202111` header is 2021 with footnote 11) all needed
+   their own handling.
+5. **Overfitting is easy to miss.** The first rule set looked like 70% on the reports I tuned it on
    and was 22% on new ones. Keeping a hold-out set was the most useful decision in the project.
 
-The next step is the LLM pass (`--llm anthropic`): rules handle clean tables cheaply, and the
-model reads the messy pages under the grounding check. The provider layer and its tests are
-ready, but it has **not** been measured yet because no API key was available while building.
+The next step is a verifier, not more rules: the grounded LLM pass (`--llm anthropic`) can check
+each table value against its page. The provider layer and its tests are ready, but it has **not**
+been measured yet because no API key was available while building.
 
 ## Architecture
 
@@ -134,7 +143,7 @@ greenradar analyze report.pdf                 # rule-based, no key needed
 greenradar ask report.pdf "Net sıfır hedef yılı nedir?"
 streamlit run app/streamlit_app.py            # demo; ?sample=3&lang=en loads a sample
 uvicorn greenradar.api:app                    # POST /analyze, POST /ask, GET /health
-pytest -q                                     # 56 tests, no API key required
+pytest -q                                     # 64 tests, no API key required
 
 # Docker (demo on :8501, API target on :8000) — see docs/deploy.md
 docker build -t greenradar . && docker run -p 8501:8501 greenradar
@@ -175,9 +184,10 @@ results/            evaluation outputs + HISTORY.md
 ### Türkçe özet
 Greenwashing Radar, sürdürülebilirlik raporlarındaki (PDF, Türkçe/İngilizce) Kapsam 1/2/3, enerji,
 su ve atık göstergelerini ve iklim hedeflerini çıkarır, sonra iddiaları raporun kendi verisiyle
-karşılaştırır. Geliştirme sırasında hiç görülmemiş 13 gerçek raporda (147 elle etiketlenmiş değer)
-değerlerin %49'unu buluyor ve verdiği değerlerin %72'si doğru (Kapsam 1/2/3'te %63 / %78). İlk
-sürüm görülmemiş raporlarda %22 / %38'de kalmıştı; bu süreç [değerlendirme kaydında](results/HISTORY.md)
+karşılaştırır. Ayarda hiç kullanılmamış 13 gerçek raporda (147 elle etiketlenmiş değer) güncel
+kurallar (rules-v3) değerlerin %53'ünü buluyor ve verdiği değerlerin %66'sı doğru (Kapsam 1/2/3'te
+%64 / %73). 41 geliştirme raporunda bu oran %73 / %89; yeni raporlarda bu farkı beklemek gerekir. İlk
+sürüm görülmemiş raporlarda %22 / %38'de kalmıştı; tüm süreç [değerlendirme kaydında](results/HISTORY.md)
 açıkça duruyor.
 
 ## License
