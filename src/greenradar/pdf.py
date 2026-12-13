@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import io
 import re
+import unicodedata
 from pathlib import Path
 
 from .lang import detect_language
@@ -50,21 +51,22 @@ def _visual_lines(words: list[tuple], y_tol: float = 3.0) -> list[str]:
 
 
 def load_pdf(source: str | Path | bytes, name: str | None = None, max_pages: int | None = None) -> Document:
-    import fitz  # PyMuPDF
+    import pymupdf
 
     if isinstance(source, (bytes, bytearray)):
-        doc = fitz.open(stream=io.BytesIO(source), filetype="pdf")
+        doc = pymupdf.open(stream=io.BytesIO(source), filetype="pdf")
         name = name or "uploaded.pdf"
     else:
         path = Path(source)
-        doc = fitz.open(path)
+        doc = pymupdf.open(path)
         name = name or path.name
     pages = []
     try:
         for i, page in enumerate(doc):
             if max_pages is not None and i >= max_pages:
                 break
-            words = page.get_text("words")
+            # NFKC folds ligatures (ﬁ, ﬂ) and full-width digits that break keyword matching
+            words = [(*w[:4], unicodedata.normalize("NFKC", w[4]), *w[5:]) for w in page.get_text("words")]
             lines = _visual_lines(words)
             pages.append(Page(number=i + 1, text="\n".join(lines), lines=lines))
     finally:

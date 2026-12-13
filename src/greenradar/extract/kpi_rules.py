@@ -46,7 +46,7 @@ REJECT = re.compile(
     re.I,
 )
 PLACEHOLDER = re.compile(r"^(?:-|–|—|n/?a|na|n\.a\.|nd|n/?r|yok|\*)$", re.I)
-TOKEN_RE = re.compile(r"[-−]?\(?\d[\d.,  ]*\d\)?%?|[-−]?\d%?|(?<!\w)(?:-|–|—|n/?a|N/?A|n\.a\.)(?!\w)")
+TOKEN_RE = re.compile(r"%\s?\d{1,3}(?:[.,]\d+)?(?![\d])|[-−]?\(?\d[\d.,  ]*\d\)?%?|[-−]?\d%?|(?<!\w)(?:-|–|—|n/?a|N/?A|n\.a\.)(?!\w)")
 UNIT_STRIP = re.compile(
     r"co\s?[2₂]\s*-?\s*e?q?|m[3³]|ch4|n2o|sf6|hfcs?|pfcs?|nf3|(scope|kapsam)\s*\d(\s*(\+|&|and|ve|,)\s*\d)*|"
     r"gri\s*\d+(-\d+)?|tsrs\s*\d+|s\d|\b[a-z]\d\b|\[\d+\]|\(\d\)|\b\d\)|\(\w\)",
@@ -91,7 +91,7 @@ def _cells(rest: str, lang: str) -> list[tuple[str, float | None]]:
         if PLACEHOLDER.match(t):
             cells.append((t, None))
             continue
-        if t.endswith("%"):
+        if t.endswith("%") or t.startswith("%"):
             cells.append((t, None))  # percentage column (e.g. YoY change)
             continue
         v = parse_number(t, lang)
@@ -112,19 +112,54 @@ def _context_unit(lines: list[str], idx: int, metric: Metric, page_text: str) ->
     return None
 
 
-def extract_from_line(lines: list[str], idx: int, page_no: int, lang: str, page_text: str) -> list[Candidate]:
+_HAS_NUM = re.compile(r"\d[\d.,]*\d|\b\d\b")
+
+
+def _match_label(text: str) -> tuple[Metric, re.Match] | None:
+    for met, pat in LABELS:
+        m = pat.search(text)
+        if m:
+            return met, m
+    return None
+
+
+def _is_text_only(line: str) -> bool:
+    """A label fragment: no data cells (digits only inside words like CO2 / m3 / Scope 1)."""
+    stripped = UNIT_STRIP.sub(" ", line)
+    return " | " not in line and len(line) < 80 and not re.search(r"\d{2,}", stripped)
+
+
+def _with_wrapped_label(lines: list[str], idx: int) -> str:
+    """Re-attach label fragments that wrapped onto the previous/next visual line.
+
+    Real report tables often wrap long row labels: "Scope 2 emissions - | 1,234 | ..." followed
+    by "market-based (tCO2e)". We prepend/append neighbouring text-only fragments to the label
+    part of the row (everything before the first cell separator).
+    """
     line = lines[idx]
+    if " | " not in line:
+        return line
+    label, _, cells = line.partition(" | ")
+    if idx > 0 and _is_text_only(lines[idx - 1]) and not _match_label(lines[idx - 1]) and len(lines[idx - 1]) < 60:
+        prev = lines[idx - 1]
+        # only a real continuation if the previous fragment is not itself a heading of a table
+        if not _year_header([prev], 1, 1):
+            label = f"{prev} {label}" if not _match_label(label) else label
+    if idx + 1 < len(lines) and _is_text_only(lines[idx + 1]) and not _match_label(lines[idx + 1]):
+        label = f"{label} {lines[idx + 1]}"
+    return f"{label} | {cells}"
+
+
+def extract_from_line(lines: list[str], idx: int, page_no: int, lang: str, page_text: str) -> list[Candidate]:
+    line = _with_wrapped_label(lines, idx)
     if len(line) > 400:
         return []
-    metric = None
-    m = None
-    for met, pat in LABELS:
-        m = pat.search(line)
-        if m:
-            metric = met
-            break
-    if metric is None or m is None:
+    hit = _match_label(line)
+    if hit is None:
         return []
+    metric, m = hit
+    if " | " in line and m.start() > line.index(" | "):
+        return []  # label must be in the first column
     if metric != Metric.RENEWABLE_SHARE and REJECT.search(line):
         return []
     if metric == Metric.RENEWABLE_SHARE and re.search(r"target|hedef|goal", line, re.I):
@@ -157,10 +192,10 @@ def extract_from_line(lines: list[str], idx: int, page_no: int, lang: str, page_
         return []  # this is a header row, not a data row
     cells = _cells(rest_wo_unit, lang)
     if canon == "%":
-        cells = [(t, parse_number(t, lang)) if t.endswith("%") else (t, None) for t, _ in cells]
+        cells = [(t, parse_number(t.lstrip("%"), lang)) if "%" in t else (t, None) for t, _ in cells]
         cells = [c for c in cells if c[1] is not None or PLACEHOLDER.match(c[0])]
     else:
-        cells = [c for c in cells if not c[0].endswith("%")]
+        cells = [c for c in cells if "%" not in c[0]]
     # drop stray years inside prose rows; remember one as the value's year
     prose_year = None
     filtered = []
