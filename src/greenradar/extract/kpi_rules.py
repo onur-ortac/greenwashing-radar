@@ -74,7 +74,7 @@ LABELS: list[tuple[Metric, re.Pattern[str]]] = [
     (
         Metric.ENERGY,
         re.compile(
-            r"total\s+energy\s+(consumption|use|consumed)|energy\s+consumption\s+(total|within\s+the\s+organi[sz]ation)|toplam\s+enerji\s+(tüketimi|kullan[ıi]m[ıi])|^energy\s+consumption\b|^enerji\s+tüketimi\b",
+            r"total\s+energy\s+(consumption|use|consumed)|energy\s+consumption\s+(total|within\s+the\s+organi[sz]ation)|toplam\s+(net\s+)?enerji\s+(tüketimi|kullan[ıi]m[ıi])|total\s+net\s+energy\s+(consumption|use)|^energy\s+consumption\b|^enerji\s+tüketimi\b",
             re.I,
         ),
     ),
@@ -104,7 +104,7 @@ REJECT = re.compile(
     r"\bchange\b|değişim|compared|kıyasla|vs\.?\s|increase|decrease|artış|düşüş|"
     r"\bcategory\b(?!.*total)|kategori\s*\d|\bcat\.?\s*\d|"
     r"\brecycl|geri\s+dönüş|hazardous(?!.*total)|tehlikeli|offset|dengeleme|başına|\bper\s+capita|"
-    r"(co2e?|m3|m³|gj|mwh|kwh|tonnes?|ton|t)\s*/\s*[a-zçğıöşü$€£]|tasarruf|savings?|saved",
+    r"(co2e?|m3|m³|gj|mwh|kwh|tonnes?|ton|t)\s*/\s*[a-zçğıöşü$€£]|tasarruf|savings?|saved|hariç|excluding|\bexcl\b",
     re.I,
 )
 PLACEHOLDER = re.compile(r"^(?:-|–|—|n/?a|na|n\.a\.|nd|n/?r|yok|\*)$", re.I)
@@ -240,6 +240,18 @@ def extract_from_line(
     if metric == Metric.RENEWABLE_SHARE and re.search(r"target|hedef|goal", line, re.I):
         return []
     rest = line[m.end() :]
+    if " | " in rest:
+        # two tables side by side: stop at the first text cell that follows numeric cells
+        segs = rest.split(" | ")
+        kept, seen_num = [], False
+        for seg in segs:
+            core = UNIT_STRIP.sub(" ", seg).strip()
+            is_text = bool(re.search(r"[A-Za-zÇĞİŞÖÜçğışöü]{3,}", core)) and not PLACEHOLDER.match(core)
+            if seen_num and is_text:
+                break
+            seen_num = seen_num or bool(re.search(r"\d", core))
+            kept.append(seg)
+        rest = " | ".join(kept)
     if " | " in rest:
         # table row: data cells start at the first column separator after the label; text in
         # between (e.g. "(m3) - Mains water") belongs to the label, and its dashes are not cells
