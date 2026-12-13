@@ -132,9 +132,9 @@ def find_unit(text: str, expected: str | None = None) -> tuple[str, float, str] 
     best = None
     for pat, canon, mult in UNIT_PATTERNS:
         if expected and canon != expected:
-            if not (expected == "t" and canon == "tCO2e"):
+            if not (expected == "tCO2e" and canon == "t"):
                 continue
-            continue
+            canon = "tCO2e"  # "milyon ton" in an emissions row means tonnes of CO2e
         m = pat.search(text)
         if m and (best is None or m.start() < best[3]):
             best = (canon, mult, m.group(0), m.start())

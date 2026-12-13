@@ -110,7 +110,7 @@ for _m, _p in LABELS:
 
 # Lines that mention a metric but are not an absolute value of it.
 REJECT = re.compile(
-    r"intensity|yoğunlu|per\s+(unit|employee|tonne|ton|revenue|m|million|\$|€)|/\s*(revenue|ciro|ton|tonne|unit)|"
+    r"intensity|yoğunlu|spesifik|\bspecific\b|per\s+(unit|employee|tonne|ton|revenue|m|million|\$|€)|/\s*(revenue|ciro|ton|tonne|unit)|"
     r"reduction|azalt|target|hedef|goal|amaç|avoided|önlenen|biogenic|biyojenik|"
     r"\bchange\b|değişim|compared|kıyasla|vs\.?\s|increase|decrease|artış|düşüş|"
     r"\bcategory\b(?!.*total)|kategori\s*\d|\bcat\.?\s*\d|"
@@ -348,6 +348,10 @@ def _match_label(text: str) -> tuple[Metric, re.Match] | None:
     for met, pat in LABELS:
         m = pat.search(text)
         if m:
+            if met in (Metric.SCOPE1, Metric.SCOPE2, Metric.SCOPE2_MARKET, Metric.SCOPE2_LOCATION):
+                m12 = SCOPE12.search(text)
+                if m12 and m12.start() <= m.start():
+                    return Metric.TOTAL_GHG, m12
             return met, m
     return None
 
@@ -518,6 +522,11 @@ def extract_from_line(
     line_years = [int(y) for y in YEAR_RE.findall(line)]
     if not is_table and len(line_years) == 1:
         prose_year = line_years[0]
+    elif is_table and prose_year is None:
+        first = line.split(" | ")[0]
+        fy = [int(y) for y in YEAR_RE.findall(first)]
+        if len(first) > 50 and len(fy) == 1:
+            prose_year = fy[0]  # a sentence cell: "Çimsa'nın 2024 yılı toplam brüt kapsam 1 ..."
     header = (
         _year_header(lines, idx)
         if (is_table or sum(v is not None for _, v in cells) >= 2) and prose_year is None
