@@ -100,7 +100,10 @@ UNIT_PATTERNS: list[tuple[re.Pattern[str], str, float]] = [
     (re.compile(r"\bkwh\b", re.I), "MWh", 1e-3),
     (re.compile(r"\bpj\b", re.I), "MWh", 277777.78),
     (re.compile(r"\btj\b", re.I), "MWh", 277.77778),
-    (re.compile(r"\bgj\b", re.I), "MWh", 0.27777778),
+    (re.compile(r"\bgj\b|\bgigajoules?\b", re.I), "MWh", 0.27777778),
+    (re.compile(r"\bterajoules?\b", re.I), "MWh", 277.77778),
+    (re.compile(r"\bmegawatt[\s-]?hours?\b", re.I), "MWh", 1.0),
+    (re.compile(r"\bgigawatt[\s-]?hours?\b", re.I), "MWh", 1e3),
     (re.compile(r"\bmj\b", re.I), "MWh", 0.00027777778),
     # water
     (re.compile(rf"\b{_MILLION}\s*(?:m3|m³|cubic\s+met(?:er|re)s?)", re.I), "m3", 1e6),
@@ -129,7 +132,17 @@ def find_unit(text: str, expected: str | None = None) -> tuple[str, float, str] 
             best = (canon, mult, m.group(0), m.start())
     if best is None:
         return None
-    return best[0], best[1], best[2]
+    canon, mult, matched, start = best
+    if canon in ("MWh", "m3", "t") or (canon == "tCO2e" and mult == 1.0):
+        # scale word right before the unit: "million GJ", "bin m³", "thousand tonnes"
+        before = text[max(0, start - 14) : start].lower()
+        if re.search(r"(million|mn|milyon|mio)\.?\s*$", before):
+            mult *= 1e6
+            matched = before.strip().split()[-1] + " " + matched
+        elif re.search(r"(thousand|bin|'000|1[,.]000)\s*$", before) and not re.search(r"\d\s*(bin)\s*$", before):
+            mult *= 1e3
+            matched = before.strip().split()[-1] + " " + matched
+    return canon, mult, matched
 
 
 def scale_word_multiplier(text: str) -> float:

@@ -98,7 +98,15 @@ LABELS: list[tuple[Metric, re.Pattern[str]]] = [
     ),
 ]
 
-LABELS_BY_METRIC = dict(LABELS)
+# "Scope 1+2" subtotals: used as total_ghg only when the report has no explicit total.
+SCOPE12 = re.compile(
+    rf"(scope|kapsam)s?{_S}1\s*(\+|&|and|ve|,|-|–|/)\s*(scope\s*|kapsam\s*)?2\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*(scope\s*|kapsam\s*)?3)|sum\s+(of\s+)?scopes?\s+1\s+and\s+2",
+    re.I,
+)
+LABELS = [*LABELS, (Metric.TOTAL_GHG, SCOPE12)]
+LABELS_BY_METRIC = {}
+for _m, _p in LABELS:
+    LABELS_BY_METRIC.setdefault(_m, _p)
 
 # Lines that mention a metric but are not an absolute value of it.
 REJECT = re.compile(
@@ -142,12 +150,20 @@ class Candidate:
 _YEAR_CELL = re.compile(r"^\s*(?:FY\s?|MY\s?)?'?(20[0-4]\d|19[89]\d)(?:/\d{2})?\s*\*?\s*$", re.I)
 
 
+_FY2_CELL = re.compile(r"^\s*FY\s?'?(\d{2})\s*\*?\s*$", re.I)
+
+
 def _header_years(ln: str) -> list[int] | None:
     """Years of a table header line, or None if the line is not a year header."""
     if " | " in ln:
         # cell-based: only cells that are exactly a year count ("2023", "FY 2022", "2022/23")
         segs = ln.split(" | ")
-        years = [int(m.group(1)) for g in segs if (m := _YEAR_CELL.match(g))]
+        years = []
+        for g in segs:
+            if m := _YEAR_CELL.match(g):
+                years.append(int(m.group(1)))
+            elif m := _FY2_CELL.match(g):
+                years.append(2000 + int(m.group(1)))
         if len(years) >= 2 and len(set(years)) == len(years):
             return years
     years = [int(y) for y in YEAR_RE.findall(ln)]
@@ -313,11 +329,15 @@ def extract_from_line(
     if " | " in rest:
         # table row: data cells start at the first column separator after the label; text in
         # between (e.g. "(m3) - Mains water") belongs to the label, and its dashes are not cells
+        # The label column never holds data: footnote markers ("Mt)22"), dashes and units
+        # there must not become cells. Keep only words (for unit lookup) from the label tail.
         label_tail, _, cells_part = rest.partition(" | ")
-        if not _HAS_NUM.search(UNIT_STRIP.sub(" ", label_tail)):
-            rest = label_tail.replace("-", " ").replace("–", " ") + " | " + cells_part
+        label_words = re.sub(r"[\d\-–]+", " ", label_tail)
+        rest = label_words + " | " + cells_part
     canon = CANONICAL_UNIT[metric]
     conf = 0.45
+    if m.re is SCOPE12:
+        conf -= 0.2  # subtotal: loses against an explicit "total" row for the same year
 
     unit = find_unit(line, canon) if canon != "%" else ("%", 1.0, "%")
     if canon == "%" and "%" not in line:
@@ -381,8 +401,15 @@ def extract_from_line(
         # Align cells to years from the right: extra leading columns are usually restated or
         # base-year figures ("2022 | 2022 (restated) | 2023 | 2024"); trailing "% change"
         # columns were already removed above.
-        n = min(len(header), len(cells))
-        for year, (tok, v) in zip(header[-n:], cells[-n:], strict=True):
+        # Target columns ("... | 2023 | 2030 | 2050") sit right of the data: cut the header at
+        # the first jump of 3+ years into the future and align those columns from the left.
+        cut = next((i for i in range(1, len(header)) if header[i] - header[i - 1] >= 3 and header[i] >= 2025), None)
+        if cut is not None:
+            hdr, cl = header[:cut], cells[:cut]
+        else:
+            n = min(len(header), len(cells))
+            hdr, cl = header[-n:], cells[-n:]
+        for year, (tok, v) in zip(hdr, cl, strict=False):
             if v is None or v < 0:
                 continue
             out.append(
