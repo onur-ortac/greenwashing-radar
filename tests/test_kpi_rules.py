@@ -91,3 +91,19 @@ def test_unlabeled_multi_column_rows_are_skipped():
     doc = document_from_text("Scope 1 emissions (tCO2e) | 241 | 63")
     s, _ = series(doc)
     assert Metric.SCOPE1 not in s
+
+
+def test_renewable_share_in_prose():
+    doc = document_from_text(
+        "In fiscal 2023, more than 79% of the electricity we used came from renewable sources."
+    )
+    s, _ = series(doc)
+    assert s[Metric.RENEWABLE_SHARE] == {2023: 79}
+
+
+def test_scale_phrase_is_not_a_value():
+    doc = document_from_text(
+        "Scope 3 emissions (in 1,000 metric tons of CO2 equivalents) are shown below."
+    )
+    s, _ = series(doc)
+    assert Metric.SCOPE3 not in s

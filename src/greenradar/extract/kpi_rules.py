@@ -54,7 +54,8 @@ LABELS: list[tuple[Metric, re.Pattern[str]]] = [
     (
         Metric.SCOPE3,
         re.compile(
-            rf"(scope|kapsam){_S}3(?:\d(?=\s*\|))?\b|other\s+indirect\s+(ghg\s+)?emissions|diğer\s+dolayl[ıi]", re.I
+            rf"(scope|kapsam){_S}3(?:\d(?=\s*\|))?\b|other\s+indirect\s+(ghg\s+)?emissions|diğer\s+dolayl[ıi]",
+            re.I,
         ),
     ),
     (
@@ -109,7 +110,9 @@ REJECT = re.compile(
     r"(co2e?|m3|m³|gj|mwh|kwh|tonnes?|ton|t)\s*/\s*[a-zçğıöşü$€£]|tasarruf|savings?|saved|hariç|excluding|\bexcl\b",
     re.I,
 )
-PER_UNIT = re.compile(r"/\s*[a-zçğıöşü€$£]|başına|\bper\s+(unit|car|vehicle|employee|revenue|ton|tonne)", re.I)
+PER_UNIT = re.compile(
+    r"/\s*[a-zçğıöşü€$£]|başına|\bper\s+(unit|car|vehicle|employee|revenue|ton|tonne)", re.I
+)
 PLACEHOLDER = re.compile(r"^(?:-|–|—|n/?a|na|n\.a\.|nd|n/?r|yok|\*)$", re.I)
 TOKEN_RE = re.compile(
     r"%\s?\d{1,3}(?:[.,]\d+)?(?![\d])"
@@ -476,6 +479,11 @@ def extract_prose(doc: Document) -> list[Candidate]:
                     span = before[vm.start() :] + sent[st:en]
                 if REJECT.search(span) or met == Metric.RENEWABLE_SHARE:
                     continue
+                ctx_before = sent[max(0, sent.find(vm.group(0)) - 6) : sent.find(vm.group(0))]
+                if re.search(r"\bin\s*$|\(\s*$", ctx_before, re.I) and vm.group("num").replace(
+                    ",", ""
+                ).replace(".", "") in ("1000", "1000000"):
+                    continue  # "(in 1,000 metric tons CO2e)" is a scale, not a value
                 canon = CANONICAL_UNIT[met]
                 u = find_unit(vm.group("unit"), canon)
                 v = parse_number(vm.group("num"), doc.language)
@@ -497,6 +505,48 @@ def extract_prose(doc: Document) -> list[Candidate]:
     return out
 
 
+_RENEW_PROSE = re.compile(
+    r"(?:(?P<a>\d{1,3}(?:[.,]\d+)?)\s?%|%\s?(?P<b>\d{1,3}(?:[.,]\d+)?))\s+(?:of\s+(?:our|the|its)\s+)?(?:total\s+)?"
+    r"(?:electricity|power|energy|elektri\w*|enerji\w*)[^.%]{0,80}?(?:renewable|yenilenebilir)"
+    r"|(?:renewable|yenilenebilir)\s+(?:electricity|energy|elektrik|enerji)\w*[^.%]{0,40}?(?:(?P<c>\d{1,3}(?:[.,]\d+)?)\s?%|%\s?(?P<d>\d{1,3}(?:[.,]\d+)?))",
+    re.I,
+)
+
+
+def extract_renewable_prose(doc: Document) -> list[Candidate]:
+    from .targets import split_sentences
+
+    out = []
+    for page in doc.pages:
+        for sent in split_sentences(page.text):
+            if len(sent) > 400 or re.search(
+                r"target|hedef|goal|aim|by\s+20[3-6]\d|20[3-6]\d\s+yılına|commit|plan", sent, re.I
+            ):
+                continue
+            m = _RENEW_PROSE.search(sent)
+            if not m:
+                continue
+            raw = next(g for g in (m.group("a"), m.group("b"), m.group("c"), m.group("d")) if g)
+            v = parse_number(raw, doc.language)
+            years = sorted({int(y) for y in YEAR_RE.findall(sent)})
+            if v is None or not 0 < v <= 100 or len(years) > 1:
+                continue
+            out.append(
+                Candidate(
+                    Metric.RENEWABLE_SHARE,
+                    years[0] if years else None,
+                    v,
+                    "%",
+                    page.number,
+                    sent[:300],
+                    raw,
+                    "%",
+                    0.55,
+                )
+            )
+    return out
+
+
 def extract_candidates(doc: Document) -> list[Candidate]:
     cands: list[Candidate] = []
     for page in doc.pages:
@@ -504,6 +554,7 @@ def extract_candidates(doc: Document) -> list[Candidate]:
         for i in range(len(lines)):
             cands.extend(extract_from_line(lines, i, page.number, doc.language, page.text))
     cands.extend(extract_prose(doc))
+    cands.extend(extract_renewable_prose(doc))
     return cands
 
 

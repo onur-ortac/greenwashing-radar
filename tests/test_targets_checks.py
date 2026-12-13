@@ -59,6 +59,8 @@ def test_no_interim_target():
 
 
 def test_re100_commitment_without_number_group():
-    doc = document_from_text("We have committed to RE100 and will source renewable electricity by 2030.")
+    doc = document_from_text(
+        "We have committed to RE100 and will source renewable electricity by 2030."
+    )
     ts = extract_targets(doc)
     assert any(t.type == TargetType.RENEWABLE and t.target_pct == 100 for t in ts)

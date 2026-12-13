@@ -170,7 +170,12 @@ def extract_targets(doc: Document) -> list[Target]:
             rm = RENEW.search(s)
             if rm and t_year and COMMIT.search(s):
                 found.append(
-                    (TargetType.RENEWABLE, float(next((g for g in rm.groups() if g), 100)), t_year, s)
+                    (
+                        TargetType.RENEWABLE,
+                        float(next((g for g in rm.groups() if g), 100)),
+                        t_year,
+                        s,
+                    )
                 )
             elif (
                 REDUCE.search(s)
