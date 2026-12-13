@@ -182,8 +182,10 @@ def _header_years(ln: str) -> list[int] | None:
         if len(years) >= 2 and len(set(years)) == len(years):
             return years
         u = len(set(years))
-        if u >= 2 and len(years) % u == 0 and years == years[:u] * (len(years) // u):
-            return years  # the same year columns repeated by side-by-side tables
+        if u >= 2 and len(years) >= 3:
+            # the same year columns repeated by side-by-side tables, or a consolidated
+            # block followed by per-segment columns ("2024 | 2025 | ... | 2025 | 2025")
+            return years
     years = [int(y) for y in YEAR_RE.findall(ln)]
     if len(years) >= 2:
         nums = TOKEN_RE.findall(UNIT_STRIP.sub(" ", ln))
@@ -383,6 +385,16 @@ def _with_wrapped_label(lines: list[str], idx: int) -> str:
         # only a real continuation if the previous fragment is not itself a heading of a table
         if not _year_header([prev], 1, 1):
             label = f"{prev} {label}" if not _match_label(label) else label
+    elif (
+        idx > 0
+        and _is_text_only(lines[idx - 1])
+        and _match_label(lines[idx - 1])
+        and not _match_label(label)
+        and len(label) <= 25
+        and find_unit(label) is not None
+    ):
+        # label on its own line, unit + data on the next: "Kapsam 1 Emisyon Miktarı" / "(tCO2e) | 7.190.470"
+        label = f"{lines[idx - 1]} {label}"
     if idx + 1 < len(lines) and _is_text_only(lines[idx + 1]) and not _match_label(lines[idx + 1]):
         label = f"{label} {lines[idx + 1]}"
     return f"{label} | {cells}"
@@ -574,7 +586,10 @@ def extract_from_line(
             None,
         )
         if len(set(header)) != len(header):
-            header = header[-len(set(header)) :]
+            u = len(set(header))
+            if len(header) % u or header != header[:u] * (len(header) // u):
+                return []  # irregular repeated years: only x-alignment can map these
+            header = header[-u:]
             cut = None
         if cut is not None:
             hdr, cl = header[:cut], cells[:cut]

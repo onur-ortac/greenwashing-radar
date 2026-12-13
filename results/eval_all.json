@@ -2,16 +2,16 @@
   "summary": {
     "documents": 41,
     "gold_kpis": 558,
-    "kpi_recall": 0.663,
-    "kpi_precision": 0.864,
-    "reporting_year_kpi_accuracy": 0.622,
+    "kpi_recall": 0.694,
+    "kpi_precision": 0.878,
+    "reporting_year_kpi_accuracy": 0.664,
     "target_recall": 0.57,
     "target_precision": 0.405,
     "by_metric": {
       "energy": {
         "gold": 56,
-        "recall": 0.643,
-        "precision": 0.9
+        "recall": 0.679,
+        "precision": 0.905
       },
       "renewable_share": {
         "gold": 23,
@@ -20,8 +20,8 @@
       },
       "scope1": {
         "gold": 97,
-        "recall": 0.835,
-        "precision": 0.9
+        "recall": 0.876,
+        "precision": 0.914
       },
       "scope2": {
         "gold": 38,
@@ -30,13 +30,13 @@
       },
       "scope2_location": {
         "gold": 27,
-        "recall": 0.63,
-        "precision": 0.81
+        "recall": 0.704,
+        "precision": 0.864
       },
       "scope2_market": {
         "gold": 43,
-        "recall": 0.558,
-        "precision": 0.8
+        "recall": 0.674,
+        "precision": 0.879
       },
       "scope3": {
         "gold": 73,
@@ -55,59 +55,41 @@
       },
       "water_consumption": {
         "gold": 33,
-        "recall": 0.455,
-        "precision": 0.714
+        "recall": 0.515,
+        "precision": 0.739
       },
       "water_withdrawal": {
         "gold": 44,
-        "recall": 0.477,
-        "precision": 0.913
+        "recall": 0.523,
+        "precision": 0.92
       }
     },
     "by_language": {
       "en": {
         "gold": 173,
-        "recall": 0.688,
-        "precision": 0.875
+        "recall": 0.699,
+        "precision": 0.877
       },
       "tr": {
         "gold": 385,
-        "recall": 0.652,
-        "precision": 0.86
+        "recall": 0.691,
+        "precision": 0.878
       }
     },
-    "seconds_per_doc": 2.27
+    "seconds_per_doc": 2.251
   },
   "per_doc": [
     {
       "id": "akcansa-2023-tr",
       "language": "tr",
       "gold": 21,
-      "correct": 3,
+      "correct": 8,
       "errors": [
-        {
-          "metric": "scope1",
-          "year": 2021,
-          "gold": 5764763.0,
-          "pred": null
-        },
         {
           "metric": "scope1",
           "year": 2022,
           "gold": 5533084.0,
           "pred": 171.0
-        },
-        {
-          "metric": "scope1",
-          "year": 2023,
-          "gold": 5309000.0,
-          "pred": null
-        },
-        {
-          "metric": "scope2_market",
-          "year": 2021,
-          "gold": 282151.0,
-          "pred": null
         },
         {
           "metric": "scope2_market",
@@ -123,20 +105,8 @@
         },
         {
           "metric": "scope3",
-          "year": 2021,
-          "gold": 567978.0,
-          "pred": null
-        },
-        {
-          "metric": "scope3",
           "year": 2022,
           "gold": 1457047.0,
-          "pred": null
-        },
-        {
-          "metric": "scope3",
-          "year": 2023,
-          "gold": 1718887.0,
           "pred": null
         },
         {
@@ -195,10 +165,11 @@
         }
       ],
       "flags": [
-        "NET_ZERO_WITHOUT_SCOPE3",
+        "EMISSIONS_RISING",
+        "EMISSIONS_RISING",
         "TARGET_WITHOUT_BASELINE"
       ],
-      "risk_score": 30
+      "risk_score": 22
     },
     {
       "id": "aksaenerji-2023-tr",
@@ -428,20 +399,8 @@
       "id": "brisa-2024-tr",
       "language": "tr",
       "gold": 8,
-      "correct": 3,
+      "correct": 5,
       "errors": [
-        {
-          "metric": "scope2_market",
-          "year": 2024,
-          "gold": 34578.81,
-          "pred": null
-        },
-        {
-          "metric": "scope2_market",
-          "year": 2023,
-          "gold": 40415.54,
-          "pred": null
-        },
         {
           "metric": "scope2_location",
           "year": 2024,
@@ -645,8 +604,20 @@
       "id": "enerjisa-2024-tr",
       "language": "tr",
       "gold": 21,
-      "correct": 19,
+      "correct": 17,
       "errors": [
+        {
+          "metric": "scope3",
+          "year": 2023,
+          "gold": 19298007.0,
+          "pred": null
+        },
+        {
+          "metric": "scope3",
+          "year": 2022,
+          "gold": 18661036.0,
+          "pred": null
+        },
         {
           "metric": "total_ghg",
           "year": 2023,
@@ -990,7 +961,7 @@
       "id": "microsoftfacts-2025-en",
       "language": "en",
       "gold": 20,
-      "correct": 10,
+      "correct": 12,
       "errors": [
         {
           "metric": "scope3",
@@ -1027,18 +998,6 @@
           "year": 2024,
           "gold": 30207220.0,
           "pred": 355273.05839773995
-        },
-        {
-          "metric": "water_consumption",
-          "year": 2024,
-          "gold": 5807000.0,
-          "pred": null
-        },
-        {
-          "metric": "water_consumption",
-          "year": 2023,
-          "gold": 7844000.0,
-          "pred": null
         },
         {
           "metric": "waste",
@@ -1300,79 +1259,16 @@
         "NEUTRALITY_VIA_OFFSETS",
         "TARGET_WITHOUT_BASELINE",
         "INCONSISTENT_FIGURES",
-        "INCONSISTENT_FIGURES",
-        "INCONSISTENT_FIGURES",
         "SCOPE_SUM_MISMATCH"
       ],
-      "risk_score": 37
+      "risk_score": 27
     },
     {
       "id": "sisecam-2025-tr",
       "language": "tr",
       "gold": 12,
-      "correct": 2,
-      "errors": [
-        {
-          "metric": "scope1",
-          "year": 2024,
-          "gold": 7190470.0,
-          "pred": null
-        },
-        {
-          "metric": "scope1",
-          "year": 2025,
-          "gold": 6935988.0,
-          "pred": 4953612.0
-        },
-        {
-          "metric": "scope2_location",
-          "year": 2024,
-          "gold": 1057457.0,
-          "pred": null
-        },
-        {
-          "metric": "scope2_location",
-          "year": 2025,
-          "gold": 983708.0,
-          "pred": null
-        },
-        {
-          "metric": "scope2_market",
-          "year": 2024,
-          "gold": 982172.0,
-          "pred": null
-        },
-        {
-          "metric": "scope2_market",
-          "year": 2025,
-          "gold": 405479.0,
-          "pred": null
-        },
-        {
-          "metric": "energy",
-          "year": 2024,
-          "gold": 25218846.5,
-          "pred": null
-        },
-        {
-          "metric": "energy",
-          "year": 2025,
-          "gold": 24507344.7,
-          "pred": null
-        },
-        {
-          "metric": "water_withdrawal",
-          "year": 2024,
-          "gold": 53602391.0,
-          "pred": null
-        },
-        {
-          "metric": "water_withdrawal",
-          "year": 2025,
-          "gold": 50275692.0,
-          "pred": null
-        }
-      ],
+      "correct": 12,
+      "errors": [],
       "flags": [
         "NO_INTERIM_TARGET",
         "NEUTRALITY_VIA_OFFSETS"
