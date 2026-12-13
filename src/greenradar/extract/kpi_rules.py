@@ -353,6 +353,14 @@ def _with_wrapped_label(lines: list[str], idx: int) -> str:
     return f"{label} | {cells}"
 
 
+def _label_starts_cell(segs: list[str], k: int, start: int) -> bool:
+    """True when the label begins its own cell of a second table to the right of a numeric one."""
+    if k >= len(segs):
+        return False
+    pos = sum(len(g) + 3 for g in segs[:k])
+    return start - pos <= 2 and len(segs) - k >= 2
+
+
 def extract_from_line(
     lines: list[str], idx: int, page_no: int, lang: str, page_text: str, boxes: list | None = None
 ) -> list[Candidate]:
@@ -371,7 +379,9 @@ def extract_from_line(
         while k < len(segs) and pos + len(segs[k]) < m.start():
             pos += len(segs[k]) + 3
             k += 1
-        if any(_HAS_NUM.search(UNIT_STRIP.sub(" ", g)) for g in segs[:k]):
+        if any(
+            _HAS_NUM.search(UNIT_STRIP.sub(" ", g)) for g in segs[:k]
+        ) and not _label_starts_cell(segs, k, m.start()):
             return []
         line = " | ".join(segs[k:])
         hit = _match_label(line)
@@ -572,6 +582,9 @@ _VALUE_UNIT = re.compile(
 )
 
 
+_LIST_SEP = re.compile(r"^[\s,;/&]*(?:ve|and|ile|,)?[\s,]*$", re.I)
+
+
 def extract_prose(doc: Document) -> list[Candidate]:
     """Values stated in sentences, e.g. 'scope 2 market-based (14.10 tCO2e), and scope 3 (590.47 tCO2e)'.
 
@@ -600,7 +613,46 @@ def extract_prose(doc: Document) -> list[Candidate]:
                 dedup.append(lab)
             years = sorted({int(y) for y in YEAR_RE.findall(sent)})
             year = years[0] if len(years) == 1 else None
+            # "Kapsam-1, Kapsam-2 ve Kapsam-3 ... 1.926.462 tCO2e 135.094 tCO2e 1.162.228 tCO2e"
+            # -> a list of labels followed by the same number of values: pair them in order
+            skip: set[int] = set()
+            i = 0
+            while i < len(dedup):
+                j = i
+                while j + 1 < len(dedup) and _LIST_SEP.match(sent[dedup[j][1] : dedup[j + 1][0]]):
+                    j += 1
+                if j > i:
+                    group = dedup[i : j + 1]
+                    tail = sent[group[-1][1] : group[-1][1] + 160]
+                    vals = list(_VALUE_UNIT.finditer(tail))
+                    n = len(group)
+                    if len(vals) >= n and not REJECT.search(
+                        sent[group[0][0] : group[-1][1] + vals[n - 1].end()]
+                    ):
+                        for (_st, _en, met), vm in zip(group, vals[:n], strict=True):
+                            canon = CANONICAL_UNIT[met]
+                            u = find_unit(vm.group("unit"), canon)
+                            v = parse_number(vm.group("num"), doc.language)
+                            if u is None or v is None or v < 0:
+                                continue
+                            out.append(
+                                Candidate(
+                                    met,
+                                    year,
+                                    v * u[1],
+                                    u[0],
+                                    page.number,
+                                    sent[:300],
+                                    vm.group("num"),
+                                    vm.group("unit"),
+                                    0.6,
+                                )
+                            )
+                    skip.update(range(i, j + 1))
+                i = j + 1
             for i, (st, en, met) in enumerate(dedup):
+                if i in skip:
+                    continue
                 stop = dedup[i + 1][0] if i + 1 < len(dedup) else min(len(sent), en + 90)
                 window = sent[en:stop]
                 vm = _VALUE_UNIT.search(window)

@@ -2,9 +2,9 @@
   "summary": {
     "documents": 25,
     "gold_kpis": 264,
-    "kpi_recall": 0.61,
-    "kpi_precision": 0.809,
-    "reporting_year_kpi_accuracy": 0.583,
+    "kpi_recall": 0.655,
+    "kpi_precision": 0.84,
+    "reporting_year_kpi_accuracy": 0.617,
     "target_recall": 0.682,
     "target_precision": 0.425,
     "by_metric": {
@@ -20,13 +20,13 @@
       },
       "scope1": {
         "gold": 49,
-        "recall": 0.796,
-        "precision": 0.886
+        "recall": 0.918,
+        "precision": 0.957
       },
       "scope2": {
         "gold": 16,
-        "recall": 0.812,
-        "precision": 0.929
+        "recall": 1.0,
+        "precision": 1.0
       },
       "scope2_location": {
         "gold": 15,
@@ -40,8 +40,8 @@
       },
       "scope3": {
         "gold": 36,
-        "recall": 0.611,
-        "precision": 0.815
+        "recall": 0.694,
+        "precision": 0.862
       },
       "total_ghg": {
         "gold": 47,
@@ -67,16 +67,16 @@
     "by_language": {
       "en": {
         "gold": 117,
-        "recall": 0.547,
-        "precision": 0.771
+        "recall": 0.573,
+        "precision": 0.798
       },
       "tr": {
         "gold": 147,
-        "recall": 0.66,
-        "precision": 0.836
+        "recall": 0.721,
+        "precision": 0.869
       }
     },
-    "seconds_per_doc": 3.232
+    "seconds_per_doc": 2.499
   },
   "per_doc": [
     {
@@ -111,26 +111,8 @@
       "id": "apple-2024-en",
       "language": "en",
       "gold": 12,
-      "correct": 3,
+      "correct": 6,
       "errors": [
-        {
-          "metric": "scope1",
-          "year": 2023,
-          "gold": 55200.0,
-          "pred": 18300.0
-        },
-        {
-          "metric": "scope1",
-          "year": 2022,
-          "gold": 55200.0,
-          "pred": 10600.0
-        },
-        {
-          "metric": "scope1",
-          "year": 2021,
-          "gold": 55200.0,
-          "pred": null
-        },
         {
           "metric": "scope3",
           "year": 2023,
@@ -169,14 +151,13 @@
         }
       ],
       "flags": [
-        "EMISSIONS_RISING",
         "NEUTRALITY_VIA_OFFSETS",
         "TARGET_WITHOUT_BASELINE",
         "VAGUE_GREEN_CLAIMS",
         "INCONSISTENT_FIGURES",
         "SCOPE_SUM_MISMATCH"
       ],
-      "risk_score": 44
+      "risk_score": 32
     },
     {
       "id": "arcelik-2022-trsum",
@@ -317,7 +298,7 @@
           "metric": "scope1",
           "year": 2024,
           "gold": 192613.0,
-          "pred": 18838.0
+          "pred": 26606.0
         },
         {
           "metric": "scope2_location",
@@ -329,13 +310,13 @@
           "metric": "scope2_market",
           "year": 2024,
           "gold": 213723.0,
-          "pred": 1234.0
+          "pred": 60917.0
         },
         {
           "metric": "scope3",
           "year": 2024,
           "gold": 4060282.0,
-          "pred": 893207.0
+          "pred": 385446.0
         },
         {
           "metric": "total_ghg",
@@ -399,62 +380,8 @@
       "id": "enka-2023-tr",
       "language": "tr",
       "gold": 13,
-      "correct": 1,
+      "correct": 10,
       "errors": [
-        {
-          "metric": "scope1",
-          "year": 2023,
-          "gold": 1926462.0,
-          "pred": 1162228.0
-        },
-        {
-          "metric": "scope1",
-          "year": 2022,
-          "gold": 2888653.0,
-          "pred": null
-        },
-        {
-          "metric": "scope1",
-          "year": 2021,
-          "gold": 4025525.0,
-          "pred": null
-        },
-        {
-          "metric": "scope2",
-          "year": 2023,
-          "gold": 135094.0,
-          "pred": 1162228.0
-        },
-        {
-          "metric": "scope2",
-          "year": 2022,
-          "gold": 144809.0,
-          "pred": null
-        },
-        {
-          "metric": "scope2",
-          "year": 2021,
-          "gold": 173813.0,
-          "pred": null
-        },
-        {
-          "metric": "scope3",
-          "year": 2023,
-          "gold": 1162228.0,
-          "pred": 1926462.0
-        },
-        {
-          "metric": "scope3",
-          "year": 2022,
-          "gold": 2377015.0,
-          "pred": null
-        },
-        {
-          "metric": "scope3",
-          "year": 2021,
-          "gold": 1567009.0,
-          "pred": null
-        },
         {
           "metric": "total_ghg",
           "year": 2023,
