@@ -59,3 +59,35 @@ def test_combined_scope_rows_are_not_scope1():
     doc = document_from_text("Year | 2022 | 2023\nScope 1 + 2 emissions (tCO2e) | 5,000 | 4,000")
     s, _ = series(doc)
     assert Metric.SCOPE1 not in s
+
+
+def test_dash_in_label_is_not_an_empty_cell():
+    doc = document_from_text(
+        "Çevre | 2022 | 2023\nToplam Su Çekimi (m3) - Şebeke Suyu | 364.508 | 206.595"
+    )
+    s, _ = series(doc)
+    assert s[Metric.WATER_WITHDRAWAL] == {2022: 364508, 2023: 206595}
+
+
+def test_multi_metric_sentence():
+    doc = document_from_text(
+        "In 2023, total emissions reached 604.57 tCO2e, distributed across scope 1 (0 tCO2e), "
+        "scope 2 market-based (14.10 tCO2e), and scope 3 (590.47 tCO2e)."
+    )
+    s, _ = series(doc)
+    assert s[Metric.SCOPE2_MARKET][2023] == 14.10
+    assert s[Metric.SCOPE3][2023] == 590.47
+
+
+def test_turkish_value_before_label_and_per_capita_rejected():
+    doc = document_from_text(
+        "2023 yılında 206.595 m3 toplam su tüketimi gerçekleşirken kişi başına su tüketimimiz ise 6,87 m3/kişi olarak kayda geçti."
+    )
+    s, _ = series(doc)
+    assert s[Metric.WATER_CONSUMPTION] == {2023: 206595}
+
+
+def test_unlabeled_multi_column_rows_are_skipped():
+    doc = document_from_text("Scope 1 emissions (tCO2e) | 241 | 63")
+    s, _ = series(doc)
+    assert Metric.SCOPE1 not in s

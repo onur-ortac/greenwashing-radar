@@ -103,7 +103,8 @@ REJECT = re.compile(
     r"reduction|azalt|target|hedef|goal|amaç|avoided|önlenen|biogenic|biyojenik|"
     r"\bchange\b|değişim|compared|kıyasla|vs\.?\s|increase|decrease|artış|düşüş|"
     r"\bcategory\b(?!.*total)|kategori\s*\d|\bcat\.?\s*\d|"
-    r"\brecycl|geri\s+dönüş|hazardous(?!.*total)|tehlikeli|offset|dengeleme",
+    r"\brecycl|geri\s+dönüş|hazardous(?!.*total)|tehlikeli|offset|dengeleme|başına|\bper\s+capita|"
+    r"(co2e?|m3|m³|gj|mwh|kwh|tonnes?|ton|t)\s*/\s*[a-zçğıöşü$€£]|tasarruf|savings?|saved",
     re.I,
 )
 PLACEHOLDER = re.compile(r"^(?:-|–|—|n/?a|na|n\.a\.|nd|n/?r|yok|\*)$", re.I)
@@ -130,7 +131,7 @@ class Candidate:
     confidence: float
 
 
-def _year_header(lines: list[str], idx: int, lookback: int = 25) -> list[int] | None:
+def _year_header(lines: list[str], idx: int, lookback: int = 60) -> list[int] | None:
     for j in range(idx - 1, max(-1, idx - lookback - 1), -1):
         ln = lines[j]
         years = [int(y) for y in YEAR_RE.findall(ln)]
@@ -237,6 +238,12 @@ def extract_from_line(
     if metric == Metric.RENEWABLE_SHARE and re.search(r"target|hedef|goal", line, re.I):
         return []
     rest = line[m.end() :]
+    if " | " in rest:
+        # table row: data cells start at the first column separator after the label; text in
+        # between (e.g. "(m3) - Mains water") belongs to the label, and its dashes are not cells
+        label_tail, _, cells_part = rest.partition(" | ")
+        if not _HAS_NUM.search(UNIT_STRIP.sub(" ", label_tail)):
+            rest = label_tail.replace("-", " ").replace("–", " ") + " | " + cells_part
     canon = CANONICAL_UNIT[metric]
     conf = 0.45
 
@@ -316,8 +323,11 @@ def extract_from_line(
                 )
             )
     else:
-        tok, v = next((c for c in cells if c[1] is not None), (None, None))
-        if v is None or v < 0:
+        values = [c for c in cells if c[1] is not None]
+        if len(values) != 1 and not prose_year:
+            return []  # several unlabeled columns: we cannot tell which year is which
+        tok, v = values[0]
+        if v < 0:
             return []
         out.append(
             Candidate(
@@ -341,12 +351,86 @@ def extract_from_line(
     return out
 
 
+_VALUE_UNIT = re.compile(
+    r"(?P<num>\d[\d.,  ]*\d|\d)\s*(?P<unit>(?:million|mn|milyon|thousand|bin)?\s*(?:metric\s+)?"
+    r"(?:k?t(?:onnes?|ons?|on)?\s*(?:of\s+)?co\s?[2₂]\s*-?\s*(?:e|eq|eşd\w*|eşdeğer\w*)?|mtco2e?|"
+    r"[mgtk]wh|[gtp]j|m3|m³|megalit(?:er|re)s?))",
+    re.I,
+)
+
+
+def extract_prose(doc: Document) -> list[Candidate]:
+    """Values stated in sentences, e.g. 'scope 2 market-based (14.10 tCO2e), and scope 3 (590.47 tCO2e)'.
+
+    For every metric label in a sentence we take the first "<number> <unit>" that follows it
+    before the next label, so one sentence can yield several KPIs.
+    """
+    from .targets import split_sentences
+
+    out: list[Candidate] = []
+    for page in doc.pages:
+        for sent in split_sentences(page.text):
+            if len(sent) > 700 or not _VALUE_UNIT.search(sent):
+                continue
+            labels = []
+            for met, pat in LABELS:
+                for m in pat.finditer(sent):
+                    labels.append((m.start(), m.end(), met))
+            if not labels:
+                continue
+            labels.sort()
+            # drop overlapping label matches (keep the first, most specific in LABELS order)
+            dedup = []
+            for lab in labels:
+                if dedup and lab[0] < dedup[-1][1]:
+                    continue
+                dedup.append(lab)
+            years = sorted({int(y) for y in YEAR_RE.findall(sent)})
+            year = years[0] if len(years) == 1 else None
+            for i, (st, en, met) in enumerate(dedup):
+                stop = dedup[i + 1][0] if i + 1 < len(dedup) else min(len(sent), en + 90)
+                window = sent[en:stop]
+                vm = _VALUE_UNIT.search(window)
+                if vm and vm.start() <= 60:
+                    span = sent[max(0, st - 25) : en + vm.end()]
+                else:
+                    # Turkish word order puts the value first: "206.595 m3 toplam su tüketimi"
+                    before = sent[max(0, st - 45) : st]
+                    vms = list(_VALUE_UNIT.finditer(before))
+                    if not vms or len(before) - vms[-1].end() > 25:
+                        continue
+                    vm = vms[-1]
+                    span = before[vm.start() :] + sent[st:en]
+                if REJECT.search(span) or met == Metric.RENEWABLE_SHARE:
+                    continue
+                canon = CANONICAL_UNIT[met]
+                u = find_unit(vm.group("unit"), canon)
+                v = parse_number(vm.group("num"), doc.language)
+                if u is None or v is None or v < 0:
+                    continue
+                out.append(
+                    Candidate(
+                        met,
+                        year,
+                        v * u[1],
+                        u[0],
+                        page.number,
+                        sent[:300],
+                        vm.group("num"),
+                        vm.group("unit"),
+                        0.6,
+                    )
+                )
+    return out
+
+
 def extract_candidates(doc: Document) -> list[Candidate]:
     cands: list[Candidate] = []
     for page in doc.pages:
         lines = page.lines or page.text.splitlines()
         for i in range(len(lines)):
             cands.extend(extract_from_line(lines, i, page.number, doc.language, page.text))
+    cands.extend(extract_prose(doc))
     return cands
 
 

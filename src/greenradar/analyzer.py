@@ -14,6 +14,9 @@ from .pdf import load_pdf
 def analyze_document(doc: Document, llm=None) -> AnalysisResult:
     kpis, cands, ry = extract_kpis(doc)
     targets = extract_targets(doc)
+    if ry:
+        # a "target" dated in or before the reporting year is a claim of past achievement
+        targets = [t for t in targets if t.target_year is None or t.target_year > ry]
     provider = "rules"
     if llm is not None:
         from .llm.extractor import refine_with_llm

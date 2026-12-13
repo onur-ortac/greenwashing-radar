@@ -36,7 +36,7 @@ class Chunk:
 def chunk_document(doc: Document, max_chars: int = 1200, overlap_lines: int = 2) -> list[Chunk]:
     chunks: list[Chunk] = []
     for page in doc.pages:
-        lines = page.lines or page.text.splitlines()
+        lines = page.text.splitlines() or page.lines
         buf: list[str] = []
         size = 0
         for ln in lines:

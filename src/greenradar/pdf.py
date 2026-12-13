@@ -73,7 +73,11 @@ def load_pdf(
                 for w in page.get_text("words")
             ]
             lines = _visual_lines(words)
-            pages.append(Page(number=i + 1, text="\n".join(lines), lines=lines))
+            # Prose keeps PyMuPDF's block reading order (handles multi-column layouts);
+            # tables use the visual lines, which keep a row's cells together.
+            native = unicodedata.normalize("NFKC", page.get_text("text", sort=False))
+            native = re.sub(r"-\n(?=[a-zçğıöşü])", "", native)  # de-hyphenate line breaks
+            pages.append(Page(number=i + 1, text=native.strip(), lines=lines))
     finally:
         doc.close()
     lang = detect_language(" ".join(p.text for p in pages[:40]))
