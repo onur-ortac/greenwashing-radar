@@ -1,0 +1,171 @@
+{
+  "id": "sabanci-2023-tr",
+  "company": "Hacı Ömer Sabancı Holding A.Ş.",
+  "country": "TR",
+  "sector": "conglomerate",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://yatirimciiliskileri.sabanci.com/tr/images/pdf/sabanci-holding-daha-iyi-bir-hayat-icin-surdurulebilirlik-2023-raporu.pdf",
+  "sha256": "e1fb7d455f0e80b0e4086ee536efe29897d24d4855f64c1dc4dea8772a133285",
+  "pages": 247,
+  "kpis": [
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 8940000.0,
+      "unit": "tCO2e",
+      "page": 28,
+      "as_printed": "Sera gazı emisyonları (Kapsam 1+2, Mt) 8,94",
+      "note": "scope 1+2, equity-share basis (footnote 22)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 9950000.0,
+      "unit": "tCO2e",
+      "page": 28,
+      "as_printed": "2022: 9,95 Mt",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2021,
+      "value": 11200000.0,
+      "unit": "tCO2e",
+      "page": 28,
+      "as_printed": "2021: 11,20 Mt",
+      "note": "scope 1+2; target base year"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2020,
+      "value": 10100000.0,
+      "unit": "tCO2e",
+      "page": 28,
+      "as_printed": "2020: 10,10 Mt",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 9370000.0,
+      "unit": "tCO2e",
+      "page": 28,
+      "as_printed": "Sera gazı emisyonları (Kapsam 3, Mt) 9,37",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 10290000.0,
+      "unit": "tCO2e",
+      "page": 28,
+      "as_printed": "2022: 10,29 Mt",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2023,
+      "value": 54.0,
+      "unit": "%",
+      "page": 28,
+      "as_printed": "Yenilenebilir Elektrik Kullanımı %54",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2022,
+      "value": 27.0,
+      "unit": "%",
+      "page": 28,
+      "as_printed": "2022: %27",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 55279.0,
+      "unit": "t",
+      "page": 28,
+      "as_printed": "Toplam atık (ton) 55.279",
+      "note": "excludes Enerjisa Üretim ash (footnote 25)"
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 52445.0,
+      "unit": "t",
+      "page": 28,
+      "as_printed": "2022: 52.445",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2021,
+      "value": 42761.0,
+      "unit": "t",
+      "page": 28,
+      "as_printed": "2021: 42.761",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2020,
+      "value": 31574.0,
+      "unit": "t",
+      "page": 28,
+      "as_printed": "2020: 31.574",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 28,
+      "text": "Sabancı Holding, Türkiye'de 2050 yılına kadar Net Sıfır Emisyon hedefini (taahhüt eden ilk holding)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 42,
+      "base_year": 2021,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 28,
+      "text": "karbon denkleştirmeleri kullanmadan 2021 ... Kapsam 1 ve 2 sera gazı emisyonlarında ... 2030 yılına kadar %42'lik bir azaltım"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 15,
+      "base_year": 2021,
+      "target_year": 2025,
+      "intensity": false,
+      "page": 28,
+      "text": "2025 yılına kadar ... 2021 ... Kapsam 1 ve 2 sera gazı emisyonlarında %15'lik"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 80,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 28,
+      "text": "Yenilenebilir Elektrik Kullanımı 2030: ≥%80"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Holding-level KPI table with 2030/2050 target columns next to actuals (column trap). Emissions in Mt with 2 decimals; equity-share consolidation."
+}

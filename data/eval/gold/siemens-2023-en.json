@@ -1,0 +1,201 @@
+{
+  "id": "siemens-2023-en",
+  "company": "Siemens AG",
+  "country": "DE",
+  "sector": "industrials",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:00095b96-4712-4cd1-b045-19d5df704358/sustainability-report-fy2023.pdf",
+  "sha256": "871d8b265a576e8caf6ff4525ae26a87e939cb8c1b76451658ddb94c64e62fa5",
+  "pages": 158,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 387000.0,
+      "unit": "tCO2e",
+      "page": 60,
+      "as_printed": "Scope 1 387 (In 1,000 metric tons of CO2 equivalents)",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 393000.0,
+      "unit": "tCO2e",
+      "page": 60,
+      "as_printed": "Scope 1 2022: 393",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2023,
+      "value": 163000.0,
+      "unit": "tCO2e",
+      "page": 60,
+      "as_printed": "Scope 2 163",
+      "note": "footnote describes electricity calc basis; method label not given in table"
+    },
+    {
+      "metric": "scope2",
+      "year": 2022,
+      "value": 189000.0,
+      "unit": "tCO2e",
+      "page": 60,
+      "as_printed": "Scope 2 2022: 189",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 483188000.0,
+      "unit": "tCO2e",
+      "page": 60,
+      "as_printed": "Total Scope 3 483,188 (thousand t)",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 457606000.0,
+      "unit": "tCO2e",
+      "page": 60,
+      "as_printed": "Total Scope 3 2022: 457,606",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 550000.0,
+      "unit": "tCO2e",
+      "page": 60,
+      "as_printed": "Sum Scopes 1 and 2 550",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 582000.0,
+      "unit": "tCO2e",
+      "page": 60,
+      "as_printed": "Sum Scopes 1 and 2 2022: 582",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2019,
+      "value": 737000.0,
+      "unit": "tCO2e",
+      "page": 9,
+      "as_printed": "FY 19: 737 kt CO2e",
+      "note": "scope 1+2 base year"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2023,
+      "value": 79.0,
+      "unit": "%",
+      "page": 60,
+      "as_printed": "In fiscal 2023, more than 79% of the electricity ... renewable",
+      "note": "printed as 'more than 79%'; share of electricity"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 14260000.0,
+      "unit": "m3",
+      "page": 69,
+      "as_printed": "our total water withdrawal was 14.26 million m³",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 9,
+      "text": "Net Zero operations by 2030, with 55% emissions reduction by 2025 (FY19: 737 kt CO2e)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 55,
+      "base_year": 2019,
+      "target_year": 2025,
+      "intensity": false,
+      "page": 59,
+      "text": "– 55% by 2025 vs FY 19: 737 kt CO2e"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 50,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 59,
+      "text": "SBTi: reduce operations (Scope 1 and 2) by 50% ... by 2030 compared to 2019"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 15,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 59,
+      "text": "value chain (Scope 3) by 15% by 2030 compared to 2019"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 20,
+      "base_year": 2020,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 60,
+      "text": "reduce the CO2e emissions generated in our supply chain by 20% by 2030 compared to 2020"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 60,
+      "text": "achieve Net Zero emissions in the supply chain by 2050"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 100,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 60,
+      "text": "Our goal is to use 100% renewable electricity by 2030"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Siemens defines Net Zero as 90% reduction + compensation of residual (p59 footnote). Energy and waste are shown only as charts (p67-68), not labelled."
+}

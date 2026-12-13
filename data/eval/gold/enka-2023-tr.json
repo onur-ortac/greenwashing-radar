@@ -1,0 +1,144 @@
+{
+  "id": "enka-2023-tr",
+  "company": "ENKA İnşaat ve Sanayi A.Ş.",
+  "country": "TR",
+  "sector": "construction",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://www.enka.com/allfiles/pdf/ENKA_Surdurulebilirlik_Raporu_2023.pdf",
+  "sha256": "b8f10659cf313fa7a3c97a94a75887c2d8a0aac901777bb3129502bab0d252b9",
+  "pages": 106,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 1926462.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "Kapsam 1 1.926.462",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 2888653.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "2022: 2.888.653",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 4025525.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "2021: 4.025.525",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2023,
+      "value": 135094.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "Kapsam 2 135.094",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope2",
+      "year": 2022,
+      "value": 144809.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "2022: 144.809",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2021,
+      "value": 173813.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "2021: 173.813",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 1162228.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "Kapsam 3 1.162.228",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 2377015.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "2022: 2.377.015",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2021,
+      "value": 1567009.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "2021: 1.567.009",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 3223784.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "Toplam 3.223.784",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 5412012.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "2022: 5.412.012",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2021,
+      "value": 5766347.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "2021: 5.766.347",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 11463702.8,
+      "unit": "MWh",
+      "page": 63,
+      "as_printed": "ENKA ve iştiraklerinin toplam enerji tüketimi 41.269 TJ",
+      "note": "41,269 TJ = 41,269,000 GJ x 0.27778"
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 62,
+      "text": "ENKA 2050 yılına kadar net sıfır emisyona ulaşmayı hedeflemekte"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Two side-by-side tables on p95 (intensity by project vs group absolute) - column interleaving trap. Project-level intensity targets on p77 not encoded."
+}

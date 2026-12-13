@@ -1,0 +1,163 @@
+{
+  "id": "apple-2024-en",
+  "company": "Apple Inc.",
+  "country": "US",
+  "sector": "technology",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2024.pdf",
+  "sha256": "87e86dbe8545c2006ad4e9af3e7e01b0ff713d4535171f924e06c32cc1bda5ba",
+  "pages": 113,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 55200.0,
+      "unit": "tCO2e",
+      "page": 77,
+      "as_printed": "Scope 1 55,200 (fiscal 2023)",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 55200.0,
+      "unit": "tCO2e",
+      "page": 77,
+      "as_printed": "Scope 1 FY2022: 55,200",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 55200.0,
+      "unit": "tCO2e",
+      "page": 77,
+      "as_printed": "Scope 1 FY2021: 55,200",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 3400.0,
+      "unit": "tCO2e",
+      "page": 77,
+      "as_printed": "Scope 2 (market-based) 3,400",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 3000.0,
+      "unit": "tCO2e",
+      "page": 77,
+      "as_printed": "Scope 2 (market-based) FY2022: 3,000",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 15980000.0,
+      "unit": "tCO2e",
+      "page": 77,
+      "as_printed": "Total gross scope 3 emissions (corporate and product) 15,980,000",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 20545800.0,
+      "unit": "tCO2e",
+      "page": 77,
+      "as_printed": "FY2022: 20,545,800",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 16100000.0,
+      "unit": "tCO2e",
+      "page": 77,
+      "as_printed": "Total gross carbon footprint (without offsets) 16,100,000",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 20600000.0,
+      "unit": "tCO2e",
+      "page": 77,
+      "as_printed": "FY2022: 20,600,000",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2019,
+      "value": 25100000.0,
+      "unit": "tCO2e",
+      "page": 77,
+      "as_printed": "FY2019: 25,100,000",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2023,
+      "value": 100.0,
+      "unit": "%",
+      "page": 81,
+      "as_printed": "Renewable electricity percentage % of total energy 100",
+      "note": "corporate facilities"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 6094510.0,
+      "unit": "m3",
+      "page": 82,
+      "as_printed": "Total million gallons 1,610",
+      "note": "US gallons converted: 1,610e6 x 0.00378541 m3"
+    }
+  ],
+  "targets": [
+    {
+      "type": "carbon_neutral",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 3,
+      "text": "Apple 2030 is our commitment to be carbon neutral for our entire footprint by 2030"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": 75,
+      "base_year": 2015,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 12,
+      "text": "reduce emissions by 75 percent (vs 2015) ... and a science-based plan to reach a 90 percent reduction in emissions from our 2015 (baseline by 2050)"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 100,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 5,
+      "text": "transitioning ... manufacturing supply chain to 100 percent renewable electricity by 2030"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Scope 1 identical (55,200) for FY2021-2023 as printed. Carbon neutrality for corporate emissions relies on retired carbon credits (offsets -471,400 t in FY23, p77). Energy: only electricity and fuel subtotals printed (no total), not labelled. Waste in pounds by stream, no total."
+}

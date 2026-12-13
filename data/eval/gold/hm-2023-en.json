@@ -1,0 +1,188 @@
+{
+  "id": "hm-2023-en",
+  "company": "H&M Group",
+  "country": "SE",
+  "sector": "retail",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://hmgroup.com/wp-content/uploads/2024/03/HM-Group-Sustainability-Disclosure-2023.pdf",
+  "sha256": "36c399b03b0b0e289947f90fe6460f2e7348f5f0dd5458bd9e7ee406d98f51cd",
+  "pages": 90,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 16354.0,
+      "unit": "tCO2e",
+      "page": 19,
+      "as_printed": "Total scope 1 emissions (tonnes CO2e) 2023: 16,354",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 17796.0,
+      "unit": "tCO2e",
+      "page": 19,
+      "as_printed": "2022: 17,796",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2019,
+      "value": 23024.0,
+      "unit": "tCO2e",
+      "page": 19,
+      "as_printed": "2019 (baseline): 23,024",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 38451.0,
+      "unit": "tCO2e",
+      "page": 19,
+      "as_printed": "Total scope 2 emissions, including renewables 38,451; footnote: market-based approach equal to 38,451",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 46803.0,
+      "unit": "tCO2e",
+      "page": 19,
+      "as_printed": "2022: 46,803",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2023,
+      "value": 377307.0,
+      "unit": "tCO2e",
+      "page": 19,
+      "as_printed": "Under the location-based approach ... scope 2 emissions were 377,307 tonnes",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 54805.0,
+      "unit": "tCO2e",
+      "page": 19,
+      "as_printed": "Total scope 1 & 2 emissions, including renewables 54,805",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2019,
+      "value": 71757.0,
+      "unit": "tCO2e",
+      "page": 19,
+      "as_printed": "2019 baseline: 71,757",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 8532000.0,
+      "unit": "tCO2e",
+      "page": 19,
+      "as_printed": "Total scope 3 emissions, including use-phase emissions (kilotonnes CO2e) 8,532",
+      "note": "SBT-boundary scope 3 (excl. use phase) is 6,873 kt"
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 9349000.0,
+      "unit": "tCO2e",
+      "page": 19,
+      "as_printed": "2022: 9,349 kt",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 1205575.0,
+      "unit": "MWh",
+      "page": 19,
+      "as_printed": "Energy use within our own operations (GJ) 4,340,035",
+      "note": "x 0.27778"
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 1380908.5,
+      "unit": "MWh",
+      "page": 19,
+      "as_printed": "2022: 4,971,267 GJ",
+      "note": "x 0.27778"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2023,
+      "value": 94.0,
+      "unit": "%",
+      "page": 19,
+      "as_printed": "% renewable electricity in our own operations 94%",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2022,
+      "value": 92.0,
+      "unit": "%",
+      "page": 19,
+      "as_printed": "2022: 92%",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 56,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 16,
+      "text": "Reduce absolute scope 1 and 2 GHG emissions by 56% by 2030, against a 2019 baseline"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 56,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 16,
+      "text": "Reduce absolute scope 3 GHG emissions by 56% by 2030, against a 2019 baseline"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2040,
+      "intensity": false,
+      "page": 16,
+      "text": "Reach net-zero by 2040"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 100,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 16,
+      "text": "By 2030, source 100% renewable electricity in our own operations"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Emissions table columns: 2019 baseline, 2021, 2022, 2023; energy columns 2020-2023 on the same page (column-year misalignment trap)."
+}

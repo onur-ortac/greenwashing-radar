@@ -1,0 +1,160 @@
+{
+  "id": "migros-2020-tr",
+  "company": "Migros Ticaret A.Ş.",
+  "country": "TR",
+  "sector": "retail",
+  "language": "tr",
+  "report_year": 2020,
+  "url": "https://www.migroskurumsal.com/surdurulebilirlikfiles/pdf/Migros-Surdurulebilirlik-Raporu-2020.pdf?v4",
+  "sha256": "786a2cfb148a8c9868486bb22e9f22a89acdb34ad7d9e72a6b48ab51e066c0c8",
+  "pages": 146,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2020,
+      "value": 268001.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Kapsam 1 (mt CO2e) 268.001",
+      "note": "prior years normalised with 2020 Defra factors"
+    },
+    {
+      "metric": "scope1",
+      "year": 2019,
+      "value": 265117.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Kapsam 1 (mt CO2e) 2019: 265.117",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2018,
+      "value": 225129.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Kapsam 1 (mt CO2e) 2018: 225.129",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2020,
+      "value": 236014.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Kapsam 2 (mt CO2e) 236.014",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope2",
+      "year": 2019,
+      "value": 244463.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Kapsam 2 2019: 244.463",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2018,
+      "value": 228853.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Kapsam 2 2018: 228.853",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2020,
+      "value": 98561.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Kapsam 3** (mt CO2e) 98.561",
+      "note": "limited categories (flights, waste, transport, ...)"
+    },
+    {
+      "metric": "scope3",
+      "year": 2019,
+      "value": 103923.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Kapsam 3 2019: 103.923",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2018,
+      "value": 84727.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Kapsam 3 2018: 84.727",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2020,
+      "value": 535428.0,
+      "unit": "MWh",
+      "page": 92,
+      "as_printed": "2020 yılında toplam enerji tüketimimiz 535.428MWh",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2019,
+      "value": 589018.0,
+      "unit": "MWh",
+      "page": 92,
+      "as_printed": "Toplam 589.018 (2019)",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2018,
+      "value": 513679.0,
+      "unit": "MWh",
+      "page": 92,
+      "as_printed": "Toplam 513.679 (2018)",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2020,
+      "value": 977150.0,
+      "unit": "m3",
+      "page": 96,
+      "as_printed": "toplam su tüketimimiz 977.150 m³",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 22,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 89,
+      "text": "Satış alanı m2 başına günlük CO2 salımı: uzun vadeli olarak 2030 yılına kadar %22 azaltım"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 12,
+      "base_year": 2019,
+      "target_year": 2025,
+      "intensity": true,
+      "page": 89,
+      "text": "2019 baz yılımıza göre orta vadeli hedefimizi 2025 yılına kadar %12 azaltım"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "All emission targets are intensity-based (kg CO2e per m2 sales area per day); scope coverage of the intensity metric not explicit (assumed operational S1+S2). Target was re-based from 2015 to 2019 (p89)."
+}

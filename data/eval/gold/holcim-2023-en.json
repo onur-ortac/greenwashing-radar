@@ -1,0 +1,229 @@
+{
+  "id": "holcim-2023-en",
+  "company": "Holcim Ltd",
+  "country": "CH",
+  "sector": "cement",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://www.holcim.com/sites/holcim/files/2024-04/28022024-holcim-climate-report-2023.pdf",
+  "sha256": "a085d99733c4c3890c04a4c0359f030a9a106c0c99b740128261bb1c26436dfb",
+  "pages": 92,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 75000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Absolute Scope 1 emissions – gross Mt 75",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 78000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "2022: 78",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 81000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "2021: 81",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 5000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Absolute Scope 2 emissions (market-based) Mt 5",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 5000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "2022: 5",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2021,
+      "value": 5000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "2021: 5",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 47000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Absolute Scope 3 emissions – total Mt 47",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 47000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "2022: 47",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2021,
+      "value": 53000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "2021: 53",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 127000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "Absolute emissions (Scope 1, 2 & 3) Mt 127",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 131000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "2022: 131",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2021,
+      "value": 139000000.0,
+      "unit": "tCO2e",
+      "page": 89,
+      "as_printed": "2021: 139",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 116667600.0,
+      "unit": "MWh",
+      "page": 88,
+      "as_printed": "Energy consumption total M GJ 420",
+      "note": "420e6 GJ x 0.27778"
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 119723180.0,
+      "unit": "MWh",
+      "page": 88,
+      "as_printed": "Energy consumption total 2022: 431 M GJ",
+      "note": "x 0.27778"
+    },
+    {
+      "metric": "energy",
+      "year": 2021,
+      "value": 121389860.0,
+      "unit": "MWh",
+      "page": 88,
+      "as_printed": "2021: 437 M GJ",
+      "note": "x 0.27778"
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 11,
+      "text": "Holcim commits to reaching net-zero greenhouse gas emissions (GHG) across the value chain by 2050"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 26.2,
+      "base_year": 2018,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 11,
+      "text": "reduce gross Scope 1 and 2 GHG emissions by 26.2 percent per ton of cementitious materials by 2030 from a 2018 base year"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 25,
+      "base_year": 2018,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 11,
+      "text": "This is equivalent to a 25 percent reduction in absolute emissions within the same timeframe"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 25.1,
+      "base_year": 2020,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 11,
+      "text": "reduce gross Scope 3 GHG emissions per ton of purchased clinker and cement by 25.1 percent, from a 2020 base year"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 95,
+      "base_year": 2018,
+      "target_year": 2050,
+      "intensity": true,
+      "page": 11,
+      "text": "reduce Scope 1 and Scope 2 GHG emissions by 95 percent per ton of cementitious materials by 2050 from a 2018 base year"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 90,
+      "base_year": 2020,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 11,
+      "text": "reduce absolute Scope 3 GHG emissions 90 percent by 2050 from a 2020 base year"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Emissions printed in whole Mt (coarse rounding). Rich mix of intensity vs absolute targets."
+}

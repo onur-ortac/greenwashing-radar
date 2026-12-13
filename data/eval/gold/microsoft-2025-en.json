@@ -1,0 +1,65 @@
+{
+  "id": "microsoft-2025-en",
+  "company": "Microsoft Corporation",
+  "country": "US",
+  "sector": "technology",
+  "language": "en",
+  "report_year": 2024,
+  "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2025-Microsoft-Environmental-Sustainability-Report.pdf",
+  "sha256": "7c20672f907103daa14a0c10c1ed8407f693108ad1869836ae348bc7c397aad9",
+  "pages": 90,
+  "kpis": [],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 11,
+      "text": "By 2030, Microsoft will remove more carbon than it emits (carbon negative)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 50,
+      "base_year": 2020,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 11,
+      "text": "By 2030, we will reduce our Scope 3 emissions by more than half from a 2020 baseline"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": null,
+      "base_year": 2020,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 11,
+      "text": "We will reduce our Scope 1 and 2 emissions to near zero against a 2020 baseline"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 100,
+      "base_year": null,
+      "target_year": 2025,
+      "intensity": false,
+      "page": 11,
+      "text": "reaching 100% renewable energy by 2025"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Narrative report: absolute emission tables are in the companion data fact sheet (microsoftfacts-2025-en). Report states overall emissions +23.4% vs 2020 baseline and Scope 3 +26% (p5, p11-12) while targeting carbon negative by 2030: classic target-vs-trend gap. 'Carbon negative' encoded as net_zero type (closest enum)."
+}

@@ -1,0 +1,155 @@
+{
+  "id": "siemensenergy-2023-en",
+  "company": "Siemens Energy AG",
+  "country": "DE",
+  "sector": "energy_equipment",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://assets.siemens-energy.com/dam/d66ceb42-cf25-45d4-9cd1-b0cf00ce4ca9/Siemens-Energy_Sustainability-Report-2023-pdf_Original%20file.pdf",
+  "sha256": "e6241a7949c14824f021c507682eb2ce209e5dc58eee9030dfda651cd7b7cb23",
+  "pages": 105,
+  "kpis": [
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 182000.0,
+      "unit": "tCO2e",
+      "page": 3,
+      "as_printed": "Scope 1+2 emissions absolute 1,000 metric tons CO2e 182",
+      "note": "scope 1+2 combined"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 215000.0,
+      "unit": "tCO2e",
+      "page": 3,
+      "as_printed": "Scope 1+2 emissions absolute 2022: 215",
+      "note": "scope 1+2 combined"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 1098370000.0,
+      "unit": "tCO2e",
+      "page": 3,
+      "as_printed": "Scope 3 downstream emissions absolute 1,098,370 (1,000 t)",
+      "note": "downstream only (use of sold products); upstream 9,230 kt reported separately"
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 1252319000.0,
+      "unit": "tCO2e",
+      "page": 3,
+      "as_printed": "Scope 3 downstream 2022: 1,252,319²",
+      "note": "restated"
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 1441678.2,
+      "unit": "MWh",
+      "page": 3,
+      "as_printed": "Energy consumption million gigajoule 5.19",
+      "note": "5.19e6 GJ x 0.27778"
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 1611124.0,
+      "unit": "MWh",
+      "page": 3,
+      "as_printed": "Energy consumption 2022: 5.80 million GJ",
+      "note": "5.80e6 GJ x 0.27778"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2023,
+      "value": 100.0,
+      "unit": "%",
+      "page": 3,
+      "as_printed": "Share of green electricity % 100",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2022,
+      "value": 90.0,
+      "unit": "%",
+      "page": 3,
+      "as_printed": "Share of green electricity 2022: 90",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2023,
+      "value": 3250000.0,
+      "unit": "m3",
+      "page": 3,
+      "as_printed": "Water consumption million cubic meters 3.25",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2022,
+      "value": 3450000.0,
+      "unit": "m3",
+      "page": 3,
+      "as_printed": "Water consumption 2022: 3.45",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "carbon_neutral",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 30,
+      "text": "climate neutrality in our own operations (Scopes 1 and 2) by 2030"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 46,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 30,
+      "text": "For Scope 1 and 2 emissions, the SBTi confirmed our commitment to a 46% reduction by 2030"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 28,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 32,
+      "text": "reduce absolute Scope 3 emissions from the use of sold products by 28% by 2030 (from a 2019 base year)"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 2,
+      "text": "net zero by 2050 (value chain ambition)"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Scope 1 and 2 are only reported combined in the KPI table (p3). The net-zero 2050 snippet on p2 is partial; verify wording if needed."
+}

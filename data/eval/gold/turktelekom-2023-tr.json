@@ -1,0 +1,193 @@
+{
+  "id": "turktelekom-2023-tr",
+  "company": "Türk Telekomünikasyon A.Ş.",
+  "country": "TR",
+  "sector": "telecom",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://www.ttyatirimciiliskileri.com.tr/media/5bnbjotx/turk-telekom-2023-entegre-faaliyet-raporu.pdf",
+  "sha256": "f3d50db3db2d67eaac8d03dd9f1e30117b6fc5682f0eea581d1c122889ddc2e2",
+  "pages": 207,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 109084.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Kapsam 1 ... 2023: 109.084",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 135051.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Kapsam 1 2022: 135.051",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 143780.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Kapsam 1 2021: 143.780",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2020,
+      "value": 121499.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Kapsam 1 2020: 121.499",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2023,
+      "value": 542770.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Kapsam 2 (Konum Bazlı)** 2023: 542.770",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2022,
+      "value": 524265.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Kapsam 2 (Konum Bazlı) 2022: 524.265",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 393510.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Kapsam 2 (Piyasa Bazlı) 2023: 393.510",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 393958.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Kapsam 2 (Piyasa Bazlı) 2022: 393.958",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 1501958.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Kapsam 3 2023: 1.501.958",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 1490333.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Kapsam 3 2022: 1.490.333",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 2004551.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Toplam (Piyasa Bazlı) 2023: 2.004.551",
+      "note": "S1+S2(market)+S3; location-based total 2.153.811"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 2019342.0,
+      "unit": "tCO2e",
+      "page": 125,
+      "as_printed": "Toplam (Piyasa Bazlı) 2022: 2.019.342",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 1500640.0,
+      "unit": "MWh",
+      "page": 125,
+      "as_printed": "Toplam Net Enerji Tüketimi 2023: 1.500.640 (MWh)",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 1458994.0,
+      "unit": "MWh",
+      "page": 125,
+      "as_printed": "Toplam Net Enerji Tüketimi 2022: 1.458.994",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 438000.0,
+      "unit": "m3",
+      "page": 125,
+      "as_printed": "Su Tüketimi (bin m3) Şebeke Suyu 2023: 438",
+      "note": "thousand m3; municipal water only"
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 10381.0,
+      "unit": "t",
+      "page": 125,
+      "as_printed": "Türk Telekom Grubu toplam atık miktarı 2023: 10.381",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 29329.0,
+      "unit": "t",
+      "page": 125,
+      "as_printed": "Türk Telekom Grubu toplam atık miktarı 2022: 29.329",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 45,
+      "base_year": 2020,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 102,
+      "text": "2030 itibarıyla Kapsam 1 ve Kapsam 2 emisyonlarımızda 2020 baz yılına oranla %45’lik bir azaltım"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 102,
+      "text": "2050 yılında ise Net Sıfır emisyona ulaşmayı hedefliyoruz (same page also says '2050 yılına kadar karbon nötr')"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Scope 2 for 2020-2022 restated (T&D losses moved to scope 3). Same emissions table repeated on p93. Water printed in thousand m3."
+}

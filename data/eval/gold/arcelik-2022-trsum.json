@@ -1,0 +1,84 @@
+{
+  "id": "arcelik-2022-trsum",
+  "company": "Arçelik A.Ş.",
+  "country": "TR",
+  "sector": "manufacturing",
+  "language": "tr",
+  "report_year": 2022,
+  "url": "https://www.arcelikglobal.com/media/7388/arcelik_22_surdurulebilirlik_raporu_yonectici_ozeti.pdf",
+  "sha256": "ebb125819038c5845f594670ee667b7a928faeabf345cc85c06473ebbe69b422",
+  "pages": 49,
+  "kpis": [
+    {
+      "metric": "renewable_share",
+      "year": 2022,
+      "value": 65.0,
+      "unit": "%",
+      "page": 20,
+      "as_printed": "Tüm üretim tesislerinde %100 yeşil elektrik satın alımı ... 2022: %65*",
+      "note": "progress toward 100% green electricity target; scope of target widened (footnote *)"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2021,
+      "value": 69.0,
+      "unit": "%",
+      "page": 20,
+      "as_printed": "2021: %69",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 30,
+      "base_year": 2018,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 13,
+      "text": "2030 yılına kadar 2018 referans yılına göre Kapsam 1 ve Kapsam 2 sera gazı emisyonlarını %30 ... azaltmak"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 15,
+      "base_year": 2018,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 13,
+      "text": "satılan ürünlerin kullanımından kaynaklanan Kapsam 3 sera gazı emisyonlarını ise %15 azaltmak"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 13,
+      "text": "SBTi Net-Zero Standardı ile uyumlu Net Zero 2050 hedefi"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 100,
+      "base_year": null,
+      "target_year": null,
+      "intensity": false,
+      "page": 20,
+      "text": "Tüm üretim tesislerinde %100 yeşil elektrik satın alımı"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Executive summary (49 pages): targets and progress percentages only; absolute emission figures are in the full report, not this document. Renewable share fell 69% -> 65% after boundary widened."
+}

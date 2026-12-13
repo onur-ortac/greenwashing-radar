@@ -1,0 +1,202 @@
+{
+  "id": "heinekenmy-2023-en",
+  "company": "Heineken Malaysia Berhad",
+  "country": "MY",
+  "sector": "food_beverage",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://www.heinekenmalaysia.com/wp-content/uploads/2024/04/ESG-Review.pdf",
+  "sha256": "f6d39d04e502e5004870861f0c8894c9020e71714e206a4682185d2c819f8640",
+  "pages": 54,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 6375.0,
+      "unit": "tCO2e",
+      "page": 54,
+      "as_printed": "Bursa C11(a) Scope 1 emissions tCO2e 6,375",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 7810.0,
+      "unit": "tCO2e",
+      "page": 54,
+      "as_printed": "FY2022: 7,810",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 6609.0,
+      "unit": "tCO2e",
+      "page": 54,
+      "as_printed": "FY2021: 6,609",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2018,
+      "value": 8271.0,
+      "unit": "tCO2e",
+      "page": 24,
+      "as_printed": "FY2018 Scope 1 emissions 8,271",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2023,
+      "value": 10600.0,
+      "unit": "tCO2e",
+      "page": 54,
+      "as_printed": "Bursa C11(b) Scope 2 emissions tCO2e 10,600",
+      "note": "gross; fully 'offset' via green electricity tariff (GET) subscription (10,600)"
+    },
+    {
+      "metric": "scope2",
+      "year": 2022,
+      "value": 11146.0,
+      "unit": "tCO2e",
+      "page": 54,
+      "as_printed": "FY2022: 11,146",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2021,
+      "value": 8931.0,
+      "unit": "tCO2e",
+      "page": 54,
+      "as_printed": "FY2021: 8,931",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 1310.0,
+      "unit": "tCO2e",
+      "page": 54,
+      "as_printed": "Bursa C11(c) Scope 3 emissions 1,310",
+      "note": "only employee commute and business travel"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 7685.0,
+      "unit": "tCO2e",
+      "page": 24,
+      "as_printed": "Total GHG Emissions (tCO2e) FY2023 7,685",
+      "note": "NET of scope 2 offset (6,375+10,600-10,600+1,310); gross would be 18,285"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 9220.0,
+      "unit": "tCO2e",
+      "page": 24,
+      "as_printed": "Total GHG Emissions FY2022 9,220",
+      "note": "net of 9,736 scope 2 offset"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2018,
+      "value": 18745.0,
+      "unit": "tCO2e",
+      "page": 24,
+      "as_printed": "Total GHG Emissions FY2018 18,745",
+      "note": "scope 1+2 baseline"
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 48813.2,
+      "unit": "MWh",
+      "page": 54,
+      "as_printed": "Bursa C4(a) Total energy consumption GJ 175,726",
+      "note": "x 0.27778"
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 49569.3,
+      "unit": "MWh",
+      "page": 54,
+      "as_printed": "FY2022: 178,448 GJ",
+      "note": "x 0.27778"
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 32632.0,
+      "unit": "t",
+      "page": 54,
+      "as_printed": "Bursa C10(a) Total waste generated Metric tonnes 32,632",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 35423.0,
+      "unit": "t",
+      "page": 54,
+      "as_printed": "FY2022: 35,423",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2021,
+      "value": 24078.0,
+      "unit": "t",
+      "page": 54,
+      "as_printed": "FY2021: 24,078",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 16,
+      "text": "net zero carbon emissions in production (Scope 1 & 2) by 2030"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2040,
+      "intensity": false,
+      "page": 16,
+      "text": "and across our value chain by 2040"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": 30,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 21,
+      "text": "30% absolute reduction (Scope 1, 2 and 3) by 2030"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Strong greenwashing test case: headline 'total GHG' (7,685 t, -65% since 2018) is net of a 100% scope 2 offset via green tariff certificates, and scope 3 boundary expanded only to commute/travel. Water reported only as intensity (hl/hl)."
+}

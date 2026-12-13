@@ -1,0 +1,109 @@
+{
+  "id": "cci-2024-tr",
+  "company": "Coca-Cola İçecek A.Ş.",
+  "country": "TR",
+  "sector": "food_beverage",
+  "language": "tr",
+  "report_year": 2024,
+  "url": "https://ccicomtrcdn.cci.com.tr/global/documents/sustainability-report/CCI%202024%20Entegre%20Faaliyet%20Raporu%20(1).pdf",
+  "sha256": "691f71799528308c4fbfdda552e103ec697e876b086a02a9fdf490260cb2a7bd",
+  "pages": 340,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 192613.0,
+      "unit": "tCO2e",
+      "page": 309,
+      "as_printed": "Kapsam 1 Sera Gazı Emisyonu (ton CO2e) ... CCI Toplam 192.613",
+      "note": "p135 prints CCI Toplam Kapsam 1 = 180.853 (internal inconsistency)"
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2024,
+      "value": 222547.0,
+      "unit": "tCO2e",
+      "page": 309,
+      "as_printed": "Kapsam 2 ... Lokasyon bazlı yaklaşım ... 222.547",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2024,
+      "value": 213723.0,
+      "unit": "tCO2e",
+      "page": 309,
+      "as_printed": "Kapsam 2 ... Market bazlı yaklaşım ... 213.723",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2024,
+      "value": 4060282.0,
+      "unit": "tCO2e",
+      "page": 309,
+      "as_printed": "Kapsam 3 Sera Gazı Emisyonu (ton CO2e) ... 4.060.282",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2024,
+      "value": 4466618.0,
+      "unit": "tCO2e",
+      "page": 309,
+      "as_printed": "Kapsam 1-2-3 Toplam Sera Gazı Emisyonu (ton CO2e)-Mutlak ... 4.466.618",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2024,
+      "value": 13321790.132,
+      "unit": "m3",
+      "page": 127,
+      "as_printed": "Toplam Su Çekimi (m3) 13.321.790,132",
+      "note": "group total; Türkiye alone 4.685.208,646"
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": 13,
+      "base_year": 2015,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 22,
+      "text": "2030’a kadar ... değer zincirimiz boyunca mutlak karbon emisyonlarımızı %13 ... azaltmak (Baz Yılı: 2015)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": 50,
+      "base_year": 2015,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 22,
+      "text": "litre ürün bazında emisyonlarımızı %50 azaltmak (Baz Yılı: 2015)"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 100,
+      "base_year": null,
+      "target_year": null,
+      "intensity": false,
+      "page": 130,
+      "text": "Tesislerimizi %100 yenilenebilir elektrikle çalıştırmak ve karbon nötr üretime geçmek"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "340-page integrated annual report; group KPIs only in multi-country annex tables (p308-309). Scope 1 group total differs between p135 (180.853) and p309 (192.613)."
+}

@@ -99,7 +99,7 @@ def target_match(pred_targets, gold_targets) -> int:
     return hits
 
 
-def split_of(doc_id: str, forced_dev: tuple[str, ...] = ("thy-2023-tr",)) -> str:
+def split_of(doc_id: str, forced_dev: tuple[str, ...] = ("thy-2023-tr", "videndum-2023-en")) -> str:
     """Deterministic dev/test split (~40/60) by hashing the id.
 
     Extractor rules may only be tuned by looking at *dev* errors; the README reports *test*.
@@ -133,7 +133,11 @@ def evaluate(
         if not pdf.exists():
             continue
         t0 = time.time()
-        pred = analyze_pdf(pdf, llm=llm)
+        try:
+            pred = analyze_pdf(pdf, llm=llm)
+        except Exception as e:  # one broken report must not kill the whole evaluation
+            pred = AnalysisResult(document=pdf.name, language="?", n_pages=0)
+            rep.per_doc.append({"id": gold["id"], "exception": repr(e)})
         rep.seconds += time.time() - t0
         rep.n_docs += 1
         doc_stats = {

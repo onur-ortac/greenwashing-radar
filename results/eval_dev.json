@@ -1,72 +1,82 @@
 {
   "summary": {
-    "documents": 5,
-    "gold_kpis": 41,
-    "kpi_recall": 0.78,
-    "kpi_precision": 0.889,
-    "reporting_year_kpi_accuracy": 0.889,
-    "target_recall": 0.8,
-    "target_precision": 0.533,
+    "documents": 12,
+    "gold_kpis": 106,
+    "kpi_recall": 0.519,
+    "kpi_precision": 0.775,
+    "reporting_year_kpi_accuracy": 0.521,
+    "target_recall": 0.727,
+    "target_precision": 0.48,
     "by_metric": {
       "energy": {
-        "gold": 4,
-        "recall": 0.75,
-        "precision": 0.75
+        "gold": 8,
+        "recall": 0.625,
+        "precision": 0.714
+      },
+      "renewable_share": {
+        "gold": 5,
+        "recall": 0.0,
+        "precision": null
       },
       "scope1": {
-        "gold": 8,
-        "recall": 1.0,
-        "precision": 1.0
+        "gold": 19,
+        "recall": 0.684,
+        "precision": 0.867
       },
       "scope2": {
-        "gold": 2,
-        "recall": 1.0,
-        "precision": 1.0
+        "gold": 7,
+        "recall": 0.714,
+        "precision": 0.833
       },
       "scope2_location": {
-        "gold": 1,
-        "recall": 1.0,
-        "precision": 1.0
+        "gold": 5,
+        "recall": 0.2,
+        "precision": 0.5
       },
       "scope2_market": {
-        "gold": 3,
-        "recall": 1.0,
-        "precision": 1.0
+        "gold": 7,
+        "recall": 0.429,
+        "precision": 0.75
       },
       "scope3": {
-        "gold": 5,
-        "recall": 0.8,
-        "precision": 1.0
+        "gold": 16,
+        "recall": 0.438,
+        "precision": 0.636
       },
       "total_ghg": {
-        "gold": 6,
-        "recall": 0.333,
-        "precision": 1.0
+        "gold": 19,
+        "recall": 0.316,
+        "precision": 0.857
       },
       "waste": {
-        "gold": 6,
+        "gold": 8,
         "recall": 0.5,
         "precision": 0.5
       },
       "water_consumption": {
-        "gold": 3,
-        "recall": 1.0,
+        "gold": 5,
+        "recall": 0.8,
         "precision": 1.0
       },
       "water_withdrawal": {
-        "gold": 3,
+        "gold": 7,
         "recall": 1.0,
         "precision": 1.0
       }
     },
     "by_language": {
+      "en": {
+        "gold": 36,
+        "recall": 0.056,
+        "precision": 0.222
+      },
       "tr": {
-        "gold": 41,
-        "recall": 0.78,
-        "precision": 0.889
+        "gold": 70,
+        "recall": 0.757,
+        "precision": 0.855
       }
     },
-    "seconds_per_doc": 1.226
+    "seconds_per_doc": 1.827
   },
   "per_doc": [
     {
@@ -96,6 +106,74 @@
       ],
       "flags": [],
       "risk_score": 0
+    },
+    {
+      "id": "arcelik-2022-trsum",
+      "language": "tr",
+      "gold": 2,
+      "correct": 0,
+      "errors": [
+        {
+          "metric": "renewable_share",
+          "year": 2022,
+          "gold": 65.0,
+          "pred": null
+        },
+        {
+          "metric": "renewable_share",
+          "year": 2021,
+          "gold": 69.0,
+          "pred": null
+        }
+      ],
+      "flags": [
+        "NET_ZERO_WITHOUT_SCOPE3",
+        "NO_INTERIM_TARGET",
+        "VAGUE_GREEN_CLAIMS"
+      ],
+      "risk_score": 49
+    },
+    {
+      "id": "cci-2024-tr",
+      "language": "tr",
+      "gold": 6,
+      "correct": 1,
+      "errors": [
+        {
+          "metric": "scope1",
+          "year": 2024,
+          "gold": 192613.0,
+          "pred": 18838.0
+        },
+        {
+          "metric": "scope2_location",
+          "year": 2024,
+          "gold": 222547.0,
+          "pred": 69741.0
+        },
+        {
+          "metric": "scope2_market",
+          "year": 2024,
+          "gold": 213723.0,
+          "pred": 1234.0
+        },
+        {
+          "metric": "scope3",
+          "year": 2024,
+          "gold": 4060282.0,
+          "pred": 893207.0
+        },
+        {
+          "metric": "total_ghg",
+          "year": 2024,
+          "gold": 4466618.0,
+          "pred": null
+        }
+      ],
+      "flags": [
+        "TARGET_WITHOUT_BASELINE"
+      ],
+      "risk_score": 5
     },
     {
       "id": "enerjisa-2024-tr",
@@ -143,6 +221,187 @@
       "risk_score": 49
     },
     {
+      "id": "microsoft-2025-en",
+      "language": "en",
+      "gold": 0,
+      "correct": 0,
+      "errors": [],
+      "flags": [
+        "NEUTRALITY_VIA_OFFSETS",
+        "MISSING_CORE_GHG_DATA",
+        "TARGET_WITHOUT_BASELINE",
+        "VAGUE_GREEN_CLAIMS"
+      ],
+      "risk_score": 34
+    },
+    {
+      "id": "siemens-2023-en",
+      "language": "en",
+      "gold": 11,
+      "correct": 1,
+      "errors": [
+        {
+          "metric": "scope1",
+          "year": 2023,
+          "gold": 387000.0,
+          "pred": 0.0
+        },
+        {
+          "metric": "scope1",
+          "year": 2022,
+          "gold": 393000.0,
+          "pred": null
+        },
+        {
+          "metric": "scope2",
+          "year": 2023,
+          "gold": 163000.0,
+          "pred": 32000.0
+        },
+        {
+          "metric": "scope2",
+          "year": 2022,
+          "gold": 189000.0,
+          "pred": null
+        },
+        {
+          "metric": "scope3",
+          "year": 2023,
+          "gold": 483188000.0,
+          "pred": 1000.0
+        },
+        {
+          "metric": "scope3",
+          "year": 2022,
+          "gold": 457606000.0,
+          "pred": null
+        },
+        {
+          "metric": "total_ghg",
+          "year": 2023,
+          "gold": 550000.0,
+          "pred": 1000.0
+        },
+        {
+          "metric": "total_ghg",
+          "year": 2022,
+          "gold": 582000.0,
+          "pred": null
+        },
+        {
+          "metric": "total_ghg",
+          "year": 2019,
+          "gold": 737000.0,
+          "pred": null
+        },
+        {
+          "metric": "renewable_share",
+          "year": 2023,
+          "gold": 79.0,
+          "pred": null
+        }
+      ],
+      "flags": [
+        "NEUTRALITY_VIA_OFFSETS",
+        "TARGET_WITHOUT_BASELINE",
+        "SCOPE_SUM_MISMATCH"
+      ],
+      "risk_score": 22
+    },
+    {
+      "id": "siemensenergy-2023-en",
+      "language": "en",
+      "gold": 10,
+      "correct": 1,
+      "errors": [
+        {
+          "metric": "total_ghg",
+          "year": 2023,
+          "gold": 182000.0,
+          "pred": null
+        },
+        {
+          "metric": "total_ghg",
+          "year": 2022,
+          "gold": 215000.0,
+          "pred": null
+        },
+        {
+          "metric": "scope3",
+          "year": 2023,
+          "gold": 1098370000.0,
+          "pred": 1000.0
+        },
+        {
+          "metric": "scope3",
+          "year": 2022,
+          "gold": 1252319000.0,
+          "pred": 1.0
+        },
+        {
+          "metric": "energy",
+          "year": 2023,
+          "gold": 1441678.2,
+          "pred": 277.77777999999995
+        },
+        {
+          "metric": "energy",
+          "year": 2022,
+          "gold": 1611124.0,
+          "pred": null
+        },
+        {
+          "metric": "renewable_share",
+          "year": 2023,
+          "gold": 100.0,
+          "pred": null
+        },
+        {
+          "metric": "renewable_share",
+          "year": 2022,
+          "gold": 90.0,
+          "pred": null
+        },
+        {
+          "metric": "water_consumption",
+          "year": 2022,
+          "gold": 3450000.0,
+          "pred": null
+        }
+      ],
+      "flags": [
+        "NEUTRALITY_VIA_OFFSETS",
+        "EMISSIONS_RISING",
+        "TARGET_WITHOUT_BASELINE",
+        "INCONSISTENT_FIGURES",
+        "INCONSISTENT_FIGURES"
+      ],
+      "risk_score": 32
+    },
+    {
+      "id": "thy-2023-tr",
+      "language": "tr",
+      "gold": 21,
+      "correct": 20,
+      "errors": [
+        {
+          "metric": "waste",
+          "year": 2023,
+          "gold": 2170.0,
+          "pred": 33.0
+        }
+      ],
+      "flags": [
+        "EMISSIONS_RISING",
+        "EMISSIONS_RISING",
+        "NO_INTERIM_TARGET",
+        "NEUTRALITY_VIA_OFFSETS",
+        "EMISSIONS_RISING",
+        "TARGET_WITHOUT_BASELINE"
+      ],
+      "risk_score": 58
+    },
+    {
       "id": "tofas-2021-tr",
       "language": "tr",
       "gold": 4,
@@ -183,6 +442,108 @@
         "NET_ZERO_WITHOUT_SCOPE3"
       ],
       "risk_score": 25
+    },
+    {
+      "id": "videndum-2023-en",
+      "language": "en",
+      "gold": 15,
+      "correct": 0,
+      "errors": [
+        {
+          "metric": "scope1",
+          "year": 2023,
+          "gold": 1155.0,
+          "pred": null
+        },
+        {
+          "metric": "scope1",
+          "year": 2022,
+          "gold": 1336.0,
+          "pred": null
+        },
+        {
+          "metric": "scope1",
+          "year": 2021,
+          "gold": 1193.0,
+          "pred": null
+        },
+        {
+          "metric": "scope2_location",
+          "year": 2023,
+          "gold": 2556.0,
+          "pred": null
+        },
+        {
+          "metric": "scope2_location",
+          "year": 2022,
+          "gold": 2903.0,
+          "pred": null
+        },
+        {
+          "metric": "scope2_location",
+          "year": 2021,
+          "gold": 2533.0,
+          "pred": null
+        },
+        {
+          "metric": "scope2_market",
+          "year": 2023,
+          "gold": 1064.0,
+          "pred": null
+        },
+        {
+          "metric": "scope2_market",
+          "year": 2022,
+          "gold": 1304.0,
+          "pred": null
+        },
+        {
+          "metric": "scope2_market",
+          "year": 2021,
+          "gold": 971.0,
+          "pred": null
+        },
+        {
+          "metric": "scope3",
+          "year": 2023,
+          "gold": 100531.0,
+          "pred": null
+        },
+        {
+          "metric": "scope3",
+          "year": 2022,
+          "gold": 176299.0,
+          "pred": null
+        },
+        {
+          "metric": "scope3",
+          "year": 2021,
+          "gold": 155636.0,
+          "pred": null
+        },
+        {
+          "metric": "total_ghg",
+          "year": 2023,
+          "gold": 102750.0,
+          "pred": null
+        },
+        {
+          "metric": "total_ghg",
+          "year": 2022,
+          "gold": 178939.0,
+          "pred": null
+        },
+        {
+          "metric": "total_ghg",
+          "year": 2021,
+          "gold": 157800.0,
+          "pred": null
+        }
+      ],
+      "flags": [
+        "MISSING_CORE_GHG_DATA"
+      ],
+      "risk_score": 12
     }
   ]
 }

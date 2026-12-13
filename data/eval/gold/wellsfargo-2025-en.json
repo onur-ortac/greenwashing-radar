@@ -1,0 +1,52 @@
+{
+  "id": "wellsfargo-2025-en",
+  "company": "Wells Fargo & Company",
+  "country": "US",
+  "sector": "banking",
+  "language": "en",
+  "report_year": 2025,
+  "url": "https://www.wellsfargo.com/assets/pdf/about/corporate-responsibility/statement-greenhouse-gas-emissions.pdf",
+  "sha256": "7a0cbe3dad40b6a3e88704fead181280cff031f5055150622ec1a21976f873a4",
+  "pages": 6,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2025,
+      "value": 78482.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "Total Scope 1 MTCO2e 78,482",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2025,
+      "value": 521112.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "Total Scope 2 (location) MTCO2e 521,112",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2025,
+      "value": 1426.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "Total Scope 2 (market) MTCO2e 1,426",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2025,
+      "value": 79908.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "Total Scope 1 and Scope 2 (market) MTCO2e 79,908",
+      "note": "scope 1+2 market; location total 599,593"
+    }
+  ],
+  "targets": [],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Assured GHG statement (6 pages). States EACs and carbon credits 'sufficient to cover its total Scope 1 and Scope 2 (market) emissions' (p2): offset-based neutrality claim, no reduction target in this document. Market-based scope 2 is 0.3% of location-based."
+}

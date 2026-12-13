@@ -1,0 +1,196 @@
+{
+  "id": "microsoftfacts-2025-en",
+  "company": "Microsoft Corporation",
+  "country": "US",
+  "sector": "technology",
+  "language": "en",
+  "report_year": 2024,
+  "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2025-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+  "sha256": "9283b1e85005a050fb7732c2eb25da6918bf46cafe5e6903d81063c81f466174",
+  "pages": 25,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 143510.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "Scope 1 (mtCO2e) FY24 143,510",
+      "note": "Table 2; fiscal year ends June 30"
+    },
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 144960.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "Scope 1 (mtCO2e) FY23 144,960",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2024,
+      "value": 9955368.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "Scope 2 (location-based) (mtCO2e) FY24 9,955,368",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2023,
+      "value": 8077403.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "Scope 2 (location-based) FY23 8,077,403",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2024,
+      "value": 259090.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "Scope 2 (market-based) (mtCO2e) FY24 259,090",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 393134.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "Scope 2 (market-based) FY23 393,134",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2024,
+      "value": 15140000.0,
+      "unit": "tCO2e",
+      "page": 3,
+      "as_printed": "Subtotal emissions (Scope 3) FY24 15,140,000",
+      "note": "Table 1A (GHGP-aligned); Table 1B with management criteria gives 14,454,000"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 16397000.0,
+      "unit": "tCO2e",
+      "page": 3,
+      "as_printed": "Subtotal emissions (Scope 3) FY23 16,397,000",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2024,
+      "value": 15543000.0,
+      "unit": "tCO2e",
+      "page": 3,
+      "as_printed": "Total emissions (Scope 1 + 2 + 3) FY24 15,543,000",
+      "note": "Table 1A; Table 1B gives 14,857,000"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 16935000.0,
+      "unit": "tCO2e",
+      "page": 3,
+      "as_printed": "Total emissions (Scope 1 + 2 + 3) FY23 16,935,000",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2020,
+      "value": 12370000.0,
+      "unit": "tCO2e",
+      "page": 3,
+      "as_printed": "Total emissions (Scope 1 + 2 + 3) FY20 12,370,000",
+      "note": "carbon-negative baseline year"
+    },
+    {
+      "metric": "energy",
+      "year": 2024,
+      "value": 30207220.0,
+      "unit": "MWh",
+      "page": 6,
+      "as_printed": "Total energy consumption FY24 30,207,220 (MWh)",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 24007868.0,
+      "unit": "MWh",
+      "page": 6,
+      "as_printed": "Total energy consumption FY23 24,007,868",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2024,
+      "value": 100.0,
+      "unit": "%",
+      "page": 6,
+      "as_printed": "Percentage of renewable electricity FY24 100",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2024,
+      "value": 10377000.0,
+      "unit": "m3",
+      "page": 6,
+      "as_printed": "Total water withdrawals (ML) FY24 10,377",
+      "note": "megalitres x 1000"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 12951000.0,
+      "unit": "m3",
+      "page": 6,
+      "as_printed": "Total water withdrawals (ML) FY23 12,951",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2024,
+      "value": 5807000.0,
+      "unit": "m3",
+      "page": 6,
+      "as_printed": "Total water consumption (ML) FY24 5,807",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2023,
+      "value": 7844000.0,
+      "unit": "m3",
+      "page": 6,
+      "as_printed": "Total water consumption (ML) FY23 7,844",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2024,
+      "value": 41290.0,
+      "unit": "t",
+      "page": 7,
+      "as_printed": "Total waste generated FY24 41,290 (mt)",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 36392.0,
+      "unit": "t",
+      "page": 7,
+      "as_printed": "Total waste generated FY23 36,392",
+      "note": ""
+    }
+  ],
+  "targets": [],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Data fact sheet only; climate targets (carbon negative 2030 etc.) are in the companion full report (microsoft-2025-en). Two parallel emission tables (GHGP-aligned 1A vs management criteria 1B) - good ambiguity test. Note location-based scope 2 rose 4.3M -> 10.0M t FY20-FY24 while market-based fell."
+}

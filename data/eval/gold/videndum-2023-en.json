@@ -1,0 +1,151 @@
+{
+  "id": "videndum-2023-en",
+  "company": "Videndum plc",
+  "country": "GB",
+  "sector": "media_equipment",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://videndum.com/media/4204/esg-31.pdf",
+  "sha256": "d93179a23c0c0f4d738dac1c13705471348da8028adb9194df8ff59b6be1c893",
+  "pages": 1,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 1155.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "Scope 1 1,155",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 1336.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "Scope 1 2022: 1,336",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 1193.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "Scope 1 2021: 1,193",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2023,
+      "value": 2556.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "Scope 2 (Location-based) 2,556",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2022,
+      "value": 2903.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "2022: 2,903",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2021,
+      "value": 2533.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "2021: 2,533",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 1064.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "Scope 2 (Market-based) 1,064",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 1304.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "2022: 1,304",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2021,
+      "value": 971.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "2021: 971",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 100531.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "Scope 3 100,531",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 176299.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "2022: 176,299",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2021,
+      "value": 155636.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "2021: 155,636",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 102750.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "Total All Scopes (Market-based) 102,750",
+      "note": "location-based total 104,242"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 178939.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "Total All Scopes (Market-based) 2022: 178,939 (restated)",
+      "note": "printed as '178,9391' with footnote marker 1 glued to the number"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2021,
+      "value": 157800.0,
+      "unit": "tCO2e",
+      "page": 1,
+      "as_printed": "Total All Scopes (Market-based) 2021: 157,800 (restated)",
+      "note": "printed as '157,8001' with footnote marker"
+    }
+  ],
+  "targets": [],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Single-page ESG data extract. Footnote markers glued to numbers (180,5381 = 180,538 + footnote 1) are a parser trap. 2021/2022 totals restated."
+}
