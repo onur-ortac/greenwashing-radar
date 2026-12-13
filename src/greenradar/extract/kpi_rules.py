@@ -166,6 +166,14 @@ def _header_years(ln: str) -> list[int] | None:
                 if all(_YEAR_CELL.match(x) or _FY2_CELL.match(x) for x in g.split())
                 else [g]
             )
+            toks = g.split()
+            if (
+                len(parts) == 1
+                and 2 <= len(toks) <= 4
+                and _YEAR_CELL.match(toks[0])
+                and not re.search(r"\d", " ".join(toks[1:]))
+            ):
+                parts = [toks[0]]  # "2023 Dış Güvence" / "2023 Assured": year + a note column
             for part in parts:
                 if m := _YEAR_CELL.match(part):
                     years.append(int(m.group(1)))
@@ -227,6 +235,12 @@ def _align_by_x(
         words = [w for w in header_boxes if w[0] >= x0 and w[1] <= x1]
         if len(words) > 1 and all(_YEAR_CELL.match(w[2]) or _FY2_CELL.match(w[2]) for w in words):
             cells = [(w[0], w[1], w[2]) for w in words]  # several year cells in one segment
+        elif (
+            len(words) >= 2
+            and _YEAR_CELL.match(words[0][2])
+            and not re.search(r"\d", " ".join(w[2] for w in words[1:]))
+        ):
+            cells = [(words[0][0], words[0][1], words[0][2])]
         else:
             cells = [(x0, x1, t)]
         for cx0, cx1, ct in cells:
@@ -382,6 +396,13 @@ def extract_from_line(
     lines: list[str], idx: int, page_no: int, lang: str, page_text: str, boxes: list | None = None
 ) -> list[Candidate]:
     line = _with_wrapped_label(lines, idx)
+    if (
+        line != lines[idx]
+        and REJECT.search(line)
+        and not REJECT.search(lines[idx])
+        and _match_label(lines[idx].split(" | ")[0])
+    ):
+        line = lines[idx]  # the attached fragment is the next section's title, not our label
     seg_offset = 0
     if len(line) > 400:
         return []

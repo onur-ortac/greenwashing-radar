@@ -61,7 +61,7 @@ def is_year(v: float, raw: str) -> bool:
 # ---------------------------------------------------------------- units
 # (regex, canonical unit, multiplier to canonical)
 _MILLION = r"(?:million|mn|mio|milyon)"
-_THOUSAND = r"(?:thousand|'000|000s|bin|k|1[,.]000)"
+_THOUSAND = r"(?:thousand|['’]000|000s|bin|k|1[,.]000)"
 UNIT_PATTERNS: list[tuple[re.Pattern[str], str, float]] = [
     # emissions
     (
@@ -149,7 +149,7 @@ def find_unit(text: str, expected: str | None = None) -> tuple[str, float, str] 
         ):
             mult *= 1e6
             matched = before.strip().split()[-1] + " " + matched
-        elif re.search(r"(thousand|bin|'000|1[,.]000)\s*$", before) and not re.search(
+        elif re.search(r"(thousand|bin|['’]000|1[,.]000)\s*$", before) and not re.search(
             r"\d\s*(bin)\s*$", before
         ):
             mult *= 1e3
@@ -162,6 +162,6 @@ def scale_word_multiplier(text: str) -> float:
     t = text.lower()
     if re.search(r"\(?\s*(?:in\s+)?millions?\s*\)?|milyon", t):
         return 1e6
-    if re.search(r"\(?\s*(?:in\s+)?thousands?\s*\)?|\bbin\b|'000", t):
+    if re.search(r"\(?\s*(?:in\s+)?thousands?\s*\)?|\bbin\b|['’]000", t):
         return 1e3
     return 1.0
