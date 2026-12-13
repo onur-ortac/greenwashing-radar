@@ -1,0 +1,43 @@
+{
+  "reports": 200,
+  "kpi_accuracy": 1.0,
+  "flag_precision": 1.0,
+  "flag_recall": 1.0,
+  "per_flag": {
+    "EMISSIONS_RISING": {
+      "tp": 63,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "EMISSIONS_UP_VS_BASELINE": {
+      "tp": 63,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "NET_ZERO_WITHOUT_SCOPE3": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "NEUTRALITY_VIA_OFFSETS": {
+      "tp": 61,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "TARGET_OFF_TRACK": {
+      "tp": 69,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  }
+}

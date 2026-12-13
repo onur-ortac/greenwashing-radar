@@ -1,0 +1,127 @@
+{
+  "id": "novonordisk-2024-en",
+  "company": "Novo Nordisk A/S",
+  "country": "DK",
+  "sector": "pharma",
+  "language": "en",
+  "report_year": 2024,
+  "url": "https://www.novonordisk.com/content/dam/nncorp/global/en/sustainable-business/pdfs/esg-portal/sustainability-essentials-2024.pdf",
+  "sha256": "0c4b1d72d5112e24addc057704e02490cc18a7c8987155be3749ff954259e26a",
+  "pages": 16,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 85000.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "Scope 1 GHG emissions 1,000 tonnes CO2e 85",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 78000.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "2023: 78",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 76000.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "2022: 76",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2024,
+      "value": 16000.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "Scope 2 GHG emissions (market-based) 16",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 15000.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "2023: 15",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 16000.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "2022: 16",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2024,
+      "value": 2160000.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "Scope 3 GHG emissions 1,000 tonnes CO2e 2,160",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 1743000.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "2023: 1,743",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2045,
+      "intensity": false,
+      "page": 5,
+      "text": "Net zero emissions by 2045"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 100,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 5,
+      "text": "Zero scope 1 and 2 emissions by 2030"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 33,
+      "base_year": 2024,
+      "target_year": 2033,
+      "intensity": false,
+      "page": 5,
+      "text": "-33% scope 3 emissions by 2033 from 2024 baseline"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)"
+}

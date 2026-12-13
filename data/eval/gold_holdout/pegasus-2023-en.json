@@ -1,0 +1,120 @@
+{
+  "id": "pegasus-2023-en",
+  "company": "Pegasus Hava Taşımacılığı A.Ş.",
+  "country": "TR",
+  "sector": "airlines",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://www.pegasusinvestorrelations.com/medium/image/pegasus-2023-sustainability-report_1460/view.aspx",
+  "sha256": "a774307f4d386487a8a86058906a2c18c43845c93569cc23caaf56aaf2524091",
+  "pages": 103,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 3023538.31,
+      "unit": "tCO2e",
+      "page": 87,
+      "as_printed": "Scope 1 3,023,538.31",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 2507472.39,
+      "unit": "tCO2e",
+      "page": 87,
+      "as_printed": "2022: 2,507,472.39",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 1791368.05,
+      "unit": "tCO2e",
+      "page": 87,
+      "as_printed": "2021: 1,791,368.05",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2023,
+      "value": 3357.77,
+      "unit": "tCO2e",
+      "page": 87,
+      "as_printed": "Scope 2 (location based) 3,357.77",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2022,
+      "value": 6042.47,
+      "unit": "tCO2e",
+      "page": 87,
+      "as_printed": "2022: 6,042.47",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 1145.17,
+      "unit": "tCO2e",
+      "page": 87,
+      "as_printed": "Scope 2 (market based) 1,145.17",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 4294.77,
+      "unit": "tCO2e",
+      "page": 87,
+      "as_printed": "2022: 4,294.77",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 847734.69,
+      "unit": "tCO2e",
+      "page": 87,
+      "as_printed": "Scope 3 847,734.690",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 647490.33,
+      "unit": "tCO2e",
+      "page": 87,
+      "as_printed": "2022: 647,490.33",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 56,
+      "text": "achieve a net-zero carbon emission business model by 2050"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1"
+      ],
+      "target_pct": 20,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 56,
+      "text": "reduce carbon emissions per revenue passenger kilometer (RPK) from our flights by 20% by 2030 compared to 2019"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Bilingual layout (Turkish section headers, English body). Energy totals differ between p65 (41,853,908.99 GJ purchased) and p87 (41,736,305.22 GJ), so energy not labelled. Indirect energy printed with Turkish decimal style '117.603,78' inside an English table."
+}

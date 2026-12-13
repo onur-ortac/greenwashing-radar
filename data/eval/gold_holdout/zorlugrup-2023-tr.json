@@ -1,0 +1,23 @@
+{
+  "id": "zorlugrup-2023-tr",
+  "company": "Zorlu Holding A.Ş. (Zorlu Grubu)",
+  "country": "TR",
+  "sector": "conglomerate",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://zorlu.com.tr/media/jt1efl13/zorlu_grubu_faaliyet_raporu_2023.pdf",
+  "sha256": "508caaaeaab3d0a740fd369bd6387fa8842dcb1918c573a2bef659ce137af1c6",
+  "pages": 282,
+  "kpis": [],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_year": 2050,
+      "page": 12,
+      "text": "Grubun 2050 net sıfır emisyon hedefi doğrultusunda karbonsuzlaşma planları üzerinde çalışmaya başlamıştır."
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case / negative control: holding-company annual report (faaliyet raporu). No group-level environmental KPIs are printed; only subsidiary figures (e.g. Zorlu Enerji Scope 1/2/3 on p110, Vestel/TAÇ targets on p49/p129). Attributing those to the group is an error, so KPIs are intentionally empty. Subsidiary targets (Zorlu Enerji net zero 2030 ops / 2040 value chain, Vestel 2050) are also excluded; only the group-level 2050 net-zero ambition (p12) is labelled."
+}

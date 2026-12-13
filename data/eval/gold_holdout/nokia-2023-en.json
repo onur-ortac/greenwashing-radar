@@ -1,0 +1,230 @@
+{
+  "id": "nokia-2023-en",
+  "company": "Nokia Oyj",
+  "country": "FI",
+  "sector": "telecom_equipment",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://www.nokia.com/system/files/2024-03/nokia_people_and_planet-2023.pdf",
+  "sha256": "637d021c2a6334eaf2b07a6a166e23a6453688c95355cccaa6994078c2752a42",
+  "pages": 128,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 111100.0,
+      "unit": "tCO2e",
+      "page": 97,
+      "as_printed": "Total GHG Scope 1 ... 111 100",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 103500.0,
+      "unit": "tCO2e",
+      "page": 97,
+      "as_printed": "2022: 103 500",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2019,
+      "value": 117300.0,
+      "unit": "tCO2e",
+      "page": 97,
+      "as_printed": "2019: 117 300",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 84800.0,
+      "unit": "tCO2e",
+      "page": 97,
+      "as_printed": "GHG Scope 2 ... Market-based 84 800",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 135300.0,
+      "unit": "tCO2e",
+      "page": 97,
+      "as_printed": "2022: 135 300",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2023,
+      "value": 322300.0,
+      "unit": "tCO2e",
+      "page": 97,
+      "as_printed": "GHG Scope 2 ... Location-based 322 300",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2022,
+      "value": 354800.0,
+      "unit": "tCO2e",
+      "page": 97,
+      "as_printed": "2022: 354 800",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 35213600.0,
+      "unit": "tCO2e",
+      "page": 97,
+      "as_printed": "GHG Scope 3, Indirect emissions 35 213 600",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 39476400.0,
+      "unit": "tCO2e",
+      "page": 97,
+      "as_printed": "2022: 39 476 400",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 35409500.0,
+      "unit": "tCO2e",
+      "page": 98,
+      "as_printed": "Total Scope 1, 2 and 3 GHG emissions, Market-based 35 409 500",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 39715300.0,
+      "unit": "tCO2e",
+      "page": 98,
+      "as_printed": "2022: 39 715 300",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2019,
+      "value": 39724300.0,
+      "unit": "tCO2e",
+      "page": 98,
+      "as_printed": "2019: 39 724 300",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2023,
+      "value": 75.0,
+      "unit": "%",
+      "page": 99,
+      "as_printed": "Renewable electricity share of total electricity (%) 75%",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2022,
+      "value": 63.0,
+      "unit": "%",
+      "page": 99,
+      "as_printed": "2022: 63%",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 943000.0,
+      "unit": "m3",
+      "page": 99,
+      "as_printed": "Total water withdrawal (thousands m3) 943",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 885000.0,
+      "unit": "m3",
+      "page": 99,
+      "as_printed": "2022: 885",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 13000.0,
+      "unit": "t",
+      "page": 99,
+      "as_printed": "Total waste 13 000 (metric tons)",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 17200.0,
+      "unit": "t",
+      "page": 99,
+      "as_printed": "2022: 17 200",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2040,
+      "intensity": false,
+      "page": 8,
+      "text": "net zero greenhouse gas emissions across the value chain by 2040"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": 50,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 22,
+      "text": "reduce our total GHG emissions by 50% between 2019 and 2030 across our value chain (Scope 1, 2 and 3)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 83,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 22,
+      "text": "accelerate its existing interim 2030 target to reduce GHG emissions across its own operations, reaching an 83% reduction by 2030"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 100,
+      "base_year": null,
+      "target_year": null,
+      "intensity": false,
+      "page": 16,
+      "text": "100% renewable electricity in our own facilities"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Numbers use space as thousands separator (e.g. 35 409 500). Report itself says SBT emissions are back at 2019 level and not on a linear trajectory (p8)."
+}

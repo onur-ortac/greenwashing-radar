@@ -1,0 +1,147 @@
+{
+  "id": "bt-2024-en",
+  "company": "BT Group plc",
+  "country": "GB",
+  "sector": "telecom",
+  "language": "en",
+  "report_year": 2024,
+  "url": "https://www.bt.com/about/annual-reports/2024summary/assets/pdf/bt_esg_addendum_2024.pdf",
+  "sha256": "7a85284d3b63e5a32876eb80547f5703defb7a79978e016ef64c9a58709d1835",
+  "pages": 23,
+  "kpis": [
+    {
+      "metric": "total_ghg",
+      "year": 2024,
+      "value": 164743.0,
+      "unit": "tCO2e",
+      "page": 11,
+      "as_printed": "Worldwide Scopes 1 & 2 CO2e (MBM) FY24 164,743",
+      "note": "scope 1+2 market-based; FY ends 31 March"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 183943.0,
+      "unit": "tCO2e",
+      "page": 11,
+      "as_printed": "Worldwide Scopes 1 & 2 CO2e (MBM) FY23 183,943",
+      "note": "p6 prints FY23 as 183,047 tonnes (inconsistent)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 179555.0,
+      "unit": "tCO2e",
+      "page": 11,
+      "as_printed": "FY22: 179,555",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2017,
+      "value": 404780.0,
+      "unit": "tCO2e",
+      "page": 11,
+      "as_printed": "baseline year FY17 (baseline 404,780)",
+      "note": "scope 1+2 base year"
+    },
+    {
+      "metric": "scope3",
+      "year": 2024,
+      "value": 3000873.0,
+      "unit": "tCO2e",
+      "page": 11,
+      "as_printed": "Scope 3: Worldwide emissions CO2e tonnes FY24 3,000,873",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 3133579.0,
+      "unit": "tCO2e",
+      "page": 11,
+      "as_printed": "FY23: 3,133,579",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 3243361.0,
+      "unit": "tCO2e",
+      "page": 11,
+      "as_printed": "FY22: 3,243,361",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2024,
+      "value": 2563000.0,
+      "unit": "MWh",
+      "page": 19,
+      "as_printed": "Total energy consumed ... GWh 2,563 GWh*",
+      "note": "GWh x 1000"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2024,
+      "value": 94.5,
+      "unit": "%",
+      "page": 19,
+      "as_printed": "percentage renewable electricity out of total energy consumption 94.5%*",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 87,
+      "base_year": 2017,
+      "target_year": 2031,
+      "intensity": true,
+      "page": 6,
+      "text": "By 31 March 2031, to cut our carbon emissions intensity by 87%, compared to (FY17)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 42,
+      "base_year": 2017,
+      "target_year": 2031,
+      "intensity": false,
+      "page": 6,
+      "text": "By 31 March 2031, to reduce our supply chain carbon emissions by 42%, compared (to FY17)"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2031,
+      "intensity": false,
+      "page": 6,
+      "text": "By 31 March 2031, to be a net zero carbon emissions business (GHG emissions Scope 1 and 2)"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2041,
+      "intensity": false,
+      "page": 6,
+      "text": "By 31 March 2041, to be net zero for our supply chain and customer carbon emissions (Scope 3)"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)"
+}

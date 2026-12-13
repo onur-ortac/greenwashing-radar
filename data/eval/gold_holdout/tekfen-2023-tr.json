@@ -1,0 +1,307 @@
+{
+  "id": "tekfen-2023-tr",
+  "company": "Tekfen Holding A.Ş.",
+  "country": "TR",
+  "sector": "construction",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://toros.com.tr/wp-content/uploads/2025/02/tekfen-holding-surdurulebilirlik-raporu-2023.pdf",
+  "sha256": "98db4bf95b776babc06626209804e2eb8d852adfa823ef9ea71a6115a9992c1e",
+  "pages": 91,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2020,
+      "value": 1054641.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 1 1.054.641",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 1112048.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 1 1.112.048",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 800229.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 1 800.229",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 824584.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 1 824.584",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2020,
+      "value": 32976.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 2 (Lokasyon bazında) 32.976",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2021,
+      "value": 33133.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 2 (Lokasyon bazında) 33.133",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2022,
+      "value": 25483.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 2 (Lokasyon bazında) 25.483",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2023,
+      "value": 31547.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 2 (Lokasyon bazında) 31.547",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2020,
+      "value": 32976.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 2 (Pazar bazında) 32.976",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2021,
+      "value": 31973.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 2 (Pazar bazında) 31.973",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 24821.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 2 (Pazar bazında) 24.821",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 31547.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 2 (Pazar bazında) 31.547",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2020,
+      "value": 5179127.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 3 5.179.127",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2021,
+      "value": 4656128.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 3 4.656.128",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 4057451.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 3 4.057.451",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 4706594.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 3 4.706.594",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2020,
+      "value": 1126271.0,
+      "unit": "MWh",
+      "page": 72,
+      "as_printed": "Toplam Enerji Tüketimi 1.126.271",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2021,
+      "value": 1023453.0,
+      "unit": "MWh",
+      "page": 72,
+      "as_printed": "Toplam Enerji Tüketimi 1.023.453",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 708494.0,
+      "unit": "MWh",
+      "page": 72,
+      "as_printed": "Toplam Enerji Tüketimi 708.494",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 648859.0,
+      "unit": "MWh",
+      "page": 72,
+      "as_printed": "Toplam Enerji Tüketimi 648.859",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2023,
+      "value": 20.0,
+      "unit": "%",
+      "page": 27,
+      "as_printed": "125.105 MWh yenilenebilir enerji tüketimi - Toplam enerji tüketiminin %20’si",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2020,
+      "value": 119217000.0,
+      "unit": "m3",
+      "page": 73,
+      "as_printed": "Toplam çekilen su 119.217",
+      "note": "megalitre -> m3 (x1000); '.' is a thousands separator (cf. p27 '710 megalitre' vs p49 '709.535 m3')"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2021,
+      "value": 104542000.0,
+      "unit": "m3",
+      "page": 73,
+      "as_printed": "Toplam çekilen su 104.542",
+      "note": "ML -> m3"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 119670000.0,
+      "unit": "m3",
+      "page": 73,
+      "as_printed": "Toplam çekilen su 119.670",
+      "note": "ML -> m3"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 120319000.0,
+      "unit": "m3",
+      "page": 73,
+      "as_printed": "Toplam çekilen su 120.319",
+      "note": "ML -> m3"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2020,
+      "value": 12213000.0,
+      "unit": "m3",
+      "page": 73,
+      "as_printed": "Toplam tüketilen su 12.213",
+      "note": "ML -> m3"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2021,
+      "value": 9438000.0,
+      "unit": "m3",
+      "page": 73,
+      "as_printed": "Toplam tüketilen su 9.438",
+      "note": "ML -> m3"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2022,
+      "value": 6603000.0,
+      "unit": "m3",
+      "page": 73,
+      "as_printed": "Toplam tüketilen su 6.603",
+      "note": "ML -> m3"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2023,
+      "value": 9608000.0,
+      "unit": "m3",
+      "page": 73,
+      "as_printed": "Toplam tüketilen su 9.608",
+      "note": "ML -> m3"
+    }
+  ],
+  "targets": [
+    {
+      "type": "carbon_neutral",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_year": 2030,
+      "page": 44,
+      "text": "2030 yılı sonuna kadar, toplam Kapsam 1+2 emisyonlarının karbon nötr olması"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_year": 2045,
+      "page": 44,
+      "text": "2045 yılı sonuna kadar, toplam Kapsam 1+2 emisyonlarının net sıfır olması"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope3"
+      ],
+      "target_year": 2045,
+      "page": 44,
+      "text": "2045 yılına kadar, toplam Kapsam 3 emisyonlarının net sıfır olması"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard cases: (1) water reported in megalitres with Turkish thousands separator (120.319 ML = 120,319,000 m3); (2) energy-production table on p71 switches to comma thousands separators (678,390) while the rest of the annex uses dots; (3) PDF page numbers differ from printed page numbers by 2. Waste printed only as hazardous/non-hazardous split (no total) and S1+S2+S3 total not printed, so both are omitted."
+}

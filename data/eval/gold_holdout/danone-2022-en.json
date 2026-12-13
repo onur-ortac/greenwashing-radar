@@ -1,0 +1,64 @@
+{
+  "id": "danone-2022-en",
+  "company": "Danone S.A.",
+  "country": "FR",
+  "sector": "food_beverage",
+  "language": "en",
+  "report_year": 2022,
+  "url": "https://www.danone.com/content/dam/corp/global/danonecom/rai/2022/danone-integrated-annual-report-2022.pdf",
+  "sha256": "a7eb7fe69a3f57d6931daa64fc13ae377172c1d27f032cb773c327e3021f0e88",
+  "pages": 31,
+  "kpis": [
+    {
+      "metric": "renewable_share",
+      "year": 2022,
+      "value": 70.5,
+      "unit": "%",
+      "page": 15,
+      "as_printed": "70.5% of renewable electricity",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 14,
+      "text": "Net Zero by 2050"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 30.3,
+      "base_year": 2020,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 15,
+      "text": "-8.3% absolute total FLAG emissions reduction since 2020 (2030 science based target: -30.3%)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 30,
+      "base_year": null,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 15,
+      "text": "By 2030, we aim to achieve a 30% reduction in methane emissions from fresh milk"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "31-page integrated summary: targets and percentages only, no absolute emissions/energy/water figures (all in the URD). FLAG and methane targets encoded as scope 3 (agricultural supply chain)."
+}

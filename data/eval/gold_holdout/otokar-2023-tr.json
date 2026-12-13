@@ -1,0 +1,78 @@
+{
+  "id": "otokar-2023-tr",
+  "company": "Otokar Otomotiv ve Savunma Sanayi A.Ş.",
+  "country": "TR",
+  "sector": "automotive",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://www.otokar.com.tr/getmedia/ab8de7f8-224a-4028-8ed3-a9e7dbe30cbd/otokar-sr-tr-2023",
+  "sha256": "3212e166c52970d670bdaa29bd781eba1b3ad4d691a3ef1ada5df4f5bcb6ff0a",
+  "pages": 84,
+  "kpis": [
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 82212.6,
+      "unit": "MWh",
+      "page": 75,
+      "as_printed": "Toplam Tüketilen Enerji-Şebeke ve GES 295.963",
+      "note": "GJ -> MWh (x0.27778)"
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 79340.6,
+      "unit": "MWh",
+      "page": 75,
+      "as_printed": "Toplam Tüketilen Enerji-Şebeke ve GES 285.624",
+      "note": "GJ -> MWh (x0.27778)"
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 7077.0,
+      "unit": "t",
+      "page": 76,
+      "as_printed": "Toplam Atık (ton) 7.077",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 8958.0,
+      "unit": "t",
+      "page": 76,
+      "as_printed": "Toplam Atık (ton) 8.958",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 193042.0,
+      "unit": "m3",
+      "page": 77,
+      "as_printed": "Çekilen Toplam Su 193.042",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2023,
+      "value": 103285.0,
+      "unit": "m3",
+      "page": 77,
+      "as_printed": "Kullanılan Su Miktarı 103.285",
+      "note": "equals withdrawal minus discharge (193.042-89.757); the bin m3 table's 'Tüketilen Su Miktarı' 178/193 actually tracks withdrawal and is not labelled"
+    }
+  ],
+  "targets": [
+    {
+      "type": "carbon_neutral",
+      "scopes": [],
+      "target_year": 2050,
+      "page": 74,
+      "text": "2050 yılına kadar karbon nötr olma hedefiyle"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: GHG emissions are described (Scope 1-2-3 verified by BSI, base year 2021) but no emission figures are printed anywhere in the text layer; emission KPIs intentionally absent. Energy table header columns 2022/2023."
+}

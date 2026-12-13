@@ -1,0 +1,52 @@
+{
+  "id": "erdemir-2023-en",
+  "company": "Ereğli Demir ve Çelik Fabrikaları T.A.Ş.",
+  "country": "TR",
+  "sector": "steel",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://erdemir.com.tr/storage/uploads/2024/08/290afba8cff8874b8fb777f58aa200c6.pdf",
+  "sha256": "a418e8ffdc2b2e5fc4233106a34d84d0be128b11b7faf33e8484b10f196b95ac",
+  "pages": 146,
+  "kpis": [],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 25,
+      "base_year": 2022,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 49,
+      "text": "reduce carbon emissions per ton by 25% by 2030, compared to 2022"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 40,
+      "base_year": 2022,
+      "target_year": 2040,
+      "intensity": true,
+      "page": 49,
+      "text": "and by 40% by 2040"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 49,
+      "text": "and to reach net zero emissions in 2050"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Integrated annual report of a Turkish steelmaker in English: ambitious net-zero roadmap but no absolute GHG, energy, water-total or waste-total figures for the group (only per-site partial numbers, e.g. surface water 70.1 million m3, groundwater 2.4 million m3 on p15). Scope coverage of the per-ton target not stated; S1+S2 assumed. Negative-control document for KPI extraction."
+}

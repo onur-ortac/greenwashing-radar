@@ -1,0 +1,160 @@
+{
+  "id": "petkim-2023-en",
+  "company": "Petkim Petrokimya Holding A.Ş.",
+  "country": "TR",
+  "sector": "chemicals",
+  "language": "en",
+  "report_year": 2023,
+  "url": "https://petkim.com.tr/assets/uploads/raporlar/Petkim-entegrefaaliyetraporu2023.pdf",
+  "sha256": "c8240931a8b65c186aec7905dc19643d03d399c21266a163776bdef3bcfadb8b",
+  "pages": 167,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 1950750.15,
+      "unit": "tCO2e",
+      "page": 44,
+      "as_printed": "Scope 1 Ton CO2e 1,950,750.15",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 1838002.77,
+      "unit": "tCO2e",
+      "page": 44,
+      "as_printed": "2022: 1,838,002.77",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 1889432.49,
+      "unit": "tCO2e",
+      "page": 44,
+      "as_printed": "2021: 1,889,432.49",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2023,
+      "value": 16207.32,
+      "unit": "tCO2e",
+      "page": 44,
+      "as_printed": "Scope 2 Ton CO2e 16,207.32",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope2",
+      "year": 2022,
+      "value": 29725.58,
+      "unit": "tCO2e",
+      "page": 44,
+      "as_printed": "2022: 29,725.58",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2021,
+      "value": 92067.21,
+      "unit": "tCO2e",
+      "page": 44,
+      "as_printed": "2021: 92,067.21",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 15109586.0,
+      "unit": "m3",
+      "page": 144,
+      "as_printed": "Total Water Consumption m3 15,109,586.00",
+      "note": "labelled 'consumption' but equals surface water drawn (source table)"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 17523735.0,
+      "unit": "m3",
+      "page": 144,
+      "as_printed": "2022: 17,523,735.00",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2023,
+      "value": 9164738.0,
+      "unit": "m3",
+      "page": 144,
+      "as_printed": "Net Water Consumption m3 9,164,738.00",
+      "note": "withdrawal minus treated discharge"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2022,
+      "value": 11033306.0,
+      "unit": "m3",
+      "page": 144,
+      "as_printed": "2022: 11,033,306.00",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 95767.35,
+      "unit": "t",
+      "page": 144,
+      "as_printed": "TOTAL Tons ... 95,767.35",
+      "note": "multi-column hazardous/non-hazardous table"
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 253810.95,
+      "unit": "t",
+      "page": 144,
+      "as_printed": "TOTAL 2022: 253,810.95",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2021,
+      "value": 39737.57,
+      "unit": "t",
+      "page": 144,
+      "as_printed": "TOTAL 2021: 39,737.57",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 40,
+      "base_year": null,
+      "target_year": 2035,
+      "intensity": false,
+      "page": 44,
+      "text": "We aim to reduce CO2 by 40% in our Scope 1 and Scope 2 emissions by 2035"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 44,
+      "text": "and then to be net zero by 2050"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Data tables repeated on p44 and p143-144. Renewable energy consumption printed as 0 MWh while 'Electricity Generation from Renewable Resources' is 524,707 GJ. No base year for the 2035 target."
+}

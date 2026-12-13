@@ -1,0 +1,275 @@
+{
+  "id": "ulker-2024-tr",
+  "company": "Ülker Bisküvi Sanayi A.Ş.",
+  "country": "TR",
+  "sector": "food_beverage",
+  "language": "tr",
+  "report_year": 2024,
+  "url": "https://yesilhaber.net/wp-content/uploads/2025/10/Ulker-Surdurulebilirlik-Raporu-2024.pdf",
+  "sha256": "6bfcbe778946ea2403c666d84281109483f83bef0e22f23d16d4beb6fdcb17e1",
+  "pages": 176,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 71876.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Kapsam 1 71.876",
+      "note": "consolidated SBTi boundary table"
+    },
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 105874.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Kapsam 1 105.874",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 106068.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Kapsam 1 106.068",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2022,
+      "value": 70707.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Kapsam 2 - Lokasyon bazlı 70.707",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2023,
+      "value": 133519.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Kapsam 2 - Lokasyon bazlı 133.519",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2024,
+      "value": 130875.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Kapsam 2 - Lokasyon bazlı 130.875",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 40037.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Kapsam 2 - Piyasa bazlı 40.037",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 51967.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Kapsam 2 - Piyasa bazlı 51.967",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2024,
+      "value": 29840.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Kapsam 2 - Piyasa bazlı 29.840",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 2143763.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Toplam 2.143.763",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 2375606.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Toplam 2.375.606",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2024,
+      "value": 2321548.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Toplam 2.321.548",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 2255676.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Toplam (Kapsam 1, 2 - Piyasa Bazlı ve 3) 2.255.676",
+      "note": "market-based; location-based total 2.286.346 also printed"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 2533447.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Toplam (Kapsam 1, 2 - Piyasa Bazlı ve 3) 2.533.447",
+      "note": "market-based; location-based 2.614.999"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2024,
+      "value": 2457456.0,
+      "unit": "tCO2e",
+      "page": 149,
+      "as_printed": "Toplam (Kapsam 1, 2 - Piyasa Bazlı ve 3) 2.457.456",
+      "note": "market-based; location-based 2.558.491"
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 708978.0,
+      "unit": "MWh",
+      "page": 146,
+      "as_printed": "Ülker - Konsolide TOPLAM 708.978",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 721127.0,
+      "unit": "MWh",
+      "page": 146,
+      "as_printed": "Ülker - Konsolide TOPLAM 721.127",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2024,
+      "value": 722678.0,
+      "unit": "MWh",
+      "page": 146,
+      "as_printed": "Ülker - Konsolide TOPLAM 722.678",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 960336.0,
+      "unit": "m3",
+      "page": 150,
+      "as_printed": "Toplam Su Çekimi (m 3) 960.336",
+      "note": "consolidated table"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 1024995.0,
+      "unit": "m3",
+      "page": 150,
+      "as_printed": "Toplam Su Çekimi (m 3) 1.024.995",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2024,
+      "value": 976484.0,
+      "unit": "m3",
+      "page": 150,
+      "as_printed": "Toplam Su Çekimi (m 3) 976.484",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2022,
+      "value": 295962.0,
+      "unit": "m3",
+      "page": 150,
+      "as_printed": "Su tüketimi (m 3) 295.962",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2023,
+      "value": 354490.0,
+      "unit": "m3",
+      "page": 150,
+      "as_printed": "Su tüketimi (m 3) 354.490",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2024,
+      "value": 356452.0,
+      "unit": "m3",
+      "page": 150,
+      "as_printed": "Su tüketimi (m 3) 356.452",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 42,
+      "base_year": 2023,
+      "target_year": 2030,
+      "page": 51,
+      "text": "2023 baz yılına göre 2030 yılına kadar Kapsam 1 ve 2 emisyonlarını %42 ... azaltmak (SBTi hedefi)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 30,
+      "base_year": 2023,
+      "target_year": 2030,
+      "page": 51,
+      "text": "Kapsam 3 emisyonlarını %30, FLAG emisyonlarımızı ise %30,3 azaltmak (SBTi hedefi)"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_year": 2050,
+      "page": 50,
+      "text": "2050 yılına kadar Net Sıfır emisyona ulaşmayı ... 2050 Net Sıfır taahhüdümüzle"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 100,
+      "target_year": 2030,
+      "page": 38,
+      "text": "2030 yılına kadar tüm elektrik tüketimimizi %100 yenilenebilir kaynaklardan elde etmeyi hedefliyoruz."
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: many boundaries (Türkiye factories, raw-material factories, overseas factories, consolidated). Gold uses the consolidated tables (p146 energy, p149 SBTi-boundary GHG, p150 consolidated water). Narrative p24 gives Türkiye-only figures (Scope 1+2 86.197, Scope 3 2.009.575) that differ from the p148 table total 2.009.828. Consolidated 2022 equals Türkiye-only figures (not restated). p41 states 2021 base year for the 42%/30% targets while p51/p149 say 2023: gold follows p51. Waste has no printed overall total (only per-boundary sub-totals) so it is omitted."
+}

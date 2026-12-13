@@ -1,0 +1,181 @@
+{
+  "id": "koc-2023-tr",
+  "company": "Koç Holding A.Ş. (Koç Grubu)",
+  "country": "TR",
+  "sector": "conglomerate",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://cdn.koc.com.tr/cmscontainer/kocholding/media/koc/05surdurulebilirlik/raporlar/koc-grup-surdurulebilirlik-raporu-2023.pdf",
+  "sha256": "dc3dedbc4daf218ce76b99aeca9a0cd32d9dd499dca6a22ddfb2dce2a1e92925",
+  "pages": 129,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 6625491.0,
+      "unit": "tCO2e",
+      "page": 70,
+      "as_printed": "Kapsam 1 emisyonları 6.625.491",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 6864059.0,
+      "unit": "tCO2e",
+      "page": 70,
+      "as_printed": "2022: 6.864.059",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 6245166.0,
+      "unit": "tCO2e",
+      "page": 70,
+      "as_printed": "2021: 6.245.166",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2017,
+      "value": 7572664.0,
+      "unit": "tCO2e",
+      "page": 70,
+      "as_printed": "2017: 7.572.664",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 109877.0,
+      "unit": "tCO2e",
+      "page": 70,
+      "as_printed": "Kapsam 2 emisyonları*** (piyasa temelli) 109.877",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 127838.0,
+      "unit": "tCO2e",
+      "page": 70,
+      "as_printed": "2022: 127.838",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2021,
+      "value": 127516.0,
+      "unit": "tCO2e",
+      "page": 70,
+      "as_printed": "2021: 127.516",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 6735368.0,
+      "unit": "tCO2e",
+      "page": 70,
+      "as_printed": "Toplam Kapsam 1 and 2 emisyonları 6.735.368",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 6991897.0,
+      "unit": "tCO2e",
+      "page": 70,
+      "as_printed": "2022: 6.991.897",
+      "note": "scope 1+2"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2017,
+      "value": 7836806.0,
+      "unit": "tCO2e",
+      "page": 70,
+      "as_printed": "2017: 7.836.806",
+      "note": "scope 1+2 base year"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 200287630.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "Kapsam 3 Emisyonları 2023: 200.287.630",
+      "note": "same page text gives 204.144.503 (excl. finance) and an 'update' of 217.757.869 incl. finance: three different 2023 scope 3 figures"
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 184680349.0,
+      "unit": "tCO2e",
+      "page": 71,
+      "as_printed": "2022: 184.680.349",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 27624846.0,
+      "unit": "MWh",
+      "page": 71,
+      "as_printed": "Enerji Tüketimi (GJ) Toplam 99.448.650",
+      "note": "x 0.27778"
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 27307524.01,
+      "unit": "MWh",
+      "page": 71,
+      "as_printed": "2022: 98.306.300 GJ",
+      "note": "x 0.27778"
+    }
+  ],
+  "targets": [
+    {
+      "type": "carbon_neutral",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": null,
+      "base_year": null,
+      "target_year": 2050,
+      "intensity": false,
+      "page": 70,
+      "text": "2050'ye kadar karbon nötr olmayı"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 27,
+      "base_year": 2017,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 70,
+      "text": "Kapsam 1 ve Kapsam 2 sera gazı emisyonlarımızı 2017 baz yılına (7,8 milyon tCO2e) kıyasla 2030'da %27"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 49,
+      "base_year": 2017,
+      "target_year": 2040,
+      "intensity": false,
+      "page": 70,
+      "text": "ve 2040'ta %49 azaltmayı taahhüt ediyoruz"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)"
+}

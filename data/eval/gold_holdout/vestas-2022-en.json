@@ -1,0 +1,198 @@
+{
+  "id": "vestas-2022-en",
+  "company": "Vestas Wind Systems A/S",
+  "country": "DK",
+  "sector": "energy_equipment",
+  "language": "en",
+  "report_year": 2022,
+  "url": "https://www.vestas.com/content/dam/vestas-com/global/en/sustainability/reports-and-ratings/sustainability-reports/sustainability-report-2022.pdf.coredownload.pdf",
+  "sha256": "3bf477766985de687af4de31ef647ccd4c36fefca4effaec7b58d85df103ed06",
+  "pages": 95,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 98000.0,
+      "unit": "tCO2e",
+      "page": 76,
+      "as_printed": "Direct emissions of CO2e (scope 1) (1,000 t) 98",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 99000.0,
+      "unit": "tCO2e",
+      "page": 76,
+      "as_printed": "2021: 99",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2019,
+      "value": 66000.0,
+      "unit": "tCO2e",
+      "page": 76,
+      "as_printed": "2019: 66",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2022,
+      "value": 2000.0,
+      "unit": "tCO2e",
+      "page": 76,
+      "as_printed": "Indirect emissions of CO2e (scope 2) (1,000 t) 2",
+      "note": "method not stated in table"
+    },
+    {
+      "metric": "scope2",
+      "year": 2021,
+      "value": 3000.0,
+      "unit": "tCO2e",
+      "page": 76,
+      "as_printed": "2021: 3",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2019,
+      "value": 48000.0,
+      "unit": "tCO2e",
+      "page": 76,
+      "as_printed": "2019: 48",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 8180000.0,
+      "unit": "tCO2e",
+      "page": 76,
+      "as_printed": "Indirect emissions of CO2e from the supply chain (scope 3) (million t) 8.18",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2021,
+      "value": 10560000.0,
+      "unit": "tCO2e",
+      "page": 76,
+      "as_printed": "2021: 10.56",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 8280000.0,
+      "unit": "tCO2e",
+      "page": 4,
+      "as_printed": "sum total of CO2e emissions from our own operations (Scope 1 and 2) and supply chain (Scope 3) amounted to 8.28 million tonnes CO2e in 2022",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 641000.0,
+      "unit": "MWh",
+      "page": 76,
+      "as_printed": "Consumption of energy (GWh) 641",
+      "note": "GWh x 1000"
+    },
+    {
+      "metric": "energy",
+      "year": 2021,
+      "value": 738000.0,
+      "unit": "MWh",
+      "page": 76,
+      "as_printed": "2021: 738",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2022,
+      "value": 100.0,
+      "unit": "%",
+      "page": 76,
+      "as_printed": "Renewable electricity for own activities (%) 100",
+      "note": "renewable share of total energy is 36%"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 341000.0,
+      "unit": "m3",
+      "page": 76,
+      "as_printed": "Withdrawal of fresh water (1,000 m3) 341",
+      "note": "freshwater only"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2021,
+      "value": 378000.0,
+      "unit": "m3",
+      "page": 76,
+      "as_printed": "2021: 378",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 47000.0,
+      "unit": "t",
+      "page": 76,
+      "as_printed": "Volume of waste from own operations (1,000 t) 47",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2021,
+      "value": 70000.0,
+      "unit": "t",
+      "page": 76,
+      "as_printed": "2021: 70",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "carbon_neutral",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 100,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 28,
+      "text": "Carbon neutrality by 2030 - without using carbon offsets (reduce scope 1 and 2 by 100 percent by 2030 from a 2019 baseline)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 55,
+      "base_year": 2019,
+      "target_year": 2025,
+      "intensity": false,
+      "page": 28,
+      "text": "by 55 percent by 2025 ... (from a 2019 baseline)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 45,
+      "base_year": 2019,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 28,
+      "text": "reduce carbon emissions from our supply chain by 45 percent per MWh produced and shipped"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)"
+}
