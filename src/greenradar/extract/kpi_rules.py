@@ -82,7 +82,9 @@ LABELS: list[tuple[Metric, re.Pattern[str]]] = [
     (
         Metric.WATER_WITHDRAWAL,
         re.compile(
-            r"(total\s+)?water\s+withdra(wal|wn)|su\s+çekimi|çekilen\s+(toplam\s+)?su", re.I
+            r"(total\s+)?water\s+withdra(wal|wn)|su\s+çekimi|çekilen\s+(toplam\s+)?su|"
+            r"^\s*(total\s+)?water\s+use\b|^\s*(toplam\s+)?su\s+kullanım\s+miktar",
+            re.I,
         ),
     ),
     (
@@ -150,6 +152,7 @@ class Candidate:
 _YEAR_CELL = re.compile(r"^\s*(?:FY\s?|MY\s?)?'?(20[0-4]\d|19[89]\d)(?:/\d{2})?\s*\*?\s*$", re.I)
 
 
+_YEAR_FN = re.compile(r"^\s*(20[0-4]\d)\d{1,2}\s*$")
 _FY2_CELL = re.compile(r"^\s*FY\s?'?(\d{2})\s*\*?\s*$", re.I)
 
 
@@ -174,6 +177,12 @@ def _header_years(ln: str) -> list[int] | None:
                 and not re.search(r"\d", " ".join(toks[1:]))
             ):
                 parts = [toks[0]]  # "2023 Dış Güvence" / "2023 Assured": year + a note column
+            if (
+                len(parts) == 1
+                and _YEAR_FN.match(parts[0])
+                and any(_YEAR_CELL.match(x.split()[0]) for x in segs if x.split() and x is not g)
+            ):
+                parts = [_YEAR_FN.match(parts[0]).group(1)]  # "202111": year + footnote 11
             for part in parts:
                 if m := _YEAR_CELL.match(part):
                     years.append(int(m.group(1)))
@@ -237,6 +246,8 @@ def _align_by_x(
         words = [w for w in header_boxes if w[0] >= x0 and w[1] <= x1]
         if len(words) > 1 and all(_YEAR_CELL.match(w[2]) or _FY2_CELL.match(w[2]) for w in words):
             cells = [(w[0], w[1], w[2]) for w in words]  # several year cells in one segment
+        elif len(words) == 1 and _YEAR_FN.match(t):
+            cells = [(x0, x1, _YEAR_FN.match(t).group(1))]
         elif (
             len(words) >= 2
             and _YEAR_CELL.match(words[0][2])
@@ -409,9 +420,19 @@ def _label_starts_cell(segs: list[str], k: int, start: int) -> bool:
 
 
 def extract_from_line(
-    lines: list[str], idx: int, page_no: int, lang: str, page_text: str, boxes: list | None = None
+    lines: list[str],
+    idx: int,
+    page_no: int,
+    lang: str,
+    page_text: str,
+    boxes: list | None = None,
+    from_seg: int = 0,
 ) -> list[Candidate]:
-    line = _with_wrapped_label(lines, idx)
+    if from_seg:
+        # a second table to the right: start the row at its label cell
+        segs = lines[idx].split(" | ")
+        lines = [*lines[:idx], " | ".join(segs[from_seg:]), *lines[idx + 1 :]]
+    line = _with_wrapped_label(lines, idx) if not from_seg else lines[idx]
     if (
         line != lines[idx]
         and REJECT.search(line)
@@ -419,7 +440,7 @@ def extract_from_line(
         and _match_label(lines[idx].split(" | ")[0])
     ):
         line = lines[idx]  # the attached fragment is the next section's title, not our label
-    seg_offset = 0
+    seg_offset = from_seg
     if len(line) > 400:
         return []
     hit = _match_label(line)
@@ -975,12 +996,31 @@ def extract_candidates(doc: Document) -> list[Candidate]:
             cands.extend(
                 extract_from_line(lines, i, page.number, doc.language, page.text, page.boxes)
             )
+            segs = lines[i].split(" | ")
+            for k in range(2, len(segs) - 1):
+                hit = _match_label(segs[k])
+                if (
+                    hit
+                    and hit[1].start() <= 2
+                    and _HAS_NUM.search(UNIT_STRIP.sub(" ", segs[k - 1]))
+                ):
+                    cands.extend(
+                        extract_from_line(
+                            lines, i, page.number, doc.language, page.text, page.boxes, from_seg=k
+                        )
+                    )
     for page in doc.pages:
         cands.extend(extract_transposed(page, doc.language))
     cands.extend(extract_prose(doc))
     cands.extend(extract_year_value_prose(doc))
     cands.extend(extract_renewable_prose(doc))
-    return cands
+    seen, out = set(), []
+    for c in cands:
+        key = (c.metric, c.year, round(c.value, 3), c.page, c.line[:60])
+        if key not in seen:
+            seen.add(key)
+            out.append(c)
+    return out
 
 
 def infer_reporting_year(doc: Document, cands: list[Candidate]) -> int | None:
