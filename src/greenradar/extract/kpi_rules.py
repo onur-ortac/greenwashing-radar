@@ -160,10 +160,17 @@ def _header_years(ln: str) -> list[int] | None:
         segs = ln.split(" | ")
         years = []
         for g in segs:
-            if m := _YEAR_CELL.match(g):
-                years.append(int(m.group(1)))
-            elif m := _FY2_CELL.match(g):
-                years.append(2000 + int(m.group(1)))
+            # a segment may hold several closely printed year cells: "FY20 FY21 FY22"
+            parts = (
+                g.split()
+                if all(_YEAR_CELL.match(x) or _FY2_CELL.match(x) for x in g.split())
+                else [g]
+            )
+            for part in parts:
+                if m := _YEAR_CELL.match(part):
+                    years.append(int(m.group(1)))
+                elif m := _FY2_CELL.match(part):
+                    years.append(2000 + int(m.group(1)))
         if len(years) >= 2 and len(set(years)) == len(years):
             return years
     years = [int(y) for y in YEAR_RE.findall(ln)]
@@ -179,7 +186,9 @@ def _year_header(lines: list[str], idx: int, lookback: int = 60) -> list[int] | 
     return hit[0] if hit else None
 
 
-def _year_header_idx(lines: list[str], idx: int, lookback: int = 60) -> tuple[list[int], int] | None:
+def _year_header_idx(
+    lines: list[str], idx: int, lookback: int = 60
+) -> tuple[list[int], int] | None:
     for j in range(idx - 1, max(-1, idx - lookback - 1), -1):
         years = _header_years(lines[j])
         if years:
@@ -187,7 +196,9 @@ def _year_header_idx(lines: list[str], idx: int, lookback: int = 60) -> tuple[li
     return None
 
 
-def _segments(boxes: list[tuple[float, float, str]], gap: float = 18) -> list[tuple[float, float, str]]:
+def _segments(
+    boxes: list[tuple[float, float, str]], gap: float = 18
+) -> list[tuple[float, float, str]]:
     segs: list[list] = []
     for x0, x1, t in boxes:
         if segs and x0 - segs[-1][1] <= gap:
@@ -208,10 +219,16 @@ def _align_by_x(header_boxes, row_boxes, lang: str) -> list[tuple[int, str, floa
     """
     centers = []
     for x0, x1, t in _segments(header_boxes):
-        m = _YEAR_CELL.match(t) or _FY2_CELL.match(t)
-        if m:
-            y = int(m.group(1))
-            centers.append((y + 2000 if y < 100 else y, (x0 + x1) / 2))
+        words = [w for w in header_boxes if w[0] >= x0 and w[1] <= x1]
+        if len(words) > 1 and all(_YEAR_CELL.match(w[2]) or _FY2_CELL.match(w[2]) for w in words):
+            cells = [(w[0], w[1], w[2]) for w in words]  # several year cells in one segment
+        else:
+            cells = [(x0, x1, t)]
+        for cx0, cx1, ct in cells:
+            m = _YEAR_CELL.match(ct) or _FY2_CELL.match(ct)
+            if m:
+                y = int(m.group(1))
+                centers.append((y + 2000 if y < 100 else y, (cx0 + cx1) / 2))
     if len(centers) < 2 or len({y for y, _ in centers}) != len(centers):
         return None
     xs = sorted(c for _, c in centers)
@@ -469,7 +486,19 @@ def extract_from_line(
         for year, tok, v in aligned:
             if v is None or v < 0:
                 continue
-            out.append(Candidate(metric, year, v * mult, canon_unit, page_no, line, tok, raw_unit, min(conf, 0.98)))
+            out.append(
+                Candidate(
+                    metric,
+                    year,
+                    v * mult,
+                    canon_unit,
+                    page_no,
+                    line,
+                    tok,
+                    raw_unit,
+                    min(conf, 0.98),
+                )
+            )
     elif header:
         conf += 0.15
         # Align cells to years from the right: extra leading columns are usually restated or
@@ -660,7 +689,9 @@ def extract_candidates(doc: Document) -> list[Candidate]:
     for page in doc.pages:
         lines = page.lines or page.text.splitlines()
         for i in range(len(lines)):
-            cands.extend(extract_from_line(lines, i, page.number, doc.language, page.text, page.boxes))
+            cands.extend(
+                extract_from_line(lines, i, page.number, doc.language, page.text, page.boxes)
+            )
     cands.extend(extract_prose(doc))
     cands.extend(extract_renewable_prose(doc))
     return cands

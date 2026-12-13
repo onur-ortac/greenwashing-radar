@@ -2,8 +2,8 @@
   "summary": {
     "documents": 25,
     "gold_kpis": 264,
-    "kpi_recall": 0.576,
-    "kpi_precision": 0.779,
+    "kpi_recall": 0.583,
+    "kpi_precision": 0.79,
     "reporting_year_kpi_accuracy": 0.575,
     "target_recall": 0.682,
     "target_precision": 0.425,
@@ -45,8 +45,8 @@
       },
       "total_ghg": {
         "gold": 47,
-        "recall": 0.362,
-        "precision": 0.607
+        "recall": 0.404,
+        "precision": 0.679
       },
       "waste": {
         "gold": 19,
@@ -67,8 +67,8 @@
     "by_language": {
       "en": {
         "gold": 117,
-        "recall": 0.504,
-        "precision": 0.711
+        "recall": 0.521,
+        "precision": 0.735
       },
       "tr": {
         "gold": 147,
@@ -76,7 +76,7 @@
         "precision": 0.83
       }
     },
-    "seconds_per_doc": 2.003
+    "seconds_per_doc": 1.826
   },
   "per_doc": [
     {
@@ -1037,25 +1037,13 @@
       "id": "videndum-2023-en",
       "language": "en",
       "gold": 15,
-      "correct": 12,
+      "correct": 14,
       "errors": [
         {
           "metric": "total_ghg",
           "year": 2023,
           "gold": 102750.0,
           "pred": 104242.0
-        },
-        {
-          "metric": "total_ghg",
-          "year": 2022,
-          "gold": 178939.0,
-          "pred": 180.5381
-        },
-        {
-          "metric": "total_ghg",
-          "year": 2021,
-          "gold": 157800.0,
-          "pred": 159.3621
         }
       ],
       "flags": [],

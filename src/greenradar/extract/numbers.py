@@ -38,6 +38,10 @@ def parse_number(raw: str, lang: str = "en") -> float | None:
             s = "".join(parts)
         else:
             frac = parts[1]
+            if len(frac) == 4 and 2 <= len(parts[0]) <= 3:
+                # "180,5381": thousands group with a glued footnote marker -> 180,538
+                frac = frac[:3]
+                parts = [parts[0], frac]
             if len(frac) == 3 and parts[0] != "0":
                 s = "".join(parts)  # thousands separator (both locales in KPI tables)
             else:

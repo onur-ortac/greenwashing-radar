@@ -43,7 +43,14 @@ def test_find_unit(text, unit, mult):
 
 @pytest.mark.parametrize(
     "text,mult",
-    [("MtCO2e", 1e6), ("Mt", 1e6), ("mt CO2e", 1), ("MTCO2e", 1), ("metric tons CO2e", 1), ("kt", 1e3)],
+    [
+        ("MtCO2e", 1e6),
+        ("Mt", 1e6),
+        ("mt CO2e", 1),
+        ("MTCO2e", 1),
+        ("metric tons CO2e", 1),
+        ("kt", 1e3),
+    ],
 )
 def test_megatonne_vs_metric_ton(text, mult):
     assert find_unit(text, "tCO2e")[1] == mult
