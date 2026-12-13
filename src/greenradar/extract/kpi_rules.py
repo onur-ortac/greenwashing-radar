@@ -40,27 +40,27 @@ LABELS: list[tuple[Metric, re.Pattern[str]]] = [
     (
         Metric.SCOPE1,
         re.compile(
-            rf"(scope|kapsam){_S}1\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*2)|\bdirect\s+(ghg\s+)?emissions|doğrudan\s+(sera\s+gaz[ıi]\s+)?emisyon",
+            rf"(scope|kapsam){_S}1(?:\d(?=\s*\|))?\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*2)|\bdirect\s+(ghg\s+)?emissions|doğrudan\s+(sera\s+gaz[ıi]\s+)?emisyon",
             re.I,
         ),
     ),
     (
         Metric.SCOPE2,
         re.compile(
-            rf"(scope|kapsam){_S}2\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*3)|energy\s+indirect\s+(ghg\s+)?emissions|enerji\s+(kaynakl[ıi]\s+)?dolayl[ıi]|(?<!diğer\s)(?<!other\s)(toplam\s+)?dolayl[ıi]\s+sera\s+gaz[ıi]\s+emisyon",
+            rf"(scope|kapsam){_S}2(?:\d(?=\s*\|))?\b(?!\s*(\+|&|and|ve|,|-|–|/)\s*3)|energy\s+indirect\s+(ghg\s+)?emissions|enerji\s+(kaynakl[ıi]\s+)?dolayl[ıi]|(?<!diğer\s)(?<!other\s)(toplam\s+)?dolayl[ıi]\s+sera\s+gaz[ıi]\s+emisyon",
             re.I,
         ),
     ),
     (
         Metric.SCOPE3,
         re.compile(
-            rf"(scope|kapsam){_S}3\b|other\s+indirect\s+(ghg\s+)?emissions|diğer\s+dolayl[ıi]", re.I
+            rf"(scope|kapsam){_S}3(?:\d(?=\s*\|))?\b|other\s+indirect\s+(ghg\s+)?emissions|diğer\s+dolayl[ıi]", re.I
         ),
     ),
     (
         Metric.TOTAL_GHG,
         re.compile(
-            r"total\s+(ghg|greenhouse\s+gas|carbon|co2e?)\s+emissions|toplam\s+(sera\s+gaz[ıi]|karbon|ghg|sg)\s+emisyon|(scope|kapsam)\s*1\s*(\+|&|and|ve|,)\s*2\s*(\+|&|and|ve|,)\s*3",
+            r"total\s+(ghg|greenhouse\s+gas|carbon|co2e?)\s+emissions|toplam\s+(sera\s+gaz[ıi]|karbon|ghg|sg)\s+emisyon|(scope|kapsam)\s*1\s*(\+|&|and|ve|,)\s*2\s*(\+|&|and|ve|,)\s*3|total\s+(of\s+)?all\s+scopes|total\s+emissions\s*(\(scope|$|\|)|toplam\s+emisyon\s*(\(kapsam|$|\|)",
             re.I,
         ),
     ),
@@ -136,14 +136,30 @@ class Candidate:
     confidence: float
 
 
+_YEAR_CELL = re.compile(r"^\s*(?:FY\s?|MY\s?)?'?(20[0-4]\d|19[89]\d)(?:/\d{2})?\s*\*?\s*$", re.I)
+
+
+def _header_years(ln: str) -> list[int] | None:
+    """Years of a table header line, or None if the line is not a year header."""
+    if " | " in ln:
+        # cell-based: only cells that are exactly a year count ("2023", "FY 2022", "2022/23")
+        segs = ln.split(" | ")
+        years = [int(m.group(1)) for g in segs if (m := _YEAR_CELL.match(g))]
+        if len(years) >= 2 and len(set(years)) == len(years):
+            return years
+    years = [int(y) for y in YEAR_RE.findall(ln)]
+    if len(years) >= 2:
+        nums = TOKEN_RE.findall(UNIT_STRIP.sub(" ", ln))
+        if len(years) >= 0.6 * max(len(nums), 1) and len(set(years)) == len(years):
+            return years
+    return None
+
+
 def _year_header(lines: list[str], idx: int, lookback: int = 60) -> list[int] | None:
     for j in range(idx - 1, max(-1, idx - lookback - 1), -1):
-        ln = lines[j]
-        years = [int(y) for y in YEAR_RE.findall(ln)]
-        if len(years) >= 2:
-            nums = TOKEN_RE.findall(ln)
-            if len(years) >= 0.6 * max(len(nums), 1) and len(set(years)) == len(years):
-                return years
+        years = _header_years(lines[j])
+        if years:
+            return years
     return None
 
 

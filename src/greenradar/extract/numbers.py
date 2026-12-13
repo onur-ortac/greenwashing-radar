@@ -57,7 +57,7 @@ def is_year(v: float, raw: str) -> bool:
 # ---------------------------------------------------------------- units
 # (regex, canonical unit, multiplier to canonical)
 _MILLION = r"(?:million|mn|mio|milyon|m)"
-_THOUSAND = r"(?:thousand|'000|000s|bin|k)"
+_THOUSAND = r"(?:thousand|'000|000s|bin|k|1[,.]000)"
 UNIT_PATTERNS: list[tuple[re.Pattern[str], str, float]] = [
     # emissions
     (
