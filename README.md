@@ -35,7 +35,7 @@ Greenwashing Radar does the first pass automatically and points the analyst to t
 | **Extract targets** | Reduction %, base year, target year, scopes, intensity vs absolute, net zero, carbon neutral, renewable %. Handles Turkish word order ("2030 yılına kadar 2019 yılına göre %42 azaltmayı…"). National pledges ("Türkiye'nin 2053 net sıfır hedefi") are excluded. |
 | **Check claims** | 11 checks that explain themselves (below), each with the pages to read, plus a 0–100 risk score. |
 | **Ask the report** | Hybrid retrieval (BM25 + character n-gram TF-IDF, fused with RRF) returns the cited passages. With Claude enabled, you also get a written answer with page citations. |
-| **Optional LLM pass** | Claude reads only the retrieved pages and returns values *as printed*. Code then converts the units and **drops any value that does not literally appear on the cited page**, so a made-up number cannot get in. |
+| **Optional Claude pass** | Two calls per report over one prompt-cached block of excerpts (the pages the rules read, plus retrieved passages). **Verify:** Claude confirms, corrects or rejects each rule value against its page. **Extract:** it adds values and targets the rules missed, *as printed*. Code converts the units and **drops any value or correction that does not literally appear on the cited page**, so a made-up number cannot get in. |
 
 ### The checks
 
@@ -149,8 +149,10 @@ pytest -q                                     # 64 tests, no API key required
 docker build -t greenradar . && docker run -p 8501:8501 greenradar
 
 # optional: Claude (default model claude-opus-5-5)
-export ANTHROPIC_API_KEY=...                  # GREENRADAR_LLM=anthropic|mock|none
-greenradar analyze report.pdf --llm anthropic
+ant auth login                                # or: export ANTHROPIC_API_KEY=...
+greenradar analyze report.pdf --llm anthropic # GREENRADAR_LLM_MODE=verify|extract|both
+greenradar cost --reports <pdf dir>           # estimate first: ~$0.21 per report, ~$8.5 for the 41 dev reports
+scripts/eval_llm.sh <pdf dir>                 # rules vs rules+Claude on the dev set, with real token cost
 ```
 
 ## Project layout

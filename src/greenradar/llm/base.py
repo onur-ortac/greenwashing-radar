@@ -11,11 +11,17 @@ T = TypeVar("T", bound=BaseModel)
 class LLMProvider(Protocol):
     name: str
 
-    def structured(self, system: str, prompt: str, schema: type[T]) -> T:
-        """Return an instance of `schema` produced by the model."""
+    def structured(
+        self, system: str, prompt: str, schema: type[T], cached_prefix: str | None = None
+    ) -> T:
+        """Return an instance of `schema` produced by the model.
+
+        `cached_prefix` (report excerpts shared by several calls) is sent before `prompt`
+        and marked for prompt caching where the provider supports it.
+        """
         ...
 
-    def text(self, system: str, prompt: str) -> str: ...
+    def text(self, system: str, prompt: str, cached_prefix: str | None = None) -> str: ...
 
 
 def get_provider(name: str | None = None) -> LLMProvider | None:

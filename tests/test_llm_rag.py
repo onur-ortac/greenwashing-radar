@@ -45,8 +45,8 @@ def test_llm_refinement_grounding(en_doc):
         ],
     }
     llm = MockProvider(responses={"LLMExtraction": payload})
-    res = analyze_document(en_doc, llm=llm)
-    assert res.provider == "rules+mock"
+    res = analyze_document(en_doc, llm=llm, llm_mode="extract")
+    assert res.provider == "rules+mock:extract"
     assert res.kpi(Metric.SCOPE1, 2023).method == "rule+llm"
     assert res.kpi(Metric.SCOPE3) is None
     assert any(t.method == "llm" and t.target_year == 2050 for t in res.targets)

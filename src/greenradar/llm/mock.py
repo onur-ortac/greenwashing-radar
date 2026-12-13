@@ -22,7 +22,10 @@ class MockProvider:
         self.fn = fn
         self.calls: list[tuple[str, str]] = []
 
-    def structured(self, system: str, prompt: str, schema: type[T]) -> T:
+    def structured(
+        self, system: str, prompt: str, schema: type[T], cached_prefix: str | None = None
+    ) -> T:
+        prompt = f"{cached_prefix}\n\n{prompt}" if cached_prefix else prompt
         self.calls.append((system, prompt))
         if self.fn:
             out = self.fn(system, prompt, schema)
@@ -30,7 +33,8 @@ class MockProvider:
         data = self.responses.get(schema.__name__, {})
         return schema.model_validate(data)
 
-    def text(self, system: str, prompt: str) -> str:
+    def text(self, system: str, prompt: str, cached_prefix: str | None = None) -> str:
+        prompt = f"{cached_prefix}\n\n{prompt}" if cached_prefix else prompt
         self.calls.append((system, prompt))
         if self.fn:
             return str(self.fn(system, prompt, None))

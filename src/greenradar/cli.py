@@ -25,6 +25,10 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--llm", default="none")
     e.add_argument("--out", default=None)
     e.add_argument("--split", choices=["dev", "test"], default=None)
+    e.add_argument("--llm-mode", default=None, help="verify | extract | both (default: both)")
+    c = sub.add_parser("cost", help="estimate the Claude cost of running the eval set")
+    c.add_argument("--gold", default="data/eval/gold")
+    c.add_argument("--reports", default="data/reports")
     s = sub.add_parser("bench", help="synthetic benchmark")
     s.add_argument("-n", type=int, default=200)
     args = ap.parse_args(argv)
@@ -67,14 +71,42 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "eval":
         from .evaluation import evaluate
 
+        llm = get_provider(args.llm)
         rep = evaluate(
-            Path(args.gold), Path(args.reports), llm=get_provider(args.llm), split=args.split
+            Path(args.gold), Path(args.reports), llm=llm, split=args.split, llm_mode=args.llm_mode
         )
         out = {"summary": rep.summary(), "per_doc": rep.per_doc}
+        if llm is not None and getattr(llm, "usage", None):
+            from .llm.cost import actual_cost
+
+            out["summary"]["llm_usage"] = dict(llm.usage, usd=actual_cost(llm.usage))
         txt = json.dumps(out, ensure_ascii=False, indent=2)
         if args.out:
             Path(args.out).write_text(txt, encoding="utf-8")
         print(json.dumps(out["summary"], indent=2))
+        return 0
+    if args.cmd == "cost":
+        from .extract.kpi_rules import extract_kpis
+        from .llm.cost import estimate_document
+        from .llm.extractor import build_context
+        from .pdf import load_pdf
+
+        total, rows = 0.0, []
+        for gp in sorted(Path(args.gold).glob("*.json")):
+            pdf = Path(args.reports) / f"{gp.stem}.pdf"
+            if not pdf.exists():
+                continue
+            doc = load_pdf(pdf)
+            kpis, _, _ = extract_kpis(doc)
+            ctx = build_context(doc, kpi_pages=[k.page for k in kpis if k.page])
+            est = estimate_document(doc, len(kpis), ctx)
+            rows.append({"id": gp.stem, **est})
+            total += est["usd"]
+        print(
+            json.dumps(
+                {"reports": len(rows), "estimated_usd": round(total, 2), "per_doc": rows}, indent=2
+            )
+        )
         return 0
     if args.cmd == "bench":
         from .evaluation import synthetic_benchmark

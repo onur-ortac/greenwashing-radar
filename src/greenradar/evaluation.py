@@ -119,6 +119,7 @@ def evaluate(
     llm=None,
     ids: list[str] | None = None,
     split: str | None = None,
+    llm_mode: str | None = None,
 ) -> EvalReport:
     rep = EvalReport()
     for gp in sorted(Path(gold_dir).glob("*.json")):
@@ -127,14 +128,12 @@ def evaluate(
             continue
         if split and split_of(gold["id"]) != split:
             continue
-        if split and split_of(gold["id"]) != split:
-            continue
         pdf = Path(reports_dir) / f"{gold['id']}.pdf"
         if not pdf.exists():
             continue
         t0 = time.time()
         try:
-            pred = analyze_pdf(pdf, llm=llm)
+            pred = analyze_pdf(pdf, llm=llm, llm_mode=llm_mode)
         except Exception as e:  # one broken report must not kill the whole evaluation
             pred = AnalysisResult(document=pdf.name, language="?", n_pages=0)
             rep.per_doc.append({"id": gold["id"], "exception": repr(e)})
