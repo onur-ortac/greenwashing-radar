@@ -154,7 +154,7 @@ def check_rising_emissions(targets: list[Target], series, reporting_year: int | 
                     code="EMISSIONS_RISING",
                     severity=Severity.MEDIUM if metric != "scope3" else Severity.LOW,
                     title=f"{metric.replace('_', ' ').title()} rose {100 * (s[y1] - s[y0]) / s[y0]:.0f}% year-on-year despite reduction commitments",
-                    title_tr=f"{metric} emisyonları azaltım taahhütlerine rağmen bir önceki yıla göre %{100 * (s[y1] - s[y0]) / s[y0]:.0f} arttı",
+                    title_tr=f"{metric.replace('scope', 'Kapsam ').replace('total_ghg', 'Toplam sera gazı')} emisyonları azaltım taahhütlerine rağmen bir önceki yıla göre %{100 * (s[y1] - s[y0]) / s[y0]:.0f} arttı",
                     explanation=f"{y0}: {s[y0]:,.0f} tCO2e -> {y1}: {s[y1]:,.0f} tCO2e.",
                 )
             )

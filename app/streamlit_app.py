@@ -107,9 +107,10 @@ if data:
         st.success(t["noflags"])
     for f in res.flags:
         with st.expander(
-            f"{SEV_ICON[f.severity.value]} {f.title}", expanded=f.severity.value == "high"
+            f"{SEV_ICON[f.severity.value]} {(f.title_tr if lang == 'tr' and f.title_tr else f.title)}",
+            expanded=f.severity.value == "high",
         ):
-            st.write(f.explanation)
+            st.write(f.explanation_tr if lang == "tr" and f.explanation_tr else f.explanation)
             if f.pages:
                 st.caption(f"{t['pages']}: {', '.join(map(str, f.pages))} · `{f.code}`")
     st.caption(t["disclaimer"])
