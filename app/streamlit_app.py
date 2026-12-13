@@ -167,7 +167,7 @@ if data:
                     tooltip=["series", "year", alt.Tooltip("tCO2e:Q", format=",.0f")],
                 )
             )
-            st.altair_chart(chart, use_container_width=True)
+            st.altair_chart(chart, width="stretch")
     with right:
         st.subheader(t["targets"])
         if res.targets:
@@ -206,7 +206,7 @@ if data:
             ]
         ),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
 
     st.subheader(t["ask"])

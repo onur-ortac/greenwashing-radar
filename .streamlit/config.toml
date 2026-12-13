@@ -1,0 +1,11 @@
+[server]
+headless = true
+maxUploadSize = 50          # MB; most sustainability reports fit
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#2e7d32"

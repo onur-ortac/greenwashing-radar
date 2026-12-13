@@ -136,6 +136,9 @@ streamlit run app/streamlit_app.py            # demo; ?sample=3&lang=en loads a 
 uvicorn greenradar.api:app                    # POST /analyze, POST /ask, GET /health
 pytest -q                                     # 56 tests, no API key required
 
+# Docker (demo on :8501, API target on :8000) — see docs/deploy.md
+docker build -t greenradar . && docker run -p 8501:8501 greenradar
+
 # optional: Claude (default model claude-opus-5-5)
 export ANTHROPIC_API_KEY=...                  # GREENRADAR_LLM=anthropic|mock|none
 greenradar analyze report.pdf --llm anthropic

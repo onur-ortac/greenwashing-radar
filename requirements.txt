@@ -1,0 +1,4 @@
+# Used by Streamlit Community Cloud / Hugging Face Spaces.
+# Installs this package (from ./src) with the demo extras.
+# The llm extra is harmless without a key: the app falls back to rule-based.
+-e .[demo,llm]

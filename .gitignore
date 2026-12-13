@@ -8,3 +8,5 @@ data/reports/*.pdf
 data/cache/
 .coverage
 htmlcov/
+
+.streamlit/secrets.toml
