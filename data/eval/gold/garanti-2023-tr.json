@@ -1,0 +1,394 @@
+{
+  "id": "garanti-2023-tr",
+  "company": "Türkiye Garanti Bankası A.Ş. (Garanti BBVA)",
+  "country": "TR",
+  "sector": "banking",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://www.garantibbvainvestorrelations.com/tr/images/pdf/Cevresel-Performans-Gostergeleri.pdf",
+  "sha256": "d1d866f9343326b265df1f901d2cee3041d249bc14bc90284f815e62079c90b9",
+  "pages": 8,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 18073.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2023 | 18.073",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2023,
+      "value": 0.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2023 | ... 0",
+      "note": "method not specified; footnote: 0 because I-REC certificates were purchased (2021-2023)"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 11445.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2023 | ... 11.445",
+      "note": "covers only business travel and employee commuting (footnote ****)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 18073.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "TOPLAM TCO2E (KAPSAM 1 & 2) 18.073",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 18981.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2022 | 18.981",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2022,
+      "value": 0.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2022 | ... 0",
+      "note": "method not specified; footnote: 0 because I-REC certificates were purchased (2021-2023)"
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 411.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2022 | ... 411",
+      "note": "covers only business travel and employee commuting (footnote ****)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 18981.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "TOPLAM TCO2E (KAPSAM 1 & 2) 18.981",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 18643.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2021 | 18.643",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2021,
+      "value": 0.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2021 | ... 0",
+      "note": "method not specified; footnote: 0 because I-REC certificates were purchased (2021-2023)"
+    },
+    {
+      "metric": "scope3",
+      "year": 2021,
+      "value": 61.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2021 | ... 61",
+      "note": "covers only business travel and employee commuting (footnote ****)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2021,
+      "value": 18643.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "TOPLAM TCO2E (KAPSAM 1 & 2) 18.643",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "scope1",
+      "year": 2020,
+      "value": 10508.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2020 | 10.508",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2020,
+      "value": 11934.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2020 | ... 11.934",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope3",
+      "year": 2020,
+      "value": 345.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2020 | ... 345",
+      "note": "covers only business travel and employee commuting (footnote ****)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2020,
+      "value": 22442.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "TOPLAM TCO2E (KAPSAM 1 & 2) 22.442",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "scope1",
+      "year": 2019,
+      "value": 14923.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2019 | 14.923",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2019,
+      "value": 55198.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2019 | ... 55.198",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope3",
+      "year": 2019,
+      "value": 2196.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2019 | ... 2.196",
+      "note": "covers only business travel and employee commuting (footnote ****)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2019,
+      "value": 70121.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "TOPLAM TCO2E (KAPSAM 1 & 2) 70.121",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "scope1",
+      "year": 2018,
+      "value": 12933.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2018 | 12.933",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2018,
+      "value": 54300.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2018 | ... 54.300",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope3",
+      "year": 2018,
+      "value": 3111.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2018 | ... 3.111",
+      "note": "covers only business travel and employee commuting (footnote ****)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2018,
+      "value": 67233.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "TOPLAM TCO2E (KAPSAM 1 & 2) 67.233",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "scope1",
+      "year": 2017,
+      "value": 11835.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2017 | 11.835",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2017,
+      "value": 58628.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2017 | ... 58.628",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope3",
+      "year": 2017,
+      "value": 2494.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2017 | ... 2.494",
+      "note": "covers only business travel and employee commuting (footnote ****)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2017,
+      "value": 70463.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "TOPLAM TCO2E (KAPSAM 1 & 2) 70.463",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "scope1",
+      "year": 2016,
+      "value": 10924.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2016 | 10.924",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2016,
+      "value": 57259.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2016 | ... 57.259",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope3",
+      "year": 2016,
+      "value": 3181.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2016 | ... 3.181",
+      "note": "covers only business travel and employee commuting (footnote ****)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2016,
+      "value": 68183.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "TOPLAM TCO2E (KAPSAM 1 & 2) 68.183",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "scope1",
+      "year": 2015,
+      "value": 11763.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2015 | 11.763",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2015,
+      "value": 63874.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2015 | ... 63.874",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope3",
+      "year": 2015,
+      "value": 3571.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "2015 | ... 3.571",
+      "note": "covers only business travel and employee commuting (footnote ****)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2015,
+      "value": 75637.0,
+      "unit": "tCO2e",
+      "page": 2,
+      "as_printed": "TOPLAM TCO2E (KAPSAM 1 & 2) 75.637",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "energy",
+      "year": 2018,
+      "value": 158758.0,
+      "unit": "MWh",
+      "page": 1,
+      "as_printed": "Toplam Enerji Tüketimi (MWh) 158.758",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2019,
+      "value": 171172.0,
+      "unit": "MWh",
+      "page": 1,
+      "as_printed": "Toplam Enerji Tüketimi (MWh) 171.172",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2020,
+      "value": 141293.0,
+      "unit": "MWh",
+      "page": 1,
+      "as_printed": "Toplam Enerji Tüketimi (MWh) 141.293",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2021,
+      "value": 156800.0,
+      "unit": "MWh",
+      "page": 1,
+      "as_printed": "Toplam Enerji Tüketimi (MWh) 156.800",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 161320.0,
+      "unit": "MWh",
+      "page": 1,
+      "as_printed": "Toplam Enerji Tüketimi (MWh) 161.320",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 155334.0,
+      "unit": "MWh",
+      "page": 1,
+      "as_printed": "Toplam Enerji Tüketimi (MWh) 155.334",
+      "note": ""
+    }
+  ],
+  "targets": [],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: 8-page performance-indicator annex (EK 3) of the integrated annual report: dense multi-year tables, no narrative. Scope 2 reported as 0 for 2021-2023 because of I-REC purchases (method not labelled). Scope 3 is limited to travel/commuting. 'TOPLAM TCO2E' is scope 1+2. Energy table mixes litre/m3/ton/MWh rows and one row unit is misprinted 'MW'. Water is printed only as municipal water + rainwater (no total), waste only as hazardous / recyclable (no total): omitted. No targets in this annex."
+}

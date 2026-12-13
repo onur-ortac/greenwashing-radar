@@ -1,0 +1,215 @@
+{
+  "id": "akcansa-2023-tr",
+  "company": "Akçansa Çimento Sanayi ve Ticaret A.Ş.",
+  "country": "TR",
+  "sector": "cement",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://kap.org.tr/en/api/file/download/4028328d8e21d0ec018e9f0f278a2040",
+  "sha256": "b02ddaa03eff09e491de620e3e4b181012980d9d4ebc2d2a4814dc11f2bfe431",
+  "pages": 195,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 5764763.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Kapsam 1 Emisyonları ton CO2 5.764.763",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 5533084.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Kapsam 1 Emisyonları ton CO2 5.533.084",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 5309000.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Kapsam 1 Emisyonları ton CO2 5.309.000",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2021,
+      "value": 282151.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Kapsam 2 Emisyonları (Pazar Bazlı) ton CO2 282.151",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2022,
+      "value": 138070.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Kapsam 2 Emisyonları (Pazar Bazlı) 138.070",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 0.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Kapsam 2 Emisyonları (Pazar Bazlı) 0",
+      "note": "YEK-G renewable certificates"
+    },
+    {
+      "metric": "scope3",
+      "year": 2021,
+      "value": 567978.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Kapsam 3 Emisyonları ton CO2 567.978",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 1457047.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Kapsam 3 Emisyonları 1.457.047",
+      "note": "scope 3 categories expanded (footnote)"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 1718887.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Kapsam 3 Emisyonları 1.718.887",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2021,
+      "value": 6614892.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Toplam Sera Gazı Salımları ton CO2 6.614.892",
+      "note": "scope 1+2(market)+3"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 7128201.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Toplam Sera Gazı Salımları 7.128.201",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 7027887.0,
+      "unit": "tCO2e",
+      "page": 169,
+      "as_printed": "Toplam Sera Gazı Salımları 7.027.887",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2021,
+      "value": 7477177.0,
+      "unit": "MWh",
+      "page": 168,
+      "as_printed": "Toplam MWh 7.477.177",
+      "note": "same value printed as 7.477.176,00 in 'Toplam enerji tüketimi' row"
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 7304333.0,
+      "unit": "MWh",
+      "page": 168,
+      "as_printed": "Toplam MWh 7.304.333",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 7025916.0,
+      "unit": "MWh",
+      "page": 168,
+      "as_printed": "Toplam MWh 7.025.916",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2021,
+      "value": 2325345.0,
+      "unit": "m3",
+      "page": 169,
+      "as_printed": "Toplam m3 2.325.345",
+      "note": "Toplam Su Çekimi block; column header printed '202111' (footnote 11 glued to year)"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 2544173.0,
+      "unit": "m3",
+      "page": 169,
+      "as_printed": "Toplam m3 2.544.173",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 2467365.0,
+      "unit": "m3",
+      "page": 169,
+      "as_printed": "Toplam m3 2.467.365",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2021,
+      "value": 2146749.0,
+      "unit": "m3",
+      "page": 169,
+      "as_printed": "Toplam m3 2.146.749",
+      "note": "Toplam Tüketilen Su Miktarı block"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2022,
+      "value": 2329749.0,
+      "unit": "m3",
+      "page": 169,
+      "as_printed": "Toplam m3 2.329.749",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2023,
+      "value": 2277998.0,
+      "unit": "m3",
+      "page": 169,
+      "as_printed": "Toplam m3 2.277.998",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [],
+      "base_year": 2020,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 43,
+      "text": "2030 Sürdürülebilirlik Hedeflerimiz: CO2 emisyonları - net (kg/t çimentomsu) 2020: 753 -> 2030 Hedefi: 649"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: 195-page integrated annual report with a two-table-per-page performance annex (p168-169) where columns of two unrelated tables interleave. Footnote numbers glued to year headers (202111, 202214). Three water 'Toplam' rows (withdrawal / discharge / consumption) only distinguishable by block headers. Waste only as separate hazardous and non-hazardous totals (no grand total): omitted. The 2030 climate target is a target value (649 kg CO2/t cementitious vs 753 in 2020) with no printed percentage."
+}

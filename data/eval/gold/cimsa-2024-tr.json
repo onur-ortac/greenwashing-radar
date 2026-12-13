@@ -1,0 +1,213 @@
+{
+  "id": "cimsa-2024-tr",
+  "company": "Çimsa Çimento Sanayi ve Ticaret A.Ş.",
+  "country": "TR",
+  "sector": "cement",
+  "language": "tr",
+  "report_year": 2024,
+  "url": "https://kapatt.matriksdata.com/4028328d95959cc60195d85cf62645f1",
+  "sha256": "0b1d6d49820251ee73323a80e4217f4474f1283b3d494ba4d4c76e41f645a5b9",
+  "pages": 176,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 4750000.0,
+      "unit": "tCO2e",
+      "page": 98,
+      "as_printed": "Kapsam 1 Toplam Brüt Sera Gazı Emisyonu Miktarı (Tüm İş Kolları) milyon ton CO2 e/yıl 4,75",
+      "note": "Mt -> t"
+    },
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 4870000.0,
+      "unit": "tCO2e",
+      "page": 98,
+      "as_printed": "Kapsam 1 Toplam Brüt ... milyon ton 4,87",
+      "note": "Mt -> t; p20 prints 4.874.623 for 2024"
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 5122297.0,
+      "unit": "tCO2e",
+      "page": 20,
+      "as_printed": "Kapsam 1 Toplam Brüt Sera Gazı Emisyonu (ton CO2e / yıl) 2021 5.122.297",
+      "note": "base year, chart on p20"
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2023,
+      "value": 244518.0,
+      "unit": "tCO2e",
+      "page": 98,
+      "as_printed": "Kapsam 2 Toplam Sera Gazı Emisyonu Miktarı (Lokasyon bazlı) 244.518",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2024,
+      "value": 246362.0,
+      "unit": "tCO2e",
+      "page": 98,
+      "as_printed": "Kapsam 2 ... (Lokasyon bazlı) 246.362",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2023,
+      "value": 112818.0,
+      "unit": "tCO2e",
+      "page": 98,
+      "as_printed": "Kapsam 2 ... (Pazar bazlı) 112.818",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2024,
+      "value": 89069.0,
+      "unit": "tCO2e",
+      "page": 98,
+      "as_printed": "Kapsam 2 ... (Pazar bazlı) 89.069",
+      "note": "p20 chart prints 88.870 for 2024 (inconsistent)"
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2021,
+      "value": 324920.0,
+      "unit": "tCO2e",
+      "page": 20,
+      "as_printed": "Kapsam 2 Sera Gazı Emisyonu (Pazar bazlı) 2021 324.920",
+      "note": "base year, p20 chart"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 1250000.0,
+      "unit": "tCO2e",
+      "page": 98,
+      "as_printed": "Kapsam 3 Emisyonları milyon ton CO2 e/yıl 1,25",
+      "note": "Mt -> t"
+    },
+    {
+      "metric": "scope3",
+      "year": 2024,
+      "value": 2120000.0,
+      "unit": "tCO2e",
+      "page": 98,
+      "as_printed": "Kapsam 3 Emisyonları milyon ton 2,12",
+      "note": "Mt -> t"
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 6353919.0,
+      "unit": "MWh",
+      "page": 98,
+      "as_printed": "Toplam Enerji Tüketimi MWh 6.353.919",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2024,
+      "value": 6360983.0,
+      "unit": "MWh",
+      "page": 98,
+      "as_printed": "Toplam Enerji Tüketimi MWh 6.360.983",
+      "note": ""
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2023,
+      "value": 54.0,
+      "unit": "%",
+      "page": 98,
+      "as_printed": "Yenilenebilir Elektrik Enerjisi Kullanım Oranı (Pazar Bazlı) % 54",
+      "note": "electricity only; location-based 7%"
+    },
+    {
+      "metric": "renewable_share",
+      "year": 2024,
+      "value": 63.0,
+      "unit": "%",
+      "page": 98,
+      "as_printed": "Yenilenebilir Elektrik Enerjisi Kullanım Oranı (Pazar Bazlı) % 63",
+      "note": "electricity only; location-based 8%"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 2408000.0,
+      "unit": "m3",
+      "page": 99,
+      "as_printed": "Kaynak Bazında Toplam Yıllık Çekilen Su Miktarı milyon L 2.408",
+      "note": "million litres = ML -> m3 (x1000)"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2024,
+      "value": 2328000.0,
+      "unit": "m3",
+      "page": 99,
+      "as_printed": "Kaynak Bazında Toplam Yıllık Çekilen Su Miktarı milyon L 2.328",
+      "note": "ML -> m3"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2023,
+      "value": 2408000.0,
+      "unit": "m3",
+      "page": 99,
+      "as_printed": "Toplam Yıllık Su Tüketimi milyon L 2.408",
+      "note": "ML -> m3"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2024,
+      "value": 2295000.0,
+      "unit": "m3",
+      "page": 99,
+      "as_printed": "Toplam Yıllık Su Tüketimi milyon L 2.295",
+      "note": "ML -> m3"
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1"
+      ],
+      "target_pct": 39.3,
+      "base_year": 2021,
+      "target_year": 2033,
+      "intensity": true,
+      "page": 20,
+      "text": "2021 baz yılına kıyasla ... çimentomsu ürün emisyon yoğunluğunu Kapsam 1'de %39,3, Kapsam 2'de %86,8 azaltma hedefimiz (SBTi validated; transition chart to 2033)"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope2"
+      ],
+      "target_pct": 86.8,
+      "base_year": 2021,
+      "target_year": 2033,
+      "intensity": true,
+      "page": 20,
+      "text": "Kapsam 2'de %86,8 azaltma hedefimiz"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_year": 2050,
+      "page": 92,
+      "text": "Kapsam 1 ve Kapsam 2 spesifik sera gazı ürün emisyon yoğunluğu ... 2050: Net Sıfır"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: TSRS-style integrated report. Scope 1 and 3 in the annex are in million tonnes with decimal comma (4,75), while scope 2 is in tonnes; p20 chart gives slightly different precise values (scope 1 2024 4.874.623; scope 2 market 2024 88.870 vs annex 89.069). Water in 'milyon L'. Row labels wrap across lines so (Lokasyon bazlı)/(Pazar bazlı) qualifiers detach from values in layout extraction. Waste only as hazardous and non-hazardous (no total): omitted. Target-year 2033 comes from the transition-plan chart axis; target table on p92 additionally gives intensity milestones 2030=623, 2035=441 kg CO2/t (Scope 1+2)."
+}

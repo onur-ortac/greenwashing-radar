@@ -1,0 +1,243 @@
+{
+  "id": "anadoluefes-2023-tr",
+  "company": "Anadolu Efes Biracılık ve Malt Sanayii A.Ş.",
+  "country": "TR",
+  "sector": "beverages",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://kap.org.tr/en/api/file/download/4028328c90effe4e01910279b6d44bf1",
+  "sha256": "756e93d7b05ae871c96afc243f36074bf984291240f4d4fca83a1640a98aec1b",
+  "pages": 132,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 218231.0,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Kapsam 1 Toplam 218.231",
+      "note": "2022 differs on p87 (216.351)"
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 218128.0,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Kapsam 1 Toplam 218.128",
+      "note": "2022 differs on p87 (216.351)"
+    },
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 217090.0,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Kapsam 1 Toplam 217.090",
+      "note": "2022 differs on p87 (216.351)"
+    },
+    {
+      "metric": "scope2",
+      "year": 2021,
+      "value": 182079.0,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Kapsam 2 Toplam 182.079",
+      "note": "method not specified; 2022 differs on p87 (137.338)"
+    },
+    {
+      "metric": "scope2",
+      "year": 2022,
+      "value": 135525.0,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Kapsam 2 Toplam 135.525",
+      "note": "method not specified; 2022 differs on p87 (137.338)"
+    },
+    {
+      "metric": "scope2",
+      "year": 2023,
+      "value": 132912.0,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Kapsam 2 Toplam 132.912",
+      "note": "method not specified; 2022 differs on p87 (137.338)"
+    },
+    {
+      "metric": "scope3",
+      "year": 2021,
+      "value": 525484.32,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Kapsam 3 525.484,32",
+      "note": "includes negative category values (waste, upstream logistics in 2021)"
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 580053.06,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Kapsam 3 580.053,06",
+      "note": "includes negative category values (waste, upstream logistics in 2021)"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 539645.0,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Kapsam 3 539.645",
+      "note": "includes negative category values (waste, upstream logistics in 2021)"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2021,
+      "value": 925871.1,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Toplam 925.871,1",
+      "note": "scope 1+2+3"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 933741.9,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Toplam 933.741,9",
+      "note": "scope 1+2+3"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 889647.0,
+      "unit": "tCO2e",
+      "page": 104,
+      "as_printed": "Toplam 889.647",
+      "note": "scope 1+2+3"
+    },
+    {
+      "metric": "energy",
+      "year": 2021,
+      "value": 1434475.0,
+      "unit": "MWh",
+      "page": 103,
+      "as_printed": "Toplam Enerji Tüketimi 1.434.475",
+      "note": "MWh (unit stated on p77)"
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 1557410.0,
+      "unit": "MWh",
+      "page": 103,
+      "as_printed": "Toplam Enerji Tüketimi 1.557.410",
+      "note": "MWh (unit stated on p77)"
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 1431293.0,
+      "unit": "MWh",
+      "page": 103,
+      "as_printed": "Toplam Enerji Tüketimi 1.431.293",
+      "note": "MWh (unit stated on p77)"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2021,
+      "value": 14452477.0,
+      "unit": "m3",
+      "page": 104,
+      "as_printed": "Su Çekimi 14.452.477",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 12538719.0,
+      "unit": "m3",
+      "page": 104,
+      "as_printed": "Su Çekimi 12.538.719",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 13354100.0,
+      "unit": "m3",
+      "page": 104,
+      "as_printed": "Su Çekimi 13.354.100",
+      "note": ""
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2021,
+      "value": 14452477.0,
+      "unit": "m3",
+      "page": 104,
+      "as_printed": "Su Tüketimi 14.452.477",
+      "note": "printed identical to withdrawal"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2022,
+      "value": 12538719.0,
+      "unit": "m3",
+      "page": 104,
+      "as_printed": "Su Tüketimi 12.538.719",
+      "note": "printed identical to withdrawal"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2023,
+      "value": 13354100.0,
+      "unit": "m3",
+      "page": 104,
+      "as_printed": "Su Tüketimi 13.354.100",
+      "note": "printed identical to withdrawal"
+    },
+    {
+      "metric": "waste",
+      "year": 2021,
+      "value": 639141.0,
+      "unit": "t",
+      "page": 104,
+      "as_printed": "Toplam Atık Miktarı 639.141",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 544577.0,
+      "unit": "t",
+      "page": 104,
+      "as_printed": "Toplam Atık Miktarı 544.577",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 520351.0,
+      "unit": "t",
+      "page": 104,
+      "as_printed": "Toplam Atık Miktarı 520.351",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_year": 2030,
+      "page": 76,
+      "text": "Anadolu Efes olarak kendi operasyonlarımızdan kaynaklı emisyonlarımızda 2030 yılında net sıfır olmayı hedefliyoruz."
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: annex tables (p103-104) side by side; 2022 scope 1/2 differ between the KPI summary (p87: 216.351 / 137.338) and the annex (218.128 / 135.525) - gold uses the annex. Water withdrawal does not equal the sum of its printed sources and the 'consumption' row repeats withdrawal. Scope 3 categories include negative values. Energy unit is not on the annex row (MWh per p77). Bilingual twin report exists (English version)."
+}

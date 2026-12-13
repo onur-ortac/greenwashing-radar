@@ -806,6 +806,112 @@ def extract_renewable_prose(doc: Document) -> list[Candidate]:
     return out
 
 
+_YEAR_ROW_CELL = re.compile(r"^(?:FY\s?)?((?:19|20)\d{2})\*{0,3}$", re.I)
+_NUM_WORD = re.compile(r"^-?%?\(?\d[\d.,]*\)?%?\**$")
+
+
+def _year_row(words) -> int | None:
+    """Year of a transposed-table row ('2023 | 18.073 | 0 | 11.445'), else None."""
+    if len(words) < 3:
+        return None
+    m = _YEAR_ROW_CELL.match(words[0][2].strip())
+    if not m:
+        return None
+    if (
+        sum(
+            bool(_NUM_WORD.match(w[2].strip()) or PLACEHOLDER.match(w[2].strip()))
+            for w in words[1:]
+        )
+        < 2
+    ):
+        return None
+    if any(re.search(r"[A-Za-zÇĞİŞÖÜçğışöü]{3,}", w[2]) for w in words[1:]):
+        return None
+    return int(m.group(1))
+
+
+def extract_transposed(page, lang: str) -> list[Candidate]:
+    """Tables with years as rows and metrics as columns.
+
+    KAPSAM 1 | KAPSAM 2 | KAPSAM 3 | TOPLAM (KAPSAM 1 & 2)
+    2023     | 18.073   | 0        | 11.445 | 18.073
+    Column labels are rebuilt from the header words above each column (by x position).
+    """
+    boxes = page.boxes or []
+    lines = page.lines or []
+    out: list[Candidate] = []
+    i = 0
+    while i < min(len(lines), len(boxes)):
+        if _year_row(boxes[i]) is None:
+            i += 1
+            continue
+        start = i
+        rows = []
+        while i < min(len(lines), len(boxes)) and (y := _year_row(boxes[i])) is not None:
+            rows.append((y, boxes[i]))
+            i += 1
+        if len(rows) < 2 or len({y for y, _ in rows}) != len(rows):
+            continue
+        # column centres from the data rows
+        first = rows[0][1]
+        year_x1 = first[0][1]
+        cols = sorted((w[0] + w[1]) / 2 for w in first[1:])
+        if len(cols) < 2:
+            continue
+        spacing = min(b - a for a, b in zip(cols, cols[1:], strict=False))
+        tol = max(0.5 * spacing, 8)
+        # header words: up to 5 lines above the block, stop at another data row
+        hdr_words = []
+        for j in range(start - 1, max(-1, start - 6), -1):
+            if j >= len(boxes) or _year_row(boxes[j]) is not None:
+                break
+            hdr_words = list(boxes[j]) + hdr_words
+        labels = []
+        for c in cols:
+            ws = [w for w in hdr_words if w[0] > year_x1 and abs((w[0] + w[1]) / 2 - c) <= tol]
+            labels.append(" ".join(w[2] for w in ws))
+        for c, text in zip(cols, labels, strict=True):
+            if not text:
+                continue
+            hit = _match_label(text)
+            if hit is None:
+                continue
+            metric = hit[0]
+            if REJECT.search(text) or "%" in text:
+                continue
+            canon = CANONICAL_UNIT[metric]
+            if canon == "%":
+                continue
+            unit = find_unit(text, canon)
+            if unit is None:
+                if canon != "tCO2e":
+                    continue
+                unit = ("tCO2e", 1.0, "")
+            conf = 0.75 if hit[1].re is not SCOPE12 else 0.55
+            for year, ws in rows:
+                for w in ws[1:]:
+                    t = w[2].strip().rstrip("*")
+                    if abs((w[0] + w[1]) / 2 - c) > tol or not _NUM_WORD.match(t) or "%" in t:
+                        continue
+                    v = parse_number(t, lang)
+                    if v is None or v < 0:
+                        continue
+                    out.append(
+                        Candidate(
+                            metric,
+                            year,
+                            v * unit[1],
+                            unit[0],
+                            page.number,
+                            f"{text} | {year} | {t}",
+                            t,
+                            unit[2],
+                            conf,
+                        )
+                    )
+    return out
+
+
 def extract_candidates(doc: Document) -> list[Candidate]:
     cands: list[Candidate] = []
     for page in doc.pages:
@@ -814,6 +920,8 @@ def extract_candidates(doc: Document) -> list[Candidate]:
             cands.extend(
                 extract_from_line(lines, i, page.number, doc.language, page.text, page.boxes)
             )
+    for page in doc.pages:
+        cands.extend(extract_transposed(page, doc.language))
     cands.extend(extract_prose(doc))
     cands.extend(extract_year_value_prose(doc))
     cands.extend(extract_renewable_prose(doc))

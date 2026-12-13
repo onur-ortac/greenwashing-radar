@@ -1,0 +1,193 @@
+{
+  "id": "kalekim-2023-tr",
+  "company": "Kalekim Kimyevi Maddeler Sanayi ve Ticaret A.Ş.",
+  "country": "TR",
+  "sector": "chemicals",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://kap.org.tr/tr/api/file/download/4028328c8f3f759b018fe8e3c7252725",
+  "sha256": "bb81108bd0224f0a6969a05f74588e4ddc783da7686806188a339546656d129a",
+  "pages": 74,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 835.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Kapsam 1 835",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 944.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Kapsam 1 944",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 910.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Kapsam 1 910",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2021,
+      "value": 3579.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Kapsam 2 3.579",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope2",
+      "year": 2022,
+      "value": 3059.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Kapsam 2 3.059",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2023,
+      "value": 3532.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Kapsam 2 3.532",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2021,
+      "value": 7908.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Kapsam 3 7.908",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2022,
+      "value": 6354.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Kapsam 3 6.354",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 8234.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Kapsam 3 8.234",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2021,
+      "value": 12322.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Toplam Sera Gazı Emisyonları (ton CO2e) 12.322",
+      "note": "scope 1+2+3"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 10357.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Toplam Sera Gazı Emisyonları (ton CO2e) 10.357",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 12676.0,
+      "unit": "tCO2e",
+      "page": 68,
+      "as_printed": "Toplam Sera Gazı Emisyonları (ton CO2e) 12.676",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2021,
+      "value": 55127.0,
+      "unit": "m3",
+      "page": 68,
+      "as_printed": "Kaynağına Göre Su Çekimi 55.127",
+      "note": "m3 (unit on sub-rows)"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 46537.0,
+      "unit": "m3",
+      "page": 68,
+      "as_printed": "Kaynağına Göre Su Çekimi 46.537",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 36157.0,
+      "unit": "m3",
+      "page": 68,
+      "as_printed": "Kaynağına Göre Su Çekimi 36.157",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2021,
+      "value": 1416.29,
+      "unit": "t",
+      "page": 68,
+      "as_printed": "Toplam Atık Miktarı (ton) 1.416,29",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 943.11,
+      "unit": "t",
+      "page": 68,
+      "as_printed": "Toplam Atık Miktarı (ton) 943,11",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 882.16,
+      "unit": "t",
+      "page": 68,
+      "as_printed": "Toplam Atık Miktarı (ton) 882,16",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_pct": 35,
+      "base_year": 2015,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 22,
+      "text": "2030 yılına kadar sera gazı salımlarımızı %35 azaltmak (Baz Yıl 2015) — KPI: Kapsam 1,2,3 Baz yıla göre azaltma (%)"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: two-column performance table where left and right tables interleave line by line in text extraction (e.g. 'Kapsam 1 835 944 910 100 100 100' merges scope 1 with an ISO-14064 coverage % row); superscript m3 split into 'm ) 3'. Mixed decimal comma (1.416,29) and thousands dot. Only electricity (indirect) energy is totalled, so energy is omitted."
+}

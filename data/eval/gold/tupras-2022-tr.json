@@ -1,0 +1,333 @@
+{
+  "id": "tupras-2022-tr",
+  "company": "Türkiye Petrol Rafinerileri A.Ş. (Tüpraş)",
+  "country": "TR",
+  "sector": "oil_refining",
+  "language": "tr",
+  "report_year": 2022,
+  "url": "https://kap.org.tr/en/api/file/download/4028328c887d111a0188b04ef3107609",
+  "sha256": "c73e2cfbad6a3309bf7197131ccc5192695883b0203ec694dfaea8342076ef94",
+  "pages": 105,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2018,
+      "value": 6103645.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 1 Sera Gazı Emisyonları (ton CO₂e/yıl) 6.103.645",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2019,
+      "value": 6172574.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 1 Sera Gazı Emisyonları (ton CO₂e/yıl) 6.172.574",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2020,
+      "value": 5724407.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 1 Sera Gazı Emisyonları (ton CO₂e/yıl) 5.724.407",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2021,
+      "value": 5865652.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 1 Sera Gazı Emisyonları (ton CO₂e/yıl) 5.865.652",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2022,
+      "value": 6396648.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 1 Sera Gazı Emisyonları (ton CO₂e/yıl) 6.396.648",
+      "note": ""
+    },
+    {
+      "metric": "scope2",
+      "year": 2018,
+      "value": 37872.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 2 Sera Gazı Emisyonları (ton CO₂e/yıl) 37.872",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope2",
+      "year": 2019,
+      "value": 32943.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 2 Sera Gazı Emisyonları (ton CO₂e/yıl) 32.943",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope2",
+      "year": 2020,
+      "value": 24518.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 2 Sera Gazı Emisyonları (ton CO₂e/yıl) 24.518",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope2",
+      "year": 2021,
+      "value": 48403.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 2 Sera Gazı Emisyonları (ton CO₂e/yıl) 48.403",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope2",
+      "year": 2022,
+      "value": 55625.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 2 Sera Gazı Emisyonları (ton CO₂e/yıl) 55.625",
+      "note": "method not specified"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2018,
+      "value": 6141517.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 1 ve Kapsam 2 Sera Gazı Emisyonları (ton CO₂e/yıl) 6.141.517",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2019,
+      "value": 6205517.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 1 ve Kapsam 2 Sera Gazı Emisyonları (ton CO₂e/yıl) 6.205.517",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2020,
+      "value": 5748925.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 1 ve Kapsam 2 Sera Gazı Emisyonları (ton CO₂e/yıl) 5.748.925",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2021,
+      "value": 5914055.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 1 ve Kapsam 2 Sera Gazı Emisyonları (ton CO₂e/yıl) 5.914.055",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2022,
+      "value": 6452273.0,
+      "unit": "tCO2e",
+      "page": 83,
+      "as_printed": "Kapsam 1 ve Kapsam 2 Sera Gazı Emisyonları (ton CO₂e/yıl) 6.452.273",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "energy",
+      "year": 2018,
+      "value": 25534648.7,
+      "unit": "MWh",
+      "page": 82,
+      "as_printed": "Toplam Enerji Tüketimi (TJ) 91.924",
+      "note": "TJ -> MWh (x277.78)"
+    },
+    {
+      "metric": "energy",
+      "year": 2019,
+      "value": 26822436.8,
+      "unit": "MWh",
+      "page": 82,
+      "as_printed": "Toplam Enerji Tüketimi (TJ) 96.560",
+      "note": "TJ -> MWh (x277.78)"
+    },
+    {
+      "metric": "energy",
+      "year": 2020,
+      "value": 24009636.5,
+      "unit": "MWh",
+      "page": 82,
+      "as_printed": "Toplam Enerji Tüketimi (TJ) 86.434",
+      "note": "TJ -> MWh (x277.78)"
+    },
+    {
+      "metric": "energy",
+      "year": 2021,
+      "value": 24179082.3,
+      "unit": "MWh",
+      "page": 82,
+      "as_printed": "Toplam Enerji Tüketimi (TJ) 87.044",
+      "note": "TJ -> MWh (x277.78)"
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 25465759.3,
+      "unit": "MWh",
+      "page": 82,
+      "as_printed": "Toplam Enerji Tüketimi (TJ) 91.676",
+      "note": "TJ -> MWh (x277.78)"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2018,
+      "value": 29900000.0,
+      "unit": "m3",
+      "page": 82,
+      "as_printed": "Toplam Su Tüketimi (milyon m3) 29,9",
+      "note": "million m3 -> m3; labelled consumption but equals the sum of sources (surface + municipal + treated municipal wastewater), i.e. effectively withdrawal; 'Toplam Ham Su Tüketimi' (raw water only) is a separate row"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2019,
+      "value": 29600000.0,
+      "unit": "m3",
+      "page": 82,
+      "as_printed": "Toplam Su Tüketimi (milyon m3) 29,6",
+      "note": "million m3 -> m3; labelled consumption but equals the sum of sources (surface + municipal + treated municipal wastewater), i.e. effectively withdrawal; 'Toplam Ham Su Tüketimi' (raw water only) is a separate row"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2020,
+      "value": 23800000.0,
+      "unit": "m3",
+      "page": 82,
+      "as_printed": "Toplam Su Tüketimi (milyon m3) 23,8",
+      "note": "million m3 -> m3; labelled consumption but equals the sum of sources (surface + municipal + treated municipal wastewater), i.e. effectively withdrawal; 'Toplam Ham Su Tüketimi' (raw water only) is a separate row"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2021,
+      "value": 26300000.0,
+      "unit": "m3",
+      "page": 82,
+      "as_printed": "Toplam Su Tüketimi (milyon m3) 26,3",
+      "note": "million m3 -> m3; labelled consumption but equals the sum of sources (surface + municipal + treated municipal wastewater), i.e. effectively withdrawal; 'Toplam Ham Su Tüketimi' (raw water only) is a separate row"
+    },
+    {
+      "metric": "water_consumption",
+      "year": 2022,
+      "value": 27100000.0,
+      "unit": "m3",
+      "page": 82,
+      "as_printed": "Toplam Su Tüketimi (milyon m3) 27,1",
+      "note": "million m3 -> m3; labelled consumption but equals the sum of sources (surface + municipal + treated municipal wastewater), i.e. effectively withdrawal; 'Toplam Ham Su Tüketimi' (raw water only) is a separate row"
+    },
+    {
+      "metric": "waste",
+      "year": 2018,
+      "value": 32646.0,
+      "unit": "t",
+      "page": 82,
+      "as_printed": "Toplam Atık Miktarı (ton) 32.646",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2019,
+      "value": 34433.0,
+      "unit": "t",
+      "page": 82,
+      "as_printed": "Toplam Atık Miktarı (ton) 34.433",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2020,
+      "value": 20372.0,
+      "unit": "t",
+      "page": 82,
+      "as_printed": "Toplam Atık Miktarı (ton) 20.372",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2021,
+      "value": 25019.0,
+      "unit": "t",
+      "page": 82,
+      "as_printed": "Toplam Atık Miktarı (ton) 25.019",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 22100.0,
+      "unit": "t",
+      "page": 82,
+      "as_printed": "Toplam Atık Miktarı (ton) 22.100",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 27,
+      "base_year": 2017,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 15,
+      "text": "Kapsam 1 ve 2 emisyonlarını 2017’ye göre 2030’da %27, 2035’te %35, 2040’ta %49 azaltmayı"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 35,
+      "base_year": 2017,
+      "target_year": 2035,
+      "intensity": false,
+      "page": 15,
+      "text": "Kapsam 1 ve 2 emisyonlarını 2017’ye göre 2030’da %27, 2035’te %35, 2040’ta %49 azaltmayı"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 49,
+      "base_year": 2017,
+      "target_year": 2040,
+      "intensity": false,
+      "page": 15,
+      "text": "Kapsam 1 ve 2 emisyonlarını 2017’ye göre 2030’da %27, 2035’te %35, 2040’ta %49 azaltmayı"
+    },
+    {
+      "type": "carbon_neutral",
+      "scopes": [],
+      "target_year": 2050,
+      "page": 15,
+      "text": "2050’de karbon nötr bir enerji şirketi olarak faaliyetlerini sürdürmeyi"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: two unrelated five-year tables side by side on each annex page (operational/economic left, environmental right), so rows interleave; energy in TJ (91.676 TJ), water in million m3 with decimal comma, negative electricity values (-179, -95 TJ: net exporter). Two water 'consumption' rows (raw water vs total incl. reclaimed municipal wastewater). No scope 3 in the annex."
+}

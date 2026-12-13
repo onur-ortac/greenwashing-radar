@@ -1,0 +1,97 @@
+{
+  "id": "oyakcimento-2023-tr",
+  "company": "OYAK Çimento Fabrikaları A.Ş.",
+  "country": "TR",
+  "sector": "cement",
+  "language": "tr",
+  "report_year": 2023,
+  "url": "https://kap.org.tr/en/api/file/download/4028328c8ff3a6770190121f4e2f45a5",
+  "sha256": "e5ab5809349aa56dac583e4967b5f866e53bb1bf7fbaf35494e1b5f478a6d6bf",
+  "pages": 45,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2023,
+      "value": 7712391.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 1 7.712.391",
+      "note": "chart label says 'Ton CO2'"
+    },
+    {
+      "metric": "scope2",
+      "year": 2023,
+      "value": 449916.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 2 449.916",
+      "note": "method not specified"
+    },
+    {
+      "metric": "scope3",
+      "year": 2023,
+      "value": 2374905.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 3 2.374.905",
+      "note": ""
+    },
+    {
+      "metric": "total_ghg",
+      "year": 2023,
+      "value": 8162307.0,
+      "unit": "tCO2e",
+      "page": 30,
+      "as_printed": "Kapsam 1 ve 2 emisyonlarımız 8.162.307 ton CO2",
+      "note": "scope 1+2 only"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2021,
+      "value": 12394376.0,
+      "unit": "m3",
+      "page": 29,
+      "as_printed": "Toplam Su Kullanım Miktarı 12.394.376",
+      "note": "labelled 'total water use' by source (includes 9.7-17.9 million m3 seawater for cooling); equals withdrawal by source"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2022,
+      "value": 12427806.0,
+      "unit": "m3",
+      "page": 29,
+      "as_printed": "Toplam Su Kullanım Miktarı 12.427.806",
+      "note": "as above"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2023,
+      "value": 19953071.0,
+      "unit": "m3",
+      "page": 29,
+      "as_printed": "Toplam Su Kullanım Miktarı 19.953.071",
+      "note": "as above"
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [],
+      "target_pct": 22.8,
+      "base_year": 2021,
+      "target_year": 2030,
+      "intensity": true,
+      "page": 16,
+      "text": "2021 yılı baz yıl alınarak Bilimsel Hedefler Girişimi Platformunda 2030 yılı emisyonlarının %22,8 azaltımı taahhüt edilmiştir. (p2 breaks it down per product: ürün başına %3,6 + %5,9 + %7,9 + %5,4)"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [],
+      "target_year": 2050,
+      "page": 16,
+      "text": "2050 - “NET SIFIR” CO2 emisyonu hedeflenmektedir."
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: graphic-heavy integrated report; scope figures sit in a chart side-panel next to an unlabelled bar chart (7,9 7,8 7,7 8,0 Mt). Water table mixes seawater cooling with freshwater; 2021 and 2022 columns repeat identical values for several rows (61.882, 9.726.730, 120.256), possibly a copy error in the report. No total energy figure printed (only kWh/ton intensities). The 22.8% target is per unit of product (intensity) per p2."
+}

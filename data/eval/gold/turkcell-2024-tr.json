@@ -1,0 +1,187 @@
+{
+  "id": "turkcell-2024-tr",
+  "company": "Turkcell İletişim Hizmetleri A.Ş.",
+  "country": "TR",
+  "sector": "telecom",
+  "language": "tr",
+  "report_year": 2024,
+  "url": "https://kap.org.tr/tr/api/file/download/4028328d950b60870195869e1f225f0a",
+  "sha256": "55feb9f9f88dc7b16b37bd5b339bf53f8a2d7a73c6c7d1f31ec3cdfc23fd33b4",
+  "pages": 191,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 10654.99,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "Kategori 1 10.654,99 tCO2e",
+      "note": "group total incl. subsidiaries (domestic 7.334,46 + abroad 3.320,53); gross, before offsets"
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2024,
+      "value": 453087.63,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "Kategori 2 453.087,63 tCO2e",
+      "note": "location-based (domestic 440.969,41 + abroad 12.118,22)"
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2024,
+      "value": 0.0,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "0 tCO2e kadarı elektrik tüketimi kaynaklı dolaylı emisyon (Kategori 2)",
+      "note": "after YEK-G / Gold Standard certificates"
+    },
+    {
+      "metric": "scope3",
+      "year": 2024,
+      "value": 250820.34,
+      "unit": "tCO2e",
+      "page": 95,
+      "as_printed": "Kategori 3 250.820,34 tCO2e",
+      "note": "ISO 14064 categories 3-6"
+    },
+    {
+      "metric": "energy",
+      "year": 2021,
+      "value": 1034445.2,
+      "unit": "MWh",
+      "page": 96,
+      "as_printed": "Toplam 3.723.973,07",
+      "note": "GJ -> MWh (x0.27778); Türkiye operations"
+    },
+    {
+      "metric": "energy",
+      "year": 2022,
+      "value": 1139141.4,
+      "unit": "MWh",
+      "page": 96,
+      "as_printed": "Toplam 4.100.876,3",
+      "note": "GJ -> MWh"
+    },
+    {
+      "metric": "energy",
+      "year": 2023,
+      "value": 1086420.2,
+      "unit": "MWh",
+      "page": 96,
+      "as_printed": "Toplam 3.911.081,5",
+      "note": "GJ -> MWh"
+    },
+    {
+      "metric": "energy",
+      "year": 2024,
+      "value": 1182087.9,
+      "unit": "MWh",
+      "page": 96,
+      "as_printed": "Toplam 4.255.482,22",
+      "note": "GJ -> MWh"
+    },
+    {
+      "metric": "waste",
+      "year": 2020,
+      "value": 3698.0,
+      "unit": "t",
+      "page": 98,
+      "as_printed": "Toplam 3.698",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2021,
+      "value": 3500.0,
+      "unit": "t",
+      "page": 98,
+      "as_printed": "Toplam 3.500",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2022,
+      "value": 2651.0,
+      "unit": "t",
+      "page": 98,
+      "as_printed": "Toplam 2.651",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2023,
+      "value": 13820.0,
+      "unit": "t",
+      "page": 98,
+      "as_printed": "Toplam 13.820",
+      "note": ""
+    },
+    {
+      "metric": "waste",
+      "year": 2024,
+      "value": 6985.0,
+      "unit": "t",
+      "page": 98,
+      "as_printed": "Toplam 6.985",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_pct": 50.47,
+      "base_year": 2020,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 93,
+      "text": "2020 baz yılına göre, 2030 yılına kadar mutlak Kapsam 1 ve Kapsam 2 sera gazı emisyonlarını %50,47 ... azaltmayı hedefliyoruz"
+    },
+    {
+      "type": "reduction",
+      "scopes": [
+        "scope3"
+      ],
+      "target_pct": 25,
+      "base_year": 2020,
+      "target_year": 2030,
+      "intensity": false,
+      "page": 93,
+      "text": "Kapsam 3 emisyonlarını ise %25 oranında azaltmayı hedefliyoruz"
+    },
+    {
+      "type": "renewable",
+      "scopes": [],
+      "target_pct": 100,
+      "page": 93,
+      "text": "Nihai hedefimiz ise enerji tüketimimizin %100’ünü yenilenebilir enerji kaynaklarından karşılamak"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2"
+      ],
+      "target_year": 2050,
+      "page": 93,
+      "text": "2050 yılına kadar operasyonlarımızdan kaynaklanan emisyonları net sıfır düzeyine ulaştırmaktır"
+    },
+    {
+      "type": "net_zero",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "target_year": 2050,
+      "page": 92,
+      "text": "2050 yılına kadar tüm değer zincirimizde net sıfır emisyona ulaşma hedefimiz"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: 4-column magazine layout (pdftotext interleaves columns), emissions given only in running text with ISO 14064 'Kategori' terms instead of Scope, subscript 'e' of tCO2e split onto the next line. Scope 1 and market-based scope 2 are offset to '0' by certificates: gross values are labelled. Emission chart for 2023 has unlabeled values (8.213,45 / 413.620,57 / 236.237,92) and is not labelled. Waste table rows lost their sub-labels (two 'Geri Dönüşüm' rows) but the Toplam row is clear. Water: only WUE ratio printed. The renewable target has no explicit year."
+}

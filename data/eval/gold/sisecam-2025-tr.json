@@ -1,0 +1,137 @@
+{
+  "id": "sisecam-2025-tr",
+  "company": "Türkiye Şişe ve Cam Fabrikaları A.Ş. (Şişecam)",
+  "country": "TR",
+  "sector": "glass_chemicals",
+  "language": "tr",
+  "report_year": 2025,
+  "url": "https://kap.org.tr/tr/api/file/download/4028328c9f52dc40019ffec3c61f2429",
+  "sha256": "b1fc2ff750d001c14ec4cadbf4d51473981d9d0e7aa31b1bf3bf70662463058b",
+  "pages": 62,
+  "kpis": [
+    {
+      "metric": "scope1",
+      "year": 2024,
+      "value": 7190470.0,
+      "unit": "tCO2e",
+      "page": 42,
+      "as_printed": "Kapsam 1 Emisyon Miktarı 7.190.470",
+      "note": ""
+    },
+    {
+      "metric": "scope1",
+      "year": 2025,
+      "value": 6935988.0,
+      "unit": "tCO2e",
+      "page": 42,
+      "as_printed": "Kapsam 1 Emisyon Miktarı 6.935.988",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2024,
+      "value": 1057457.0,
+      "unit": "tCO2e",
+      "page": 42,
+      "as_printed": "Kapsam 2 Emisyon Miktarı (tCO2e) – Lokasyon 1.057.457",
+      "note": ""
+    },
+    {
+      "metric": "scope2_location",
+      "year": 2025,
+      "value": 983708.0,
+      "unit": "tCO2e",
+      "page": 42,
+      "as_printed": "Kapsam 2 Emisyon Miktarı (tCO2e) – Lokasyon 983.708",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2024,
+      "value": 982172.0,
+      "unit": "tCO2e",
+      "page": 42,
+      "as_printed": "Kapsam 2 Emisyon Miktarı (tCO2e) – Piyasa 982.172",
+      "note": ""
+    },
+    {
+      "metric": "scope2_market",
+      "year": 2025,
+      "value": 405479.0,
+      "unit": "tCO2e",
+      "page": 42,
+      "as_printed": "Kapsam 2 Emisyon Miktarı (tCO2e) – Piyasa 405.479",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2024,
+      "value": 4953612.0,
+      "unit": "tCO2e",
+      "page": 43,
+      "as_printed": "Kapsam 3 Emisyon Miktarı (tCO2e) 4.953.612",
+      "note": ""
+    },
+    {
+      "metric": "scope3",
+      "year": 2025,
+      "value": 5073368.0,
+      "unit": "tCO2e",
+      "page": 43,
+      "as_printed": "Kapsam 3 Emisyon Miktarı (tCO2e) 5.073.368",
+      "note": ""
+    },
+    {
+      "metric": "energy",
+      "year": 2024,
+      "value": 25218846.5,
+      "unit": "MWh",
+      "page": 45,
+      "as_printed": "Toplam Enerji Tüketimi (GJ) 90.787.121",
+      "note": "GJ -> MWh (x0.27778); Grup Konsolide column"
+    },
+    {
+      "metric": "energy",
+      "year": 2025,
+      "value": 24507344.7,
+      "unit": "MWh",
+      "page": 45,
+      "as_printed": "Toplam Enerji Tüketimi (GJ) 88.225.735",
+      "note": "GJ -> MWh"
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2024,
+      "value": 53602391.0,
+      "unit": "m3",
+      "page": 46,
+      "as_printed": "Toplam Su Çekimi Miktarı 53.602.391",
+      "note": ""
+    },
+    {
+      "metric": "water_withdrawal",
+      "year": 2025,
+      "value": 50275692.0,
+      "unit": "m3",
+      "page": 46,
+      "as_printed": "Toplam Su Çekimi Miktarı 50.275.692",
+      "note": ""
+    }
+  ],
+  "targets": [
+    {
+      "type": "carbon_neutral",
+      "scopes": [
+        "scope1",
+        "scope2",
+        "scope3"
+      ],
+      "base_year": 2024,
+      "target_year": 2050,
+      "page": 39,
+      "text": "Karbon Nötr — Kapsam 1, Kapsam 2 (Piyasa Temelli), Kapsam 3 Emisyon Miktarı; Baz Yıl 2024; Hedef Yılı 2050"
+    }
+  ],
+  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "notes": "Hard case: TSRS (Turkish ISSB) report. Group tables have 2024 and 2025 group columns followed by seven business-segment columns for 2025, so segment values sit on the same line; the second scope 2 row label (market-based) is only distinguishable by order (location first). Glued footnote in scope 3 category 11 ('990.0962' = 990.096 + note 2). The headline climate target is 'carbon neutral 2050' with no interim % target; other quantified targets (renewable MWp capacity, clean water intensity) are not climate % targets. Waste is not reported as a total."
+}
