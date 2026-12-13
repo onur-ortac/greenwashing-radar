@@ -6,7 +6,7 @@
     "kpi_precision": 0.867,
     "reporting_year_kpi_accuracy": 0.667,
     "target_recall": 0.8,
-    "target_precision": 0.471,
+    "target_precision": 0.533,
     "by_metric": {
       "energy": {
         "gold": 4,
@@ -66,7 +66,7 @@
         "precision": 0.867
       }
     },
-    "seconds_per_doc": 1.031
+    "seconds_per_doc": 1.062
   },
   "per_doc": [
     {

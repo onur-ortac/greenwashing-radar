@@ -67,7 +67,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "eval":
         from .evaluation import evaluate
 
-        rep = evaluate(Path(args.gold), Path(args.reports), llm=get_provider(args.llm), split=args.split)
+        rep = evaluate(
+            Path(args.gold), Path(args.reports), llm=get_provider(args.llm), split=args.split
+        )
         out = {"summary": rep.summary(), "per_doc": rep.per_doc}
         txt = json.dumps(out, ensure_ascii=False, indent=2)
         if args.out:

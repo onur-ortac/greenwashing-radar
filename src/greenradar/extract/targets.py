@@ -49,6 +49,60 @@ SCOPE_MENTION = re.compile(
 )
 
 
+NATIONAL = re.compile(
+    r"türkiye[’'`]?(nin|’nin)\s+(20\d\d\s+)?(net|karbon)|turkey[’']s|türkiye[’']s|country[’']s|ulusal\s+(net|hedef)|national\s+(net|target)|paris\s+agreement[’']s|eu[’']s",
+    re.I,
+)
+
+
+def _year_near(sentence: str, pos: int, window: int = 80, after: int | None = None) -> int | None:
+    """Target year (2020-2069) closest to a keyword position, later than `after` if given."""
+    best = None
+    for m in re.finditer(r"(?<!\d)(20[2-6]\d)(?!\d)", sentence):
+        if after and int(m.group(1)) <= after:
+            continue
+        d = abs(m.start() - pos)
+        if d <= window and (best is None or d < best[0]):
+            best = (d, int(m.group(1)))
+    return best[1] if best else None
+
+
+NATIONAL_CTX = re.compile(
+    r"türkiye|turkey|ülkemiz|\bcountry\b|national|ulusal|paris\s+(anlaşma|agreement)", re.I
+)
+FIRST_PERSON = re.compile(
+    r"\b(we|our|us)\b|[ıiuü]m[ıiuü]z\b|[ıiuü]m[ıiuü]z[ıiuüdaenl]|yoruz\b|şirket|company|group\b|grup",
+    re.I,
+)
+
+
+def _target_year_near(
+    sentence: str, pos: int, lang: str, after: int | None = None, avoid: set | None = None
+) -> int | None:
+    """Pick the target year belonging to the keyword at `pos`.
+
+    Uses explicit target-year phrases ("by 2030", "2030 yılına kadar"); Turkish puts the year
+    before the verb phrase, English usually after, so ties are broken by language. Years
+    already claimed by a net-zero phrase in the same sentence are avoided when possible.
+    """
+    cands = []
+    for m in TARGET_YEAR.finditer(sentence):
+        y = int(next(g for g in m.groups() if g))
+        if after and y <= after:
+            continue
+        d = m.start() - pos
+        pref = (d < 0) if lang == "tr" else (d > 0)
+        cands.append((y in (avoid or set()), abs(d) * (0.6 if pref else 1.0), y))
+    if not cands:
+        return _year_near(sentence, pos, after=after)
+    cands.sort()
+    return cands[0][2]
+
+
+def _scopes_near(ctx: str) -> list[str]:
+    return _scopes(ctx)
+
+
 def _scopes(sentence: str) -> list[str]:
     scopes: set[str] = set()
     for m in SCOPE_MENTION.finditer(sentence):
@@ -87,8 +141,9 @@ def split_sentences(text: str) -> list[str]:
 
 
 def extract_targets(doc: Document) -> list[Target]:
+    lang = doc.language
     targets: list[Target] = []
-    seen: set[tuple] = set()
+    seen: dict[tuple, Target] = {}
     for page in doc.pages:
         for s in split_sentences(page.text):
             if len(s) < 20 or len(s) > 600:
@@ -99,45 +154,59 @@ def extract_targets(doc: Document) -> list[Target]:
             b_year = int(next(g for g in by.groups() if g)) if by else None
             if b_year and t_year and b_year >= t_year:
                 b_year = None
-            kind = None
-            pct = None
-            if NET_ZERO.search(s) and t_year:
-                kind = TargetType.NET_ZERO
-            elif NEUTRAL.search(s) and t_year:
-                kind = TargetType.CARBON_NEUTRAL
-            elif RENEW.search(s) and t_year and COMMIT.search(s):
-                kind = TargetType.RENEWABLE
-                m = RENEW.search(s)
-                pct = float(next(g for g in m.groups() if g)) if m and any(m.groups()) else None
+            found: list[tuple[TargetType, float | None, int | None, str]] = []
+            national = NATIONAL.search(s) or (NATIONAL_CTX.search(s) and not FIRST_PERSON.search(s))
+            claimed_years: set[int] = set()
+            nz = NET_ZERO.search(s)
+            if nz and not national:
+                y = _target_year_near(s, nz.start(), lang, after=b_year)
+                found.append((TargetType.NET_ZERO, None, y, s))
+                claimed_years.add(y)
+            nt = NEUTRAL.search(s)
+            if nt and not nz and not national:
+                y = _target_year_near(s, nt.start(), lang, after=b_year)
+                found.append((TargetType.CARBON_NEUTRAL, None, y, s))
+                claimed_years.add(y)
+            rm = RENEW.search(s)
+            if rm and t_year and COMMIT.search(s):
+                found.append(
+                    (TargetType.RENEWABLE, float(next(g for g in rm.groups() if g)), t_year, s)
+                )
             elif (
                 REDUCE.search(s)
                 and t_year
                 and COMMIT.search(s)
                 and re.search(r"emission|emisyon|ghg|co2|carbon|karbon|sera\s+gaz", s, re.I)
             ):
-                pm = PCT.search(s) or PCT_TR_WORD.search(s)
-                if pm:
-                    kind = TargetType.REDUCTION
+                for pm in list(PCT.finditer(s)) + list(PCT_TR_WORD.finditer(s)):
                     pct = float(next(g for g in pm.groups() if g).replace(",", "."))
                     if not 0 < pct <= 100:
-                        kind = None
-            if kind is None:
-                continue
-            scopes = _scopes(s)
-            key = (kind, tuple(scopes), pct, t_year)
-            if key in seen:
-                continue
-            seen.add(key)
-            targets.append(
-                Target(
+                        continue
+                    y = _target_year_near(s, pm.start(), lang, after=b_year, avoid=claimed_years)
+                    win = s[max(0, pm.start() - 150) : pm.end() + 60]
+                    found.append((TargetType.REDUCTION, pct, y, win))
+                    break
+            for kind, pct, year, ctx in found:
+                if year is None:
+                    continue
+                scopes = _scopes_near(ctx) if kind == TargetType.REDUCTION else []
+                key = (kind, pct, year)
+                if key in seen:
+                    # same target restated elsewhere: keep the first, fill a missing base year
+                    prev = seen[key]
+                    if prev.base_year is None and b_year and kind == TargetType.REDUCTION:
+                        prev.base_year = b_year
+                    continue
+                t = Target(
                     type=kind,
                     scopes=scopes,
                     target_pct=pct,
-                    base_year=b_year,
-                    target_year=t_year,
-                    intensity=bool(INTENSITY.search(s)),
+                    base_year=b_year if kind == TargetType.REDUCTION else None,
+                    target_year=year,
+                    intensity=bool(INTENSITY.search(ctx)) and kind == TargetType.REDUCTION,
                     text=s[:400],
                     page=page.number,
                 )
-            )
+                seen[key] = t
+                targets.append(t)
     return targets

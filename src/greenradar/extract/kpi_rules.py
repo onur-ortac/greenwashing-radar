@@ -246,7 +246,9 @@ def extract_from_line(
         kept, seen_num = [], False
         for seg in segs:
             core = UNIT_STRIP.sub(" ", seg).strip()
-            is_text = bool(re.search(r"[A-Za-zÇĞİŞÖÜçğışöü]{3,}", core)) and not PLACEHOLDER.match(core)
+            is_text = bool(re.search(r"[A-Za-zÇĞİŞÖÜçğışöü]{3,}", core)) and not PLACEHOLDER.match(
+                core
+            )
             if seen_num and is_text:
                 break
             seen_num = seen_num or bool(re.search(r"\d", core))
