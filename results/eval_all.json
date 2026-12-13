@@ -2,9 +2,9 @@
   "summary": {
     "documents": 41,
     "gold_kpis": 558,
-    "kpi_recall": 0.717,
-    "kpi_precision": 0.887,
-    "reporting_year_kpi_accuracy": 0.677,
+    "kpi_recall": 0.722,
+    "kpi_precision": 0.886,
+    "reporting_year_kpi_accuracy": 0.687,
     "target_recall": 0.57,
     "target_precision": 0.405,
     "by_metric": {
@@ -55,8 +55,8 @@
       },
       "water_consumption": {
         "gold": 33,
-        "recall": 0.515,
-        "precision": 0.739
+        "recall": 0.606,
+        "precision": 0.741
       },
       "water_withdrawal": {
         "gold": 44,
@@ -72,11 +72,11 @@
       },
       "tr": {
         "gold": 385,
-        "recall": 0.706,
-        "precision": 0.883
+        "recall": 0.714,
+        "precision": 0.881
       }
     },
-    "seconds_per_doc": 2.263
+    "seconds_per_doc": 2.32
   },
   "per_doc": [
     {
@@ -300,14 +300,8 @@
       "id": "aygaz-2024-tr",
       "language": "tr",
       "gold": 10,
-      "correct": 8,
+      "correct": 9,
       "errors": [
-        {
-          "metric": "water_consumption",
-          "year": 2024,
-          "gold": 69348.0,
-          "pred": 94278.0
-        },
         {
           "metric": "water_consumption",
           "year": 2023,
@@ -833,19 +827,19 @@
       "id": "kocmetalurji-2025-tr",
       "language": "tr",
       "gold": 8,
-      "correct": 2,
+      "correct": 4,
       "errors": [
         {
           "metric": "energy",
           "year": 2024,
           "gold": 529833.3,
-          "pred": 100000.0
+          "pred": null
         },
         {
           "metric": "energy",
           "year": 2025,
           "gold": 516765.8,
-          "pred": null
+          "pred": 100000.0
         },
         {
           "metric": "renewable_share",
@@ -857,18 +851,6 @@
           "metric": "renewable_share",
           "year": 2025,
           "gold": 0.0,
-          "pred": null
-        },
-        {
-          "metric": "water_consumption",
-          "year": 2024,
-          "gold": 1768131.0,
-          "pred": null
-        },
-        {
-          "metric": "water_consumption",
-          "year": 2025,
-          "gold": 1539611.0,
           "pred": null
         }
       ],
@@ -1104,13 +1086,13 @@
           "metric": "water_consumption",
           "year": 2024,
           "gold": 1338000.0,
-          "pred": null
+          "pred": 1338.0
         },
         {
           "metric": "water_consumption",
           "year": 2025,
           "gold": 4293000.0,
-          "pred": null
+          "pred": 4293.0
         }
       ],
       "flags": [

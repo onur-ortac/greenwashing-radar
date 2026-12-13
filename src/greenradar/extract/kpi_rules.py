@@ -89,7 +89,10 @@ LABELS: list[tuple[Metric, re.Pattern[str]]] = [
     ),
     (
         Metric.WATER_CONSUMPTION,
-        re.compile(r"(total\s+)?water\s+consum(ption|ed)|(toplam\s+)?su\s+tüketimi", re.I),
+        re.compile(
+            r"(total\s+)?water\s+consum(ption|ed)|(toplam\s+)?su\s+tüketimi|tüketilen\s+(toplam\s+)?su\b",
+            re.I,
+        ),
     ),
     (
         Metric.WASTE,
@@ -411,6 +414,11 @@ def _with_wrapped_label(lines: list[str], idx: int) -> str:
     return f"{label} | {cells}"
 
 
+_CODE_CELL = re.compile(
+    r"^\s*(?:[A-Z]{2}-[A-Z]{2,3}-\d{3}[a-z]\.\d|GRI\s*\d{3}(?:-\d+)?|\d{3}-\d{1,2}|TSRS\s*\d)[\s,;]*$"
+)
+
+
 def _label_starts_cell(segs: list[str], k: int, start: int) -> bool:
     """True when the label begins its own cell of a second table to the right of a numeric one."""
     if k >= len(segs):
@@ -456,7 +464,7 @@ def extract_from_line(
             pos += len(segs[k]) + 3
             k += 1
         if any(
-            _HAS_NUM.search(UNIT_STRIP.sub(" ", g)) for g in segs[:k]
+            _HAS_NUM.search(UNIT_STRIP.sub(" ", g)) and not _CODE_CELL.match(g) for g in segs[:k]
         ) and not _label_starts_cell(segs, k, m.start()):
             return []
         line = " | ".join(segs[k:])
