@@ -168,12 +168,24 @@ def _cells(rest: str, lang: str) -> list[tuple[str, float | None]]:
     return cells
 
 
+def _header_line(lines: list[str], idx: int, lookback: int = 60) -> str | None:
+    for j in range(idx - 1, max(-1, idx - lookback - 1), -1):
+        if _year_header([lines[j]], 1, 1):
+            return lines[j]
+    return None
+
+
 def _context_unit(
     lines: list[str], idx: int, metric: Metric, page_text: str
 ) -> tuple[str, float, str, float] | None:
     canon = CANONICAL_UNIT[metric]
     for j in range(idx - 1, max(-1, idx - 12), -1):
         u = find_unit(lines[j], canon)
+        if u:
+            return (*u, 0.1)
+    hdr = _header_line(lines, idx)
+    if hdr:
+        u = find_unit(hdr, canon)
         if u:
             return (*u, 0.1)
     if canon == "tCO2e":
