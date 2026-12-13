@@ -535,6 +535,8 @@ def extract_from_line(
         else:
             return []
     canon_unit, mult, raw_unit = unit
+    if mult < 1e5 and len(re.findall(r"\d\s*(?:milyon|million|mn)\b", rest, re.I)) >= 2:
+        mult *= 1e6  # "18,3 milyon | 21,3 milyon": the scale word sits in every cell
 
     # avoid numbers that are part of the unit text, e.g. "tCO2e"
     rest_wo_unit = rest.replace(raw_unit, " ") if raw_unit and canon != "%" else rest
@@ -1076,6 +1078,13 @@ def infer_reporting_year(doc: Document, cands: list[Candidate]) -> int | None:
     return None
 
 
+def _is_subtotal(c: Candidate) -> bool:
+    label = c.line.split(" | ")[0]
+    return bool(SCOPE12.search(label)) and not re.search(
+        r"(scope|kapsam)\s*-?\s*3|1\s*[-+,]\s*2\s*[-+,]\s*3", label, re.I
+    )
+
+
 def select_kpis(cands: list[Candidate], reporting_year: int | None) -> list[KPI]:
     """Pick one value per (metric, year): highest confidence, then most frequent value."""
     groups: dict[tuple[Metric, int | None], list[Candidate]] = {}
@@ -1084,6 +1093,16 @@ def select_kpis(cands: list[Candidate], reporting_year: int | None) -> list[KPI]
         groups.setdefault((c.metric, year), []).append(c)
     kpis: list[KPI] = []
     for (metric, year), cs in groups.items():
+        if metric == Metric.TOTAL_GHG:
+            # prefer an all-scope total over a Scope 1+2 subtotal when the report prints both
+            sub = max((c.value for c in cs if _is_subtotal(c)), default=0.0)
+            full = [
+                c
+                for c in cs
+                if not _is_subtotal(c) and c.confidence >= 0.6 and c.value >= 0.95 * sub
+            ]
+            if full and sub:
+                cs = full
         # values seen several times across the report are more trustworthy
         counts = Counter(round(c.value, 1) for c in cs)
 

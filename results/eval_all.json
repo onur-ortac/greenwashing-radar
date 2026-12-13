@@ -67,16 +67,16 @@
     "by_language": {
       "en": {
         "gold": 173,
-        "recall": 0.74,
-        "precision": 0.895
+        "recall": 0.757,
+        "precision": 0.916
       },
       "tr": {
         "gold": 385,
-        "recall": 0.722,
-        "precision": 0.883
+        "recall": 0.714,
+        "precision": 0.873
       }
     },
-    "seconds_per_doc": 2.287
+    "seconds_per_doc": 2.288
   },
   "per_doc": [
     {
@@ -856,7 +856,7 @@
       "id": "microsoftfacts-2025-en",
       "language": "en",
       "gold": 20,
-      "correct": 12,
+      "correct": 15,
       "errors": [
         {
           "metric": "scope3",
@@ -869,24 +869,6 @@
           "year": 2023,
           "gold": 16397000.0,
           "pred": 77.4
-        },
-        {
-          "metric": "total_ghg",
-          "year": 2024,
-          "gold": 15543000.0,
-          "pred": 402600.0
-        },
-        {
-          "metric": "total_ghg",
-          "year": 2023,
-          "gold": 16935000.0,
-          "pred": 538094.0
-        },
-        {
-          "metric": "total_ghg",
-          "year": 2020,
-          "gold": 12370000.0,
-          "pred": 574219.0
         },
         {
           "metric": "energy",
@@ -913,9 +895,10 @@
         "INCONSISTENT_FIGURES",
         "INCONSISTENT_FIGURES",
         "INCONSISTENT_FIGURES",
-        "INCONSISTENT_FIGURES"
+        "INCONSISTENT_FIGURES",
+        "SCOPE_SUM_MISMATCH"
       ],
-      "risk_score": 30
+      "risk_score": 35
     },
     {
       "id": "migros-2020-tr",
@@ -976,8 +959,26 @@
       "id": "sabanci-2023-tr",
       "language": "tr",
       "gold": 12,
-      "correct": 10,
+      "correct": 7,
       "errors": [
+        {
+          "metric": "total_ghg",
+          "year": 2023,
+          "gold": 8940000.0,
+          "pred": 18310274.0
+        },
+        {
+          "metric": "total_ghg",
+          "year": 2022,
+          "gold": 9950000.0,
+          "pred": 20243869.0
+        },
+        {
+          "metric": "total_ghg",
+          "year": 2021,
+          "gold": 11200000.0,
+          "pred": 22799868.0
+        },
         {
           "metric": "renewable_share",
           "year": 2023,
