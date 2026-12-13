@@ -403,7 +403,14 @@ def extract_from_line(
         # columns were already removed above.
         # Target columns ("... | 2023 | 2030 | 2050") sit right of the data: cut the header at
         # the first jump of 3+ years into the future and align those columns from the left.
-        cut = next((i for i in range(1, len(header)) if header[i] - header[i - 1] >= 3 and header[i] >= 2025), None)
+        cut = next(
+            (
+                i
+                for i in range(1, len(header))
+                if header[i] - header[i - 1] >= 3 and header[i] >= 2025
+            ),
+            None,
+        )
         if cut is not None:
             hdr, cl = header[:cut], cells[:cut]
         else:

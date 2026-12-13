@@ -104,9 +104,11 @@ def check_target_progress(targets: list[Target], series, reporting_year: int | N
                     code="EMISSIONS_UP_VS_BASELINE",
                     severity=Severity.HIGH,
                     title=f"{scope_txt} emissions are above the {t.base_year} baseline",
+                    title_tr=f"{scope_txt} emisyonları {t.base_year} baz yılının üzerinde",
+                    explanation_tr=f"Hedef: {t.target_year} yılına kadar {t.base_year} yılına göre -%{t.target_pct:g}. Raporun kendi verisi: {base:,.0f} -> {cur:,.0f} tCO2e ({latest} yılında %{-achieved:.1f} artış).",
                     explanation=(
                         f"Target: -{t.target_pct:g}% by {t.target_year} vs {t.base_year}. "
-                        f"Reported data: {base:,.0f} -> {cur:,.0f} tCO2e ({achieved:+.1f}% reduction) in {latest}."
+                        f"Reported data: {base:,.0f} -> {cur:,.0f} tCO2e ({-achieved:+.1f}% change) in {latest}."
                     ),
                     pages=[p for p in [t.page] if p],
                 )
@@ -117,6 +119,8 @@ def check_target_progress(targets: list[Target], series, reporting_year: int | N
                     code="TARGET_OFF_TRACK",
                     severity=Severity.MEDIUM,
                     title=f"{scope_txt} reduction is behind a linear path to the {t.target_year} target",
+                    title_tr=f"{scope_txt} azaltımı {t.target_year} hedefine giden doğrusal yolun gerisinde",
+                    explanation_tr=f"{t.target_year} yılında -%{t.target_pct:g} hedefine doğrusal bir yol {latest} yılı için yaklaşık -%{expected:.0f} gerektirir; raporun kendi verisi -%{achieved:.1f} gösteriyor ({base:,.0f} -> {cur:,.0f} tCO2e).",
                     explanation=(
                         f"A linear path to -{t.target_pct:g}% by {t.target_year} implies about -{expected:.0f}% by {latest}; "
                         f"the report's own data show -{achieved:.1f}% ({base:,.0f} -> {cur:,.0f} tCO2e)."
@@ -150,6 +154,7 @@ def check_rising_emissions(targets: list[Target], series, reporting_year: int | 
                     code="EMISSIONS_RISING",
                     severity=Severity.MEDIUM if metric != "scope3" else Severity.LOW,
                     title=f"{metric.replace('_', ' ').title()} rose {100 * (s[y1] - s[y0]) / s[y0]:.0f}% year-on-year despite reduction commitments",
+                    title_tr=f"{metric} emisyonları azaltım taahhütlerine rağmen bir önceki yıla göre %{100 * (s[y1] - s[y0]) / s[y0]:.0f} arttı",
                     explanation=f"{y0}: {s[y0]:,.0f} tCO2e -> {y1}: {s[y1]:,.0f} tCO2e.",
                 )
             )
@@ -165,6 +170,8 @@ def check_net_zero_scope3(targets: list[Target], series) -> list[Flag]:
             code="NET_ZERO_WITHOUT_SCOPE3",
             severity=Severity.HIGH,
             title="Net-zero / carbon-neutral claim without disclosed Scope 3 emissions",
+            title_tr="Kapsam 3 emisyonu açıklanmadan net sıfır / karbon nötr iddiası",
+            explanation_tr="Rapor net sıfır veya karbon nötrlük iddia ediyor ancak Kapsam 3 verisi bulunamadı. Değer zinciri emisyonları genellikle toplamın en büyük kısmıdır (çoğu zaman %70'in üzeri), bu yüzden iddia değerlendirilemez.",
             explanation=(
                 "The report claims net-zero or carbon neutrality but no Scope 3 figure was found. "
                 "Value-chain emissions are typically the largest share (often >70%), so the claim cannot be assessed."
@@ -183,6 +190,7 @@ def check_missing_baseline(targets: list[Target]) -> list[Flag]:
             code="TARGET_WITHOUT_BASELINE",
             severity=Severity.LOW,
             title=f"{len(bad)} reduction target(s) without a stated base year",
+            title_tr=f"Baz yılı belirtilmemiş {len(bad)} azaltım hedefi",
             explanation="A percentage reduction is unverifiable without a baseline year and value. Example: "
             + bad[0].text[:200],
             pages=sorted({t.page for t in bad if t.page}),
@@ -204,6 +212,7 @@ def check_no_interim(targets: list[Target]) -> list[Flag]:
                 code="NO_INTERIM_TARGET",
                 severity=Severity.MEDIUM,
                 title="Only long-dated climate targets (2040+) and no interim milestone",
+                title_tr="Yalnızca uzun vadeli (2040+) iklim hedefleri var, ara hedef yok",
                 explanation="Long-term pledges without a near-term (e.g. 2030) target are hard to hold accountable.",
                 pages=sorted({t.page for t in climate if t.page}),
             )
@@ -219,6 +228,7 @@ def check_intensity_only(targets: list[Target]) -> list[Flag]:
                 code="INTENSITY_ONLY_TARGETS",
                 severity=Severity.LOW,
                 title="All reduction targets are intensity-based",
+                title_tr="Tüm azaltım hedefleri yoğunluk bazlı",
                 explanation="Intensity targets can be met while absolute emissions grow with production.",
                 pages=sorted({t.page for t in red if t.page}),
             )
@@ -242,6 +252,7 @@ def check_offsets(doc: Document, targets: list[Target]) -> list[Flag]:
             code="NEUTRALITY_VIA_OFFSETS",
             severity=Severity.MEDIUM,
             title="Neutrality claim discussed alongside carbon offsets/credits",
+            title_tr="Nötrlük iddiası karbon dengeleme/kredileriyle birlikte anılıyor",
             explanation="Neutrality achieved mainly through offsets rather than reductions is a common greenwashing pattern; check the offset share and quality.",
             pages=pages[:10],
         )
@@ -268,6 +279,7 @@ def check_vague_language(doc: Document, targets: list[Target]) -> list[Flag]:
             code="VAGUE_GREEN_CLAIMS",
             severity=sev,
             title=f"{len(hits)} unquantified 'green' claims ({per_10k:.1f} per 10k words)",
+            title_tr=f"{len(hits)} sayısal dayanağı olmayan 'yeşil' ifade (10 bin kelimede {per_10k:.1f})",
             explanation="Examples: " + " / ".join(h[1][:120] for h in hits[:3]),
             pages=sorted({h[0] for h in hits})[:10],
         )
@@ -296,6 +308,7 @@ def check_inconsistent_figures(cands: list[Candidate]) -> list[Flag]:
                     code="INCONSISTENT_FIGURES",
                     severity=Severity.LOW,
                     title=f"{metric.value} {year} reported with different values ({lo:,} vs {hi:,} tCO2e)",
+                    title_tr=f"{metric.value} {year} farklı değerlerle raporlanmış ({lo:,} / {hi:,} tCO2e)",
                     explanation="The same KPI appears with materially different values on different pages. This can be a boundary difference (e.g. country vs group) but should be explained.",
                     pages=pages[:10],
                 )
@@ -324,6 +337,7 @@ def check_scope_sum(series, reporting_year: int | None) -> list[Flag]:
                 code="SCOPE_SUM_MISMATCH",
                 severity=Severity.LOW,
                 title=f"Total GHG ({total:,.0f}) does not match Scope 1+2(+3) for {y}",
+                title_tr=f"{y} toplam sera gazı ({total:,.0f}) Kapsam 1+2(+3) toplamıyla uyuşmuyor",
                 explanation=f"Scope 1 = {s1:,.0f}, Scope 2 = {s2:,.0f}, Scope 3 = {s3:,.0f}. Check boundaries or extraction.",
             )
         ]
@@ -343,6 +357,7 @@ def check_missing_core(series) -> list[Flag]:
             code="MISSING_CORE_GHG_DATA",
             severity=Severity.MEDIUM,
             title="No " + " / ".join(missing) + " emissions found",
+            title_tr=" / ".join(missing).replace("Scope", "Kapsam") + " emisyonu bulunamadı",
             explanation="Core operational emissions were not found in a machine-readable table or sentence. They may be missing, in an image, or phrased unusually.",
         )
     ]

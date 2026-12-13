@@ -107,6 +107,8 @@ class Flag(BaseModel):
     title: str
     explanation: str
     pages: list[int] = Field(default_factory=list)
+    title_tr: str = ""
+    explanation_tr: str = ""
 
 
 class AnalysisResult(BaseModel):

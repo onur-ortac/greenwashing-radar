@@ -70,7 +70,11 @@ UNIT_PATTERNS: list[tuple[re.Pattern[str], str, float]] = [
     ),
     # "MtCO2e" (capital M, small t) = million tonnes; "mtCO2e"/"MTCO2e"/"MT CO2e" = metric tonnes (US usage)
     (re.compile(r"\bMt\s*CO\s?[2₂]\s*-?\s*e?(?:q)?\b|\bMt\b"), "tCO2e", 1e6),
-    (re.compile(r"\b(?:mt|MT|mT)\s*co\s?[2₂]\s*-?\s*e?(?:q)?\b|\bmetric\s+tons?\b", re.I), "tCO2e", 1.0),
+    (
+        re.compile(r"\b(?:mt|MT|mT)\s*co\s?[2₂]\s*-?\s*e?(?:q)?\b|\bmetric\s+tons?\b", re.I),
+        "tCO2e",
+        1.0,
+    ),
     (re.compile(r"\bkt\b"), "tCO2e", 1e3),
     (
         re.compile(
@@ -139,7 +143,9 @@ def find_unit(text: str, expected: str | None = None) -> tuple[str, float, str] 
         if re.search(r"(million|mn|milyon|mio)\.?\s*$", before):
             mult *= 1e6
             matched = before.strip().split()[-1] + " " + matched
-        elif re.search(r"(thousand|bin|'000|1[,.]000)\s*$", before) and not re.search(r"\d\s*(bin)\s*$", before):
+        elif re.search(r"(thousand|bin|'000|1[,.]000)\s*$", before) and not re.search(
+            r"\d\s*(bin)\s*$", before
+        ):
             mult *= 1e3
             matched = before.strip().split()[-1] + " " + matched
     return canon, mult, matched

@@ -56,7 +56,10 @@ SEV_ICON = {"high": "🔴", "medium": "🟠", "low": "🟡"}
 
 st.set_page_config(page_title="Greenwashing Radar", page_icon="🌿", layout="wide")
 lang = st.sidebar.radio(
-    "Language / Dil", ["tr", "en"], format_func=lambda x: {"tr": "Türkçe", "en": "English"}[x]
+    "Language / Dil",
+    ["tr", "en"],
+    index=1 if st.query_params.get("lang") == "en" else 0,
+    format_func=lambda x: {"tr": "Türkçe", "en": "English"}[x],
 )
 t = T[lang]
 provider = get_provider()
@@ -67,7 +70,13 @@ st.title("🌿 " + t["title"])
 st.write(t["sub"])
 
 up = st.file_uploader(t["upload"], type=["pdf"])
-sample = st.selectbox(t["sample"], ["-"] + [f"seed {i}" for i in range(1, 9)])
+_samples = ["-"] + [f"seed {i}" for i in range(1, 9)]
+_qp = st.query_params.get("sample")  # deep link: ?sample=3
+sample = st.selectbox(
+    t["sample"],
+    _samples,
+    index=_samples.index(f"seed {_qp}") if _qp and f"seed {_qp}" in _samples else 0,
+)
 
 
 @st.cache_data(show_spinner=False)
