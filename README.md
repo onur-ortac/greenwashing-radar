@@ -1,21 +1,24 @@
 # 🌿 Greenwashing Radar
 
-**Checks a company's climate claims against its own numbers.** Upload a sustainability report
-(PDF, Turkish or English). Greenwashing Radar pulls out the emissions, energy, water and waste
-KPIs, reads the climate targets, and flags places where the claims and the data disagree,
-with the page numbers to check.
-
 [![CI](https://github.com/onur-ortac/greenwashing-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/onur-ortac/greenwashing-radar/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
-> **Measured result.** On a hold-out set of 13 real sustainability reports (5 Turkish, 8 English,
-> companies never used for tuning, 147 labelled values), the current rule set (`rules-v3`)
-> recovers **53% of the labelled KPI values, and 66% of the values it outputs are correct** (±1%).
-> On the core GHG metrics (Scope 1/2/3) it reaches **64% recall at 73% precision**. On the 41
-> development reports it reaches 73% / 89%, so expect roughly that gap on new reports. The
-> [evaluation log](results/HISTORY.md) keeps every number, including the bad ones.
+**Reads a company's sustainability report (PDF, Turkish or English) and flags climate claims that
+its own numbers do not support, with the pages to check.**
 
-![Demo (English)](docs/img/demo_en.png)
+![Recall and precision of three rule versions on tuned-on and unseen reports](docs/img/eval_progress.png)
+
+- **Result:** on 13 reports never used for tuning, it finds **53%** of the 147 labelled values, and
+  **66%** of the values it outputs are correct. For Scope 1/2/3 emissions: 64% and 73%.
+- **Main finding:** the first rule set scored 70% recall on the reports it was tuned on and 22% on
+  new ones. Keeping unseen reports aside is what exposed it.
+- **Status:** the labels were made by an AI assistant and are not yet human-checked, so the scores
+  are provisional ([details](#evaluation)).
+
+[Quickstart](#quickstart) · [How it works](#what-it-does) · [Evaluation](#evaluation) · [Where it fails](#where-it-fails-and-what-i-learned) · [Türkçe özet](#türkçe-özet)
+
+<sub>v1's unseen set was 13 other reports, which later joined the tuning set. v2 and v3 share one
+hold-out set. All runs are in the [evaluation log](results/HISTORY.md).</sub>
 
 ## Why
 
@@ -26,6 +29,8 @@ own emission table takes an analyst hours.
 Greenwashing Radar does the first pass automatically and points the analyst to the pages that need a human look.
 
 ## What it does
+
+![Demo on a generated sample report](docs/img/demo_en.png)
 
 | Step | How |
 |---|---|
