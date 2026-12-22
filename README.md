@@ -74,9 +74,9 @@ so that comparison needs human-verified labels first.
 1. 25 reports were split deterministically into dev and test halves. Rules were tuned only on dev errors.
 2. v1 on the untouched test half: **22% recall / 38% precision.** The rules had overfit badly.
 3. All 25 reports then became the development set, and 13 *new* reports were labelled separately as a
-   hold-out set. v2 (tag `rules-v2`) was run on it once: 49% / 72%.
+   hold-out set. v2 (`rules-v2`, commit [1c75b93](https://github.com/onur-ortac/greenwashing-radar/commit/1c75b93)) was run on it once: 49% / 72%.
 4. Round 2 added 16 harder reports to the dev set (scored 32% recall before any tuning on them) and
-   tuned until dev gains plateaued. v3 (tag `rules-v3`) was run on the same hold-out a second time.
+   tuned until dev gains plateaued. v3 (`rules-v3`, commit [59afbd7](https://github.com/onur-ortac/greenwashing-radar/commit/59afbd7)) was run on the same hold-out a second time.
    No rule was changed after either hold-out run.
 
 No hold-out *report* or reporting entity is in the dev set, but the groups overlap: Koç Holding and

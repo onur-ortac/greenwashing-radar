@@ -9,7 +9,7 @@ Finding: hand-written rules tuned on 12 reports did not generalise to 13 unseen 
 (precision fell from 83% to 38%). Real report layouts vary far more than any rule set
 anticipates. After this measurement the former test half was opened for development, and a
 fresh hold-out set (labelled separately, never inspected) is used for the final number.
-| 2026-12-13 21:00 | rules v2 (tag `rules-v2`) | dev, all 25 | 25 | 0.583 | 0.790 | 0.575 | 0.682 | 0.425 |
+| 2026-12-13 21:00 | rules v2 (`rules-v2`, commit [1c75b93](https://github.com/onur-ortac/greenwashing-radar/commit/1c75b93)) | dev, all 25 | 25 | 0.583 | 0.790 | 0.575 | 0.682 | 0.425 |
 | 2026-12-13 21:00 | rules v2 | **hold-out (13 new reports, run once)** | 13 | **0.490** | **0.720** | 0.500 | 0.583 | 0.438 |
 
 v2 changes that generalised: x-coordinate column alignment, cell-based year headers (incl. FY24),
@@ -26,7 +26,7 @@ The 10 new Turkish reports, scored with rules v2 *before* any tuning on them, ga
 
 | date (UTC) | version | split | docs | KPI recall | KPI precision | report-year KPI acc. | target recall | target precision |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-13 22:05 | rules v3 (tag `rules-v3`) | dev, all 41 | 41 | 0.728 | 0.886 | 0.691 | 0.559 | 0.437 |
+| 2026-12-13 22:05 | rules v3 (`rules-v3`, commit [59afbd7](https://github.com/onur-ortac/greenwashing-radar/commit/59afbd7)) | dev, all 41 | 41 | 0.728 | 0.886 | 0.691 | 0.559 | 0.437 |
 | 2026-12-13 22:10 | rules v3 | **hold-out (same 13, second use)** | 13 | **0.531** | **0.655** | 0.517 | 0.583 | 0.457 |
 
 The hold-out was used a second time. No rule was changed after either hold-out run, so it is
