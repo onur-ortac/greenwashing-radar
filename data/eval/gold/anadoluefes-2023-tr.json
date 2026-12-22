@@ -238,6 +238,6 @@
       "text": "Anadolu Efes olarak kendi operasyonlarımızdan kaynaklı emisyonlarımızda 2030 yılında net sıfır olmayı hedefliyoruz."
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: annex tables (p103-104) side by side; 2022 scope 1/2 differ between the KPI summary (p87: 216.351 / 137.338) and the annex (218.128 / 135.525) - gold uses the annex. Water withdrawal does not equal the sum of its printed sources and the 'consumption' row repeats withdrawal. Scope 3 categories include negative values. Energy unit is not on the annex row (MWh per p77). Bilingual twin report exists (English version)."
 }

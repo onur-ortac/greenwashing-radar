@@ -9,7 +9,7 @@ with the page numbers to check.
 ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 > **Measured result.** On a hold-out set of 13 real sustainability reports (5 Turkish, 8 English,
-> companies never used for tuning, 147 hand-labelled values), the current rule set (`rules-v3`)
+> companies never used for tuning, 147 labelled values), the current rule set (`rules-v3`)
 > recovers **53% of the labelled KPI values, and 66% of the values it outputs are correct** (±1%).
 > On the core GHG metrics (Scope 1/2/3) it reaches **64% recall at 73% precision**. On the 41
 > development reports it reaches 73% / 89%, so expect roughly that gap on new reports. The
@@ -20,9 +20,8 @@ with the page numbers to check.
 ## Why
 
 Turkey's sustainability reporting standards (TSRS, aligned with IFRS S1/S2) became mandatory
-for large companies in 2024, so hundreds of new reports now appear every year, many of them
-only in Turkish. Reading a 200-page report to check whether "-50% by 2030" fits the company's
-own emission table takes an analyst hours. Few tools handle Turkish reports at all.
+for large companies in 2024, and many of the reports are published only in Turkish. Reading a 200-page report to check whether "-50% by 2030" fits the company's
+own emission table takes an analyst hours.
 
 Greenwashing Radar does the first pass automatically and points the analyst to the pages that need a human look.
 
@@ -59,9 +58,17 @@ A flag is a reason to look closer, not a verdict.
 
 **Data.** 54 public sustainability, integrated and TSRS reports (34 Turkish-language, 20 English;
 energy, airlines, automotive, banking, cement, steel, chemicals, telecom, retail, tech and more).
-705 KPI values and 129 targets were labelled by hand from the PDFs, with page numbers. Only values
-printed in the report were labelled, never computed totals. The PDFs are not redistributed: each
-gold file stores the URL and SHA-256 (see [`docs/gold_format.md`](docs/gold_format.md)).
+705 KPI values and 129 targets are labelled with page numbers. Only values printed in the report
+were labelled, never computed totals. The PDFs are not redistributed: each gold file stores the
+URL and SHA-256, and `scripts/fetch_reports.py` downloads them from the publishers
+(see [`docs/gold_format.md`](docs/gold_format.md)).
+
+**Who labelled it.** The labels were transcribed by an AI assistant (Claude) reading the PDFs, not
+by a human annotator. `scripts/check_gold.py` confirms that all 705 printed numbers occur on the
+page they cite; it cannot confirm that the right row, year or metric was picked. A human check of
+the hold-out labels against the PDFs has not been done yet, so treat the scores as provisional.
+It also means that a future Claude-based extractor would be scored against Claude-made labels,
+so that comparison needs human-verified labels first.
 
 **Protocol.**
 1. 25 reports were split deterministically into dev and test halves. Rules were tuned only on dev errors.
@@ -71,6 +78,10 @@ gold file stores the URL and SHA-256 (see [`docs/gold_format.md`](docs/gold_form
 4. Round 2 added 16 harder reports to the dev set (scored 32% recall before any tuning on them) and
    tuned until dev gains plateaued. v3 (tag `rules-v3`) was run on the same hold-out a second time.
    No rule was changed after either hold-out run.
+
+No hold-out *report* or reporting entity is in the dev set, but the groups overlap: Koç Holding and
+Otokar (hold-out) belong to the same group as Tüpraş, Arçelik, Aygaz and Tofaş (dev), so their
+reports may share some style. With 13 reports, differences of a few points are within noise.
 
 | Set | Docs | Labels | KPI recall | KPI precision | Reporting-year values | Target recall | Target precision |
 |---|---|---|---|---|---|---|---|
@@ -84,15 +95,17 @@ gold file stores the URL and SHA-256 (see [`docs/gold_format.md`](docs/gold_form
 v3 finds more values than v2 but is less precise on the unseen reports; F1 is about the same
 (0.58 vs 0.59). Turkish reports improved, English ones lost precision.
 
-A value counts as correct within ±1% after unit conversion. Speed is about 2.7 s per report on a
-laptop CPU, with no API calls.
+A value counts as correct within ±1% after unit conversion. Speed is about 2.8 s per report on a
+4-vCPU cloud VM, with no API calls.
 
 **Synthetic benchmark** (sanity check, not the headline): 200 generated TR/EN PDFs with planted
 problems give 100% KPI accuracy and 100% flag precision and recall. This only shows the logic
 is wired correctly; real reports are much harder, as the table above shows.
 
 ```bash
-greenradar eval --gold data/eval/gold_holdout --reports <pdf dir>   # real reports
+python scripts/fetch_reports.py --index data/eval/index_holdout.csv --out data/reports_holdout
+python scripts/check_gold.py --gold data/eval/gold_holdout --reports data/reports_holdout
+greenradar eval --gold data/eval/gold_holdout --reports data/reports_holdout   # real reports
 greenradar bench -n 200                                             # synthetic
 ```
 
@@ -152,7 +165,7 @@ docker build -t greenradar . && docker run -p 8501:8501 greenradar
 ant auth login                                # or: export ANTHROPIC_API_KEY=...
 greenradar analyze report.pdf --llm anthropic # GREENRADAR_LLM_MODE=verify|extract|both
 greenradar cost --reports <pdf dir>           # estimate first: ~$0.21 per report, ~$8.5 for the 41 dev reports
-scripts/eval_llm.sh <pdf dir>                 # rules vs rules+Claude on the dev set, with real token cost
+scripts/eval_llm.sh data/reports               # rules vs rules+Claude on the dev set, with real token cost
 ```
 
 ## Project layout
@@ -177,7 +190,11 @@ results/            evaluation outputs + HISTORY.md
   an optional layer that has to show the page its number came from.
 - **Lexical retrieval instead of an embedding model.** Character n-grams handle Turkish suffixes
   (`emisyonlarımızı` ≈ `emisyon`) without a stemmer, and BM25 matches exact KPI terms. Nothing to
-  download, so CI stays fast.
+  download, so CI stays fast. A later study in
+  [hnsw-from-scratch](https://github.com/onur-ortac/hnsw-from-scratch) measured the cost of that
+  choice: on 51 of these reports the right page is in the top 5 for 70% of queries with this
+  retriever and 81% with multilingual embeddings (66% vs 69% on the hold-out, where a hybrid of
+  both reached 76%, on only 58 queries). It is not wired in here yet.
 - **Explainable flags.** Each flag states the rule, the numbers and the pages, and every check has
   a Turkish and an English text.
 
@@ -186,11 +203,19 @@ results/            evaluation outputs + HISTORY.md
 ### Türkçe özet
 Greenwashing Radar, sürdürülebilirlik raporlarındaki (PDF, Türkçe/İngilizce) Kapsam 1/2/3, enerji,
 su ve atık göstergelerini ve iklim hedeflerini çıkarır, sonra iddiaları raporun kendi verisiyle
-karşılaştırır. Ayarda hiç kullanılmamış 13 gerçek raporda (147 elle etiketlenmiş değer) güncel
+karşılaştırır. Ayarda hiç kullanılmamış 13 gerçek raporda (147 etiketli değer) güncel
 kurallar (rules-v3) değerlerin %53'ünü buluyor ve verdiği değerlerin %66'sı doğru (Kapsam 1/2/3'te
 %64 / %73). 41 geliştirme raporunda bu oran %73 / %89; yeni raporlarda bu farkı beklemek gerekir. İlk
 sürüm görülmemiş raporlarda %22 / %38'de kalmıştı; tüm süreç [değerlendirme kaydında](results/HISTORY.md)
-açıkça duruyor.
+açıkça duruyor. Etiketleri PDF'lerden bir yapay zeka asistanı (Claude) çıkardı; sayıların belirtilen
+sayfada geçtiği otomatik olarak doğrulandı, insan kontrolü ise henüz yapılmadı.
+
+## How this was built
+I built this project with Claude (Claude Code) as a coding assistant. It wrote most of the code,
+tests, labels and documentation under my direction. The early commit messages do not mark this
+individually, so I state it here.
 
 ## License
-MIT. Report PDFs belong to their publishers and are not included.
+The code in this repository is MIT. Report PDFs belong to their publishers and are not included.
+PDF parsing uses [PyMuPDF](https://pymupdf.readthedocs.io/), which is licensed under AGPL-3.0 or a
+commercial licence; if you distribute or host this software with it, check that you meet its terms.

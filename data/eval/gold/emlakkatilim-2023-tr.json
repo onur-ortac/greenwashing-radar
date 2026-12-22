@@ -65,6 +65,6 @@
     }
   ],
   "targets": [],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: small bank. Scope 2 row ('Dolaylı CO2 Emisyonları') is printed as '-' although 5.4 GWh of grid electricity is reported: scope 2 must NOT be labelled. Waste is in kg with a dot thousands separator (35.887 kg = ~36 t, not 35,887 t). On p47 the same waste table has broken digit spacing ('7.9 1 1'). Energy given only per carrier in mixed units (litre, Sm3, kWh), no total. Only national 2053 net-zero mentioned; no company climate target."
 }

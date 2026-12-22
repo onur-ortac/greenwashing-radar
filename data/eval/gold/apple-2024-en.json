@@ -158,6 +158,6 @@
       "text": "transitioning ... manufacturing supply chain to 100 percent renewable electricity by 2030"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Scope 1 identical (55,200) for FY2021-2023 as printed. Carbon neutrality for corporate emissions relies on retired carbon credits (offsets -471,400 t in FY23, p77). Energy: only electricity and fuel subtotals printed (no total), not labelled. Waste in pounds by stream, no total."
 }

@@ -115,6 +115,6 @@
       "text": "reduce carbon emissions per revenue passenger kilometer (RPK) from our flights by 20% by 2030 compared to 2019"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Bilingual layout (Turkish section headers, English body). Energy totals differ between p65 (41,853,908.99 GJ purchased) and p87 (41,736,305.22 GJ), so energy not labelled. Indirect energy printed with Turkish decimal style '117.603,78' inside an English table."
 }

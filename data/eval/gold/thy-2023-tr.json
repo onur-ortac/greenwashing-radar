@@ -211,6 +211,6 @@
       "text": "2050 Yılı Karbon Nötr Hava Yolu olma hedefi"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Only long-term 2050 carbon-neutral pledge; no quantified interim absolute target found. Total emissions grew 54% 2019->2023 (17.9M -> 27.5M t) - target/trend gap case."
 }

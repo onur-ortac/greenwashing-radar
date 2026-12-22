@@ -146,6 +146,6 @@
     }
   ],
   "targets": [],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Single-page ESG data extract. Footnote markers glued to numbers (180,5381 = 180,538 + footnote 1) are a parser trap. 2021/2022 totals restated."
 }

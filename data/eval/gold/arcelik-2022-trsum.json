@@ -79,6 +79,6 @@
       "text": "Tüm üretim tesislerinde %100 yeşil elektrik satın alımı"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Executive summary (49 pages): targets and progress percentages only; absolute emission figures are in the full report, not this document. Renewable share fell 69% -> 65% after boundary widened."
 }

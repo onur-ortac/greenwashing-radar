@@ -186,6 +186,6 @@
       "text": "Türkiye Sigorta’nın 2053 Net Sıfır Emisyon hedefi ile 2030 yılına kadar enerji tüketiminde %15 azaltım hedefi korunmakta"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: insurer TSRS report. Scope 3 jumps from 4.659 to 309.598 tCO2e because financed emissions were added in 2025 (boundary change). 'Toplam Emisyonlar (Kapsam 1&2)' uses market-based scope 2. Electricity is reported in GJ with a renewable share column, but there is no total-energy figure. The 2030 target (-15% energy consumption vs 2024) is an energy target, not an emissions target, so only net zero 2053 is labelled."
 }

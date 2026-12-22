@@ -139,6 +139,6 @@
       "text": "ENKA 2050 yılına kadar net sıfır emisyona ulaşmayı hedeflemekte"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Two side-by-side tables on p95 (intensity by project vs group absolute) - column interleaving trap. Project-level intensity targets on p77 not encoded."
 }

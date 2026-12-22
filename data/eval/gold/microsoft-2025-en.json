@@ -60,6 +60,6 @@
       "text": "reaching 100% renewable energy by 2025"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
-  "notes": "Narrative report: absolute emission tables are in the companion data fact sheet (microsoftfacts-2025-en). Report states overall emissions +23.4% vs 2020 baseline and Scope 3 +26% (p5, p11-12) while targeting carbon negative by 2030: classic target-vs-trend gap. 'Carbon negative' encoded as net_zero type (closest enum)."
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
+  "notes": "Narrative report: absolute emission tables are in the companion data fact sheet (microsoftfacts-2025-en). Report states overall emissions +23.4% vs 2020 baseline and Scope 3 +26% (p5, p11-12) while targeting carbon negative by 2030. 'Carbon negative' encoded as net_zero type (closest enum)."
 }

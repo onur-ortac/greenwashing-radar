@@ -74,6 +74,6 @@
     }
   ],
   "targets": [],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: small first-year TSRS report (22 pages). Emission unit column says 'MtonCO2e' for values that are tonnes (31.853 = 31,853 t) - a unit-misprint trap. Single-year data. Water in 'binM3' with decimal comma (222,7 = 222,700 m3). Renewable share printed as 0 with footnote saying 2% is certificate-backed. Scope 3 exempt. No quantified climate target (only qualitative 2030/2050 references)."
 }

@@ -128,6 +128,6 @@
       "text": "Aygaz’ın 2050 yılına kadar karbon nötr olma ... hedefleri"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Also targets: process hazardous waste -50% vs 2017 by 2030; clean water consumption -25% vs 2023 by 2030 (p14) - non-climate, not encoded."
 }

@@ -177,5 +177,5 @@
       "text": "ve 2040'ta %49 azaltmayı taahhüt ediyoruz"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)"
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified"
 }

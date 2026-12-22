@@ -18,6 +18,6 @@
       "text": "Grubun 2050 net sıfır emisyon hedefi doğrultusunda karbonsuzlaşma planları üzerinde çalışmaya başlamıştır."
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case / negative control: holding-company annual report (faaliyet raporu). No group-level environmental KPIs are printed; only subsidiary figures (e.g. Zorlu Enerji Scope 1/2/3 on p110, Vestel/TAÇ targets on p49/p129). Attributing those to the group is an error, so KPIs are intentionally empty. Subsidiary targets (Zorlu Enerji net zero 2030 ops / 2040 value chain, Vestel 2050) are also excluded; only the group-level 2050 net-zero ambition (p12) is labelled."
 }

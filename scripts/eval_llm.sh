@@ -4,9 +4,9 @@
 #   scripts/eval_llm.sh [reports_dir]            # default mode: both (verify + extract)
 #   GREENRADAR_LLM_MODE=verify scripts/eval_llm.sh
 set -euo pipefail
-REPORTS="${1:-/mnt/project-files/greenwashing-radar-data/reports}"
-MODE="${GREENRADAR_LLM_MODE:-both}"
 cd "$(dirname "$0")/.."
+REPORTS="${1:-data/reports}"  # scripts/fetch_reports.py puts them there
+MODE="${GREENRADAR_LLM_MODE:-both}"
 echo "== cost estimate (dev set) =="
 greenradar cost --gold data/eval/gold --reports "$REPORTS" | head -3
 read -r -p "Run the Claude evaluation on the dev set? [y/N] " ok

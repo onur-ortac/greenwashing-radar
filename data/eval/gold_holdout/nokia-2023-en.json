@@ -225,6 +225,6 @@
       "text": "100% renewable electricity in our own facilities"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Numbers use space as thousands separator (e.g. 35 409 500). Report itself says SBT emissions are back at 2019 level and not on a linear trajectory (p8)."
 }

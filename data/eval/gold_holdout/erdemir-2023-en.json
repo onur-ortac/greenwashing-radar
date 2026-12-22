@@ -47,6 +47,6 @@
       "text": "and to reach net zero emissions in 2050"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Integrated annual report of a Turkish steelmaker in English: ambitious net-zero roadmap but no absolute GHG, energy, water-total or waste-total figures for the group (only per-site partial numbers, e.g. surface water 70.1 million m3, groundwater 2.4 million m3 on p15). Scope coverage of the per-ton target not stated; S1+S2 assumed. Negative-control document for KPI extraction."
 }

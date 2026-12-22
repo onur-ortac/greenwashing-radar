@@ -302,6 +302,6 @@
       "text": "2045 yılına kadar, toplam Kapsam 3 emisyonlarının net sıfır olması"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard cases: (1) water reported in megalitres with Turkish thousands separator (120.319 ML = 120,319,000 m3); (2) energy-production table on p71 switches to comma thousands separators (678,390) while the rest of the annex uses dots; (3) PDF page numbers differ from printed page numbers by 2. Waste printed only as hazardous/non-hazardous split (no total) and S1+S2+S3 total not printed, so both are omitted."
 }

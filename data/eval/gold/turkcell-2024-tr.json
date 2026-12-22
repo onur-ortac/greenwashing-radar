@@ -182,6 +182,6 @@
       "text": "2050 yılına kadar tüm değer zincirimizde net sıfır emisyona ulaşma hedefimiz"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: 4-column magazine layout (pdftotext interleaves columns), emissions given only in running text with ISO 14064 'Kategori' terms instead of Scope, subscript 'e' of tCO2e split onto the next line. Scope 1 and market-based scope 2 are offset to '0' by certificates: gross values are labelled. Emission chart for 2023 has unlabeled values (8.213,45 / 413.620,57 / 236.237,92) and is not labelled. Waste table rows lost their sub-labels (two 'Geri Dönüşüm' rows) but the Toplam row is clear. Water: only WUE ratio printed. The renewable target has no explicit year."
 }

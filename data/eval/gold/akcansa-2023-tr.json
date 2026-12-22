@@ -210,6 +210,6 @@
       "text": "2030 Sürdürülebilirlik Hedeflerimiz: CO2 emisyonları - net (kg/t çimentomsu) 2020: 753 -> 2030 Hedefi: 649"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: 195-page integrated annual report with a two-table-per-page performance annex (p168-169) where columns of two unrelated tables interleave. Footnote numbers glued to year headers (202111, 202214). Three water 'Toplam' rows (withdrawal / discharge / consumption) only distinguishable by block headers. Waste only as separate hazardous and non-hazardous totals (no grand total): omitted. The 2030 climate target is a target value (649 kg CO2/t cementitious vs 753 in 2020) with no printed percentage."
 }

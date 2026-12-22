@@ -81,6 +81,6 @@
       "text": "Yenilenebilir enerji (elektrik) tüketim oranımızı %50 'ye çıkarmak (Yeni Hedef)"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Scope 1/2 emissions are disclosed ONLY as intensity indices (2012=100 / 2018=100), no absolute tCO2e (p59) - good test case for 'no absolute emissions' flag. Waste given only by hazardous/non-hazardous split (p60)."
 }

@@ -83,6 +83,6 @@
     }
   ],
   "targets": [],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: TSRS steel report where scope 1 and scope 2 are printed ONLY per site (Genel Merkez / Hatay-Payas / Osmaniye) for 2024 and 2025 with no company total - gold labels no scope values because totals would have to be computed. Numbers wrap inside narrow cells ('81.423,5' + '7' on the next line = 81.423,57; '164.466,' + '71'). Market-based scope 2 row repeats location-based (no certificates). Report explicitly says no quantified emission-reduction target was set - targets must be empty. Scope 3 exempt."
 }

@@ -188,6 +188,6 @@
       "text": "2030 yılına kadar sera gazı salımlarımızı %35 azaltmak (Baz Yıl 2015) — KPI: Kapsam 1,2,3 Baz yıla göre azaltma (%)"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: two-column performance table where left and right tables interleave line by line in text extraction (e.g. 'Kapsam 1 835 944 910 100 100 100' merges scope 1 with an ISO-14064 coverage % row); superscript m3 split into 'm ) 3'. Mixed decimal comma (1.416,29) and thousands dot. Only electricity (indirect) energy is totalled, so energy is omitted."
 }

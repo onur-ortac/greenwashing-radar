@@ -389,6 +389,6 @@
     }
   ],
   "targets": [],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: 8-page performance-indicator annex (EK 3) of the integrated annual report: dense multi-year tables, no narrative. Scope 2 reported as 0 for 2021-2023 because of I-REC purchases (method not labelled). Scope 3 is limited to travel/commuting. 'TOPLAM TCO2E' is scope 1+2. Energy table mixes litre/m3/ton/MWh rows and one row unit is misprinted 'MW'. Water is printed only as municipal water + rainwater (no total), waste only as hazardous / recyclable (no total): omitted. No targets in this annex."
 }

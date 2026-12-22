@@ -92,6 +92,6 @@
       "text": "2050 - “NET SIFIR” CO2 emisyonu hedeflenmektedir."
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: graphic-heavy integrated report; scope figures sit in a chart side-panel next to an unlabelled bar chart (7,9 7,8 7,7 8,0 Mt). Water table mixes seawater cooling with freshwater; 2021 and 2022 columns repeat identical values for several rows (61.882, 9.726.730, 120.256), possibly a copy error in the report. No total energy figure printed (only kWh/ton intensities). The 22.8% target is per unit of product (intensity) per p2."
 }

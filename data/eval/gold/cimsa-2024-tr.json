@@ -208,6 +208,6 @@
       "text": "Kapsam 1 ve Kapsam 2 spesifik sera gazı ürün emisyon yoğunluğu ... 2050: Net Sıfır"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: TSRS-style integrated report. Scope 1 and 3 in the annex are in million tonnes with decimal comma (4,75), while scope 2 is in tonnes; p20 chart gives slightly different precise values (scope 1 2024 4.874.623; scope 2 market 2024 88.870 vs annex 89.069). Water in 'milyon L'. Row labels wrap across lines so (Lokasyon bazlı)/(Pazar bazlı) qualifiers detach from values in layout extraction. Waste only as hazardous and non-hazardous (no total): omitted. Target-year 2033 comes from the transition-plan chart axis; target table on p92 additionally gives intensity milestones 2030=623, 2035=441 kg CO2/t (Scope 1+2)."
 }

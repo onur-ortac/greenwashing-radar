@@ -194,5 +194,5 @@
       "text": "reduce carbon emissions from our supply chain by 45 percent per MWh produced and shipped"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)"
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified"
 }

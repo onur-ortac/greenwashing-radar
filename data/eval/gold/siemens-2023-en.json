@@ -196,6 +196,6 @@
       "text": "Our goal is to use 100% renewable electricity by 2030"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Siemens defines Net Zero as 90% reduction + compensation of residual (p59 footnote). Energy and waste are shown only as charts (p67-68), not labelled."
 }

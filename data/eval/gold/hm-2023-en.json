@@ -183,6 +183,6 @@
       "text": "By 2030, source 100% renewable electricity in our own operations"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Emissions table columns: 2019 baseline, 2021, 2022, 2023; energy columns 2020-2023 on the same page (column-year misalignment trap)."
 }

@@ -327,6 +327,6 @@
       "text": "achieve net zero carbon emissions by 2040, across all three Scope categories"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: 212-page annual report; emissions in million tonnes with 2 decimals; Scope 2 row label has glued footnote ('Scope 23'); location-based scope 2 only in a sentence under the table; restated 2021/2022 totals explained in a footnote; the same data appears twice (5-year table and 3-year table, reverse column order 2023-2022-2021). Energy in TWh. Waste only as category rows (no total). Sustainability-linked percentage-reduction KPIs (-41%, -34%) could be mistaken for absolute values."
 }

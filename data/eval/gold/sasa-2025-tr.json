@@ -159,6 +159,6 @@
       "text": "2030 yılına kadar elektrik tüketiminde yenilenebilir enerji payını %50 seviyesine çıkarmaktır"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: emissions table with per-site rows and a 2024/2025 x (Scope 1, Scope 2, Total) column block whose header is split over lines; mixes decimal commas ('215.189,02') and integers in the same row. Absolute emissions rise 31% while the company reports a 73% intensity target (production nearly doubled). Energy in GJ; water in 1.000 m3. Scope 3 not disclosed (TSRS transition relief) - must not be labelled."
 }

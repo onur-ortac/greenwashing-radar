@@ -1,4 +1,4 @@
-"""Evaluation against hand-labelled gold files and the synthetic benchmark."""
+"""Evaluation against page-referenced gold labels and the synthetic benchmark."""
 
 from __future__ import annotations
 

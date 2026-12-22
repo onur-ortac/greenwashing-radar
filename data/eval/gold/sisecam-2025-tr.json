@@ -132,6 +132,6 @@
       "text": "Karbon Nötr — Kapsam 1, Kapsam 2 (Piyasa Temelli), Kapsam 3 Emisyon Miktarı; Baz Yıl 2024; Hedef Yılı 2050"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: TSRS (Turkish ISSB) report. Group tables have 2024 and 2025 group columns followed by seven business-segment columns for 2025, so segment values sit on the same line; the second scope 2 row label (market-based) is only distinguishable by order (location first). Glued footnote in scope 3 category 11 ('990.0962' = 990.096 + note 2). The headline climate target is 'carbon neutral 2050' with no interim % target; other quantified targets (renewable MWp capacity, clean water intensity) are not climate % targets. Waste is not reported as a total."
 }

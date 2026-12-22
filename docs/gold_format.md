@@ -1,7 +1,7 @@
 # Gold label format (evaluation set)
 
 One JSON file per report in `data/eval/gold/<id>.json`. PDFs are NOT committed
-(copyright); `scripts/fetch_reports.py` downloads them from `url` and checks `sha256`.
+(copyright); `scripts/fetch_reports.py` downloads them from the publisher and checks `sha256`.
 
 ```json
 {
@@ -22,7 +22,7 @@ One JSON file per report in `data/eval/gold/<id>.json`. PDFs are NOT committed
     {"type": "reduction", "scopes": ["scope1", "scope2"], "target_pct": 50,
      "base_year": 2019, "target_year": 2030, "intensity": false, "page": 14}
   ],
-  "labeler": "manual transcription from report table, page-referenced"
+  "labeler": "who or what transcribed the values, and how they were checked"
 }
 ```
 

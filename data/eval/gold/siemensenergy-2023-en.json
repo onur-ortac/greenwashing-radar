@@ -150,6 +150,6 @@
       "text": "net zero by 2050 (value chain ambition)"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Scope 1 and 2 are only reported combined in the KPI table (p3). The net-zero 2050 snippet on p2 is partial; verify wording if needed."
 }

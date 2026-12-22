@@ -191,6 +191,6 @@
     }
   ],
   "targets": [],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Data fact sheet only; climate targets (carbon negative 2030 etc.) are in the companion full report (microsoft-2025-en). Two parallel emission tables (GHGP-aligned 1A vs management criteria 1B) - good ambiguity test. Note location-based scope 2 rose 4.3M -> 10.0M t FY20-FY24 while market-based fell."
 }

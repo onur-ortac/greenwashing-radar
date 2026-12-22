@@ -104,6 +104,6 @@
       "text": "Tesislerimizi %100 yenilenebilir elektrikle çalıştırmak ve karbon nötr üretime geçmek"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "340-page integrated annual report; group KPIs only in multi-country annex tables (p308-309). Scope 1 group total differs between p135 (180.853) and p309 (192.613)."
 }

@@ -47,6 +47,6 @@
     }
   ],
   "targets": [],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Assured GHG statement (6 pages). States EACs and carbon credits 'sufficient to cover its total Scope 1 and Scope 2 (market) emissions' (p2): offset-based neutrality claim, no reduction target in this document. Market-based scope 2 is 0.3% of location-based."
 }

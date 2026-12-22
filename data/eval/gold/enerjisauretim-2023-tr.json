@@ -56,6 +56,6 @@
       "text": "2022 temel yılı ile karşılaştırıldığında, 2035’e kadar Kapsam 3 emisyonlarımızı %20 azaltacağız"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "19-page summary edition: targets stated, but no current-year scope 1/2 absolute figures in the document."
 }

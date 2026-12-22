@@ -74,6 +74,6 @@
       "text": "2024 yılına kadar 0,389 ton CO2/araç olan ... GHG yoğunluk emisyon trendini 0,335 seviyesine düşürerek %14"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Same 2030 -50% S1+2 target is stated with base year 2019 here but base year 2021 in tofas-2024-tr (p24): baseline shift, useful cross-report consistency case."
 }

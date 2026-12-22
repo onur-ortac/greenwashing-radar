@@ -274,6 +274,6 @@
       "text": "Scope 3 from forest machinery by 22% per tonne wood raw material"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: Swedish forest company; values in '000 tonnes with space thousands separators elsewhere (1 676); five-year review with reverse-chronological columns (2023..2019). Biogenic CO2 (1 676 kt) is reported next to fossil CO2 and must not be taken as scope 1. 'Climate benefit' (-million tonnes) and percent-progress rows (-48, -6, 9) are not emissions. All targets are intensity-based. Energy reported only as thermal and electrical separately (no total); waste only hazardous / landfill."
 }

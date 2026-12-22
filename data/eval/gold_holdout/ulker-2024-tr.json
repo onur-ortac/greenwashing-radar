@@ -270,6 +270,6 @@
       "text": "2030 yılına kadar tüm elektrik tüketimimizi %100 yenilenebilir kaynaklardan elde etmeyi hedefliyoruz."
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: many boundaries (Türkiye factories, raw-material factories, overseas factories, consolidated). Gold uses the consolidated tables (p146 energy, p149 SBTi-boundary GHG, p150 consolidated water). Narrative p24 gives Türkiye-only figures (Scope 1+2 86.197, Scope 3 2.009.575) that differ from the p148 table total 2.009.828. Consolidated 2022 equals Türkiye-only figures (not restated). p41 states 2021 base year for the 42%/30% targets while p51/p149 say 2023: gold follows p51. Waste has no printed overall total (only per-boundary sub-totals) so it is omitted."
 }

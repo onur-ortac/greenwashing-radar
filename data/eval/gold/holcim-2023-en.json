@@ -224,6 +224,6 @@
       "text": "reduce absolute Scope 3 GHG emissions 90 percent by 2050 from a 2020 base year"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Emissions printed in whole Mt (coarse rounding). Rich mix of intensity vs absolute targets."
 }

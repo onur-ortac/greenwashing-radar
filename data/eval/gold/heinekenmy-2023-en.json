@@ -197,6 +197,6 @@
       "text": "30% absolute reduction (Scope 1, 2 and 3) by 2030"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
-  "notes": "Strong greenwashing test case: headline 'total GHG' (7,685 t, -65% since 2018) is net of a 100% scope 2 offset via green tariff certificates, and scope 3 boundary expanded only to commute/travel. Water reported only as intensity (hl/hl)."
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
+  "notes": "Headline 'total GHG' (7,685 t, -65% since 2018) is net of a 100% scope 2 offset via green tariff certificates, and scope 3 boundary expanded only to commute/travel. Water reported only as intensity (hl/hl)."
 }

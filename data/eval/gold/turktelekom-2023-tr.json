@@ -188,6 +188,6 @@
       "text": "2050 yılında ise Net Sıfır emisyona ulaşmayı hedefliyoruz (same page also says '2050 yılına kadar karbon nötr')"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Scope 2 for 2020-2022 restated (T&D losses moved to scope 3). Same emissions table repeated on p93. Water printed in thousand m3."
 }

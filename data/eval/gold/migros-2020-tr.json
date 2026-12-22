@@ -155,6 +155,6 @@
       "text": "2019 baz yılımıza göre orta vadeli hedefimizi 2025 yılına kadar %12 azaltım"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "All emission targets are intensity-based (kg CO2e per m2 sales area per day); scope coverage of the intensity metric not explicit (assumed operational S1+S2). Target was re-based from 2015 to 2019 (p89)."
 }

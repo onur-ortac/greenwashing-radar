@@ -328,6 +328,6 @@
       "text": "2050’de karbon nötr bir enerji şirketi olarak faaliyetlerini sürdürmeyi"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: two unrelated five-year tables side by side on each annex page (operational/economic left, environmental right), so rows interleave; energy in TJ (91.676 TJ), water in million m3 with decimal comma, negative electricity values (-179, -95 TJ: net exporter). Two water 'consumption' rows (raw water vs total incl. reclaimed municipal wastewater). No scope 3 in the annex."
 }

@@ -73,6 +73,6 @@
       "text": "2050 yılına kadar karbon nötr olma hedefiyle"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)",
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified",
   "notes": "Hard case: GHG emissions are described (Scope 1-2-3 verified by BSI, base year 2021) but no emission figures are printed anywhere in the text layer; emission KPIs intentionally absent. Energy table header columns 2022/2023."
 }

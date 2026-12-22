@@ -143,5 +143,5 @@
       "text": "By 31 March 2041, to be net zero for our supply chain and customer carbon emissions (Scope 3)"
     }
   ],
-  "labeler": "manual transcription from report text/tables, page-referenced (1-based PDF page index)"
+  "labeler": "AI-assisted transcription (Claude) from report text/tables, page-referenced (1-based PDF page index); printed value machine-checked against the page, not yet human-verified"
 }
