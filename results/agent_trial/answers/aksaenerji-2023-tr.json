@@ -1,0 +1,82 @@
+{
+ "prompt_sha256": "5353d700728082c631f3d99fe002df21b76d12893a6836f72a8c922c8f1fb984",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1 total, 2021 column; footnote says domestic plants only"
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1 total, 2022 column; footnote says domestic plants only"
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1 total, 2023 column"
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 2 total, 2023 column"
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 3 total, 2023 column"
+  },
+  {
+   "id": 5,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Only recovered non-hazardous waste; total waste not printed"
+  },
+  {
+   "id": 6,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Only recovered non-hazardous waste; total waste not printed"
+  },
+  {
+   "id": 7,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Only recovered non-hazardous waste; total waste not printed"
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total water consumption, 2021 column"
+  },
+  {
+   "id": 9,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total water consumption, 2022 column"
+  },
+  {
+   "id": 10,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total water consumption, 2023 column"
+  }
+ ]
+}

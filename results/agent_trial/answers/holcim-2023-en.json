@@ -1,0 +1,117 @@
+{
+ "prompt_sha256": "37f926b3836c1dbb10513e168797f6921a9b73732fa650338a398724b4c3a051",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 7,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 9,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 10,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 11,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 12,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "286 is a 2020 baseline intensity in kgCO2/t, not absolute Scope 3."
+  },
+  {
+   "id": 13,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 14,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  },
+  {
+   "id": 15,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group-level absolute row prints this value in the matching year column."
+  }
+ ]
+}

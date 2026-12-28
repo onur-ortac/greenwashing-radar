@@ -1,0 +1,173 @@
+{
+ "prompt_sha256": "1a4291bc0f13173f6199f2463aa361ecf3124536c094cf43272cadbde0b90e64",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam Enerji Tüketimi row prints this value for the year."
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam Enerji Tüketimi row prints this value for the year."
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam Enerji Tüketimi row prints this value for the year."
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 row on page 87 prints this value for the year."
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 row on page 87 prints this value for the year."
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 row on page 87 prints this value for the year."
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 row on page 87 prints this value for the year."
+  },
+  {
+   "id": 7,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 row on page 87 prints this value for the year."
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 row on page 87 prints this value for the year."
+  },
+  {
+   "id": 9,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 row prints this value for the year."
+  },
+  {
+   "id": 10,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 row prints this value for the year."
+  },
+  {
+   "id": 11,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 row prints this value for the year."
+  },
+  {
+   "id": 12,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "925.871,1",
+   "corrected_unit_as_printed": "ton CO2e",
+   "reason": "Value is Scope 1+2 only; Toplam row gives total including Scope 3."
+  },
+  {
+   "id": 13,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "933.741,9",
+   "corrected_unit_as_printed": "ton CO2e",
+   "reason": "Value is Scope 1+2 only; Toplam row gives total including Scope 3."
+  },
+  {
+   "id": 14,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "889.647",
+   "corrected_unit_as_printed": "ton CO2e",
+   "reason": "Value is Scope 1+2 only; Toplam row gives total including Scope 3."
+  },
+  {
+   "id": 15,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Atık Miktarı row prints this value for the year in tonnes."
+  },
+  {
+   "id": 16,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Atık Miktarı row prints this value for the year in tonnes."
+  },
+  {
+   "id": 17,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Atık Miktarı row prints this value for the year in tonnes."
+  },
+  {
+   "id": 18,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su Tüketimi row prints this value for the year in m3."
+  },
+  {
+   "id": 19,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su Tüketimi row prints this value for the year in m3."
+  },
+  {
+   "id": 20,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su Tüketimi row prints this value for the year in m3."
+  },
+  {
+   "id": 21,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su Çekimi row prints this value for the year in m3."
+  },
+  {
+   "id": 22,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su Çekimi row prints this value for the year in m3."
+  },
+  {
+   "id": 23,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su Çekimi row prints this value for the year in m3."
+  }
+ ]
+}

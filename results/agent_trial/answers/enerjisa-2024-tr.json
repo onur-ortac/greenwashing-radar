@@ -1,0 +1,166 @@
+{
+ "prompt_sha256": "9497670f40b6ef83200f1a90a7ccbc62064c8007b68099c174496ad22911ab0e",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total net energy consumption, 2022 column"
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total net energy consumption, 2023 column"
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total net energy consumption, 2024 column"
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1 base year 2021 figure"
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1 total, 2022 column"
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1 total, 2023 column"
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1 total, 2024 column"
+  },
+  {
+   "id": 7,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 2 base year 2021 figure"
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 2 total, 2022 column"
+  },
+  {
+   "id": 9,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 2 total, 2023 column"
+  },
+  {
+   "id": 10,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 2 total, 2024 column"
+  },
+  {
+   "id": 11,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 3 base year 2021 figure"
+  },
+  {
+   "id": 12,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 3 total for 2024"
+  },
+  {
+   "id": 13,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total Scope 1, 2 and 3 emissions for 2024"
+  },
+  {
+   "id": 14,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total waste, 2022 column"
+  },
+  {
+   "id": 15,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total waste, 2023 column"
+  },
+  {
+   "id": 16,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total waste, 2024 column"
+  },
+  {
+   "id": 17,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Row combines discharged and consumed water; total consumption not printed"
+  },
+  {
+   "id": 18,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Row combines discharged and consumed water; total consumption not printed"
+  },
+  {
+   "id": 19,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Packaged water only; total consumption not printed separately"
+  },
+  {
+   "id": 20,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total water withdrawal, 2022 column"
+  },
+  {
+   "id": 21,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total water withdrawal, 2023 column"
+  },
+  {
+   "id": 22,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total water withdrawal, 2024 column"
+  }
+ ]
+}

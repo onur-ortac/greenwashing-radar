@@ -1,0 +1,61 @@
+{
+ "prompt_sha256": "f432c50e2c69f9b1e479bf00d6ad6906985884d9df9b428055e5a14b9f548956",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "4.255.482,22",
+   "corrected_unit_as_printed": "GJ",
+   "reason": "796 is tonnes CO2e avoided; total energy consumption is printed separately"
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "2023 performance: 100% of electricity from renewable sources"
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "2024 performance: 100% of electricity from renewable sources"
+  },
+  {
+   "id": 3,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "10.654,99",
+   "corrected_unit_as_printed": "tCO2e",
+   "reason": "Value is domestic operations only; group Category 1 total is printed"
+  },
+  {
+   "id": 4,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "453.087,63",
+   "corrected_unit_as_printed": "tCO2e",
+   "reason": "Value is domestic operations only; group Category 2 total is printed"
+  },
+  {
+   "id": 5,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "453.087,63",
+   "corrected_unit_as_printed": "tCO2e",
+   "reason": "Value is domestic only; group gross Category 2 total is printed"
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Group Category 3 (other indirect) emissions for 2024"
+  },
+  {
+   "id": 7,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total water consumption for 2024 printed in text"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "prompt_sha256": "f6065eb019252a9f778a28107e17f986938ab2ab5bdda1ddeacbfb809e9386de",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "5.6% is green talent supply growth, not renewable share."
+  },
+  {
+   "id": 1,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "1 is a footnote marker; page gives only Scope 3 percentages."
+  },
+  {
+   "id": 2,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "3 comes from the phrase Scope 3; no total emissions on page."
+  },
+  {
+   "id": 3,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Figure is contracted water replenishment volume, not withdrawal."
+  }
+ ]
+}

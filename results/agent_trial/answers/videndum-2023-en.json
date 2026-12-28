@@ -1,0 +1,110 @@
+{
+ "prompt_sha256": "8f4120446033e953331ecb3842be31ace8c683bf810308405a2b86026dcc34de",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 7,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 9,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 10,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 11,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 12,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "159,362",
+   "corrected_unit_as_printed": "tCO2e",
+   "reason": "Trailing 1 is a footnote marker, not part of the value"
+  },
+  {
+   "id": 13,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "180,538",
+   "corrected_unit_as_printed": "tCO2e",
+   "reason": "Trailing 1 is a footnote marker, not part of the value"
+  },
+  {
+   "id": 14,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total all scopes, location-based, 2023"
+  }
+ ]
+}

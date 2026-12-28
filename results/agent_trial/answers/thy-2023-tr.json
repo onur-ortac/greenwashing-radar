@@ -1,0 +1,243 @@
+{
+ "prompt_sha256": "5170a1cd288afb227dee56070dc829dfbbbfbe15b5f902e86a57db6a1df99019",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 7,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 9,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 10,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 11,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 12,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 13,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 14,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 15,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 16,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 17,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 18,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 19,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 20,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 21,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 22,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 23,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 24,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 25,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 26,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 27,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 28,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Page states total 2023 water consumption of 206.595 m3."
+  },
+  {
+   "id": 29,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 30,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 31,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 32,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 33,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  }
+ ]
+}

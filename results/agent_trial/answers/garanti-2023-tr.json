@@ -1,0 +1,299 @@
+{
+ "prompt_sha256": "793703e74dcefc5772177f35baafd996421f00c5af4682f621f99f91ecd39f6c",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam Enerji Tüketimi row prints this value for the year."
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam Enerji Tüketimi row prints this value for the year."
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam Enerji Tüketimi row prints this value for the year."
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam Enerji Tüketimi row prints this value for the year."
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam Enerji Tüketimi row prints this value for the year."
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam Enerji Tüketimi row prints this value for the year."
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 column prints this value for the year."
+  },
+  {
+   "id": 7,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 column prints this value for the year."
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 column prints this value for the year."
+  },
+  {
+   "id": 9,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 column prints this value for the year."
+  },
+  {
+   "id": 10,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 column prints this value for the year."
+  },
+  {
+   "id": 11,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 column prints this value for the year."
+  },
+  {
+   "id": 12,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 column prints this value for the year."
+  },
+  {
+   "id": 13,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 column prints this value for the year."
+  },
+  {
+   "id": 14,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 column prints this value for the year."
+  },
+  {
+   "id": 15,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 column prints this value for the year."
+  },
+  {
+   "id": 16,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 column prints this value for the year."
+  },
+  {
+   "id": 17,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 column prints this value for the year."
+  },
+  {
+   "id": 18,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 column prints this value for the year."
+  },
+  {
+   "id": 19,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 column prints this value for the year."
+  },
+  {
+   "id": 20,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 column prints this value for the year."
+  },
+  {
+   "id": 21,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 column prints this value for the year."
+  },
+  {
+   "id": 22,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 column prints this value for the year."
+  },
+  {
+   "id": 23,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 column prints this value for the year."
+  },
+  {
+   "id": 24,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 column prints this value for the year."
+  },
+  {
+   "id": 25,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 column prints this value for the year."
+  },
+  {
+   "id": 26,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 column prints this value for the year."
+  },
+  {
+   "id": 27,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 column prints this value for the year."
+  },
+  {
+   "id": 28,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 column prints this value for the year."
+  },
+  {
+   "id": 29,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 column prints this value for the year."
+  },
+  {
+   "id": 30,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 column prints this value for the year."
+  },
+  {
+   "id": 31,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 column prints this value for the year."
+  },
+  {
+   "id": 32,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 column prints this value for the year."
+  },
+  {
+   "id": 33,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed total (Kapsam 1 & 2) column matches for the year."
+  },
+  {
+   "id": 34,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed total (Kapsam 1 & 2) column matches for the year."
+  },
+  {
+   "id": 35,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed total (Kapsam 1 & 2) column matches for the year."
+  },
+  {
+   "id": 36,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed total (Kapsam 1 & 2) column matches for the year."
+  },
+  {
+   "id": 37,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed total (Kapsam 1 & 2) column matches for the year."
+  },
+  {
+   "id": 38,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed total (Kapsam 1 & 2) column matches for the year."
+  },
+  {
+   "id": 39,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed total (Kapsam 1 & 2) column matches for the year."
+  },
+  {
+   "id": 40,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed total (Kapsam 1 & 2) column matches for the year."
+  },
+  {
+   "id": 41,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed total (Kapsam 1 & 2) column matches for the year."
+  }
+ ]
+}

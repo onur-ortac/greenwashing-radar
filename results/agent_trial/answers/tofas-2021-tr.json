@@ -1,0 +1,26 @@
+{
+ "prompt_sha256": "9ffeff435163cf46352712851a5b2d0a77c0af8bfb7e24863e0d188c3ce3cef9",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "887.105",
+   "corrected_unit_as_printed": "GJ",
+   "reason": "Value covers non-renewable sources only; total energy consumption is printed"
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company Scope 1 for 2021 stated in text"
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company Scope 2 for 2021 stated in text"
+  }
+ ]
+}

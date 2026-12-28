@@ -1,0 +1,96 @@
+{
+ "prompt_sha256": "5e29aff4289e7f1daaf86e5f998d2b4b14233d1e9d56d5816baced29c25fc4b3",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Energy consumption, 2022 column"
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Energy consumption, 2023 column"
+  },
+  {
+   "id": 2,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Roadmap target for renewable electricity by 2023, not a reported result"
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1, 2022 column"
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1, 2023 column"
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 2, 2022 column"
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 2, 2023 column"
+  },
+  {
+   "id": 7,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 3 downstream total, 2022 column"
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 3 downstream total, 2023 column"
+  },
+  {
+   "id": 9,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "215",
+   "corrected_unit_as_printed": "1,000 metric tons CO2e",
+   "reason": "Wrong scale; table is in 1,000 metric tons CO2e"
+  },
+  {
+   "id": 10,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "182",
+   "corrected_unit_as_printed": "1,000 metric tons CO2e",
+   "reason": "Wrong scale; table is in 1,000 metric tons CO2e"
+  },
+  {
+   "id": 11,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Water consumption, 2022 column"
+  },
+  {
+   "id": 12,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Water consumption, 2023 column"
+  }
+ ]
+}

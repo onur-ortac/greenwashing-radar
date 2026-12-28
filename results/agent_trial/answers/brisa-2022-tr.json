@@ -1,0 +1,117 @@
+{
+ "prompt_sha256": "b92c487c57341852b7a311d5f7f2aab5272300fa03d844dcac38027e2443dc94",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 1,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 2,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 3,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 4,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 5,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 6,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 7,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 8,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 9,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 10,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 11,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Izmit factory intensity index (2012=100), not absolute emissions"
+  },
+  {
+   "id": 12,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Aksaray factory intensity index (2018=100), not absolute emissions"
+  },
+  {
+   "id": 13,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "2022 total Scope 2, printed as market-based"
+  },
+  {
+   "id": 14,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "2022 total market-based Scope 2 printed"
+  },
+  {
+   "id": 15,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "2022 total Scope 3 printed"
+  }
+ ]
+}

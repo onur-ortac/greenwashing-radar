@@ -1,0 +1,145 @@
+{
+ "prompt_sha256": "f7079e25063946a85751c410efe3c4c22112afd4f982df3b59d7358a3c49c023",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Row is fuel total only (and 2020 column), not total energy consumption"
+  },
+  {
+   "id": 1,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Row is fuel total only (and 2019 column), not total energy consumption"
+  },
+  {
+   "id": 2,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Share of supplier procurement mechanisms, not company renewable share"
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1 row, 2019 column"
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1 row, 2020 column"
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1 row, 2021 column"
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1 row, 2022 column"
+  },
+  {
+   "id": 7,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "55,200",
+   "corrected_unit_as_printed": "metric tons CO2e",
+   "reason": "18,300 is scope 3 upstream impacts; Scope 1 row prints 55,200"
+  },
+  {
+   "id": 8,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "36 million is kilowatt-hours saved, not scope 2 emissions"
+  },
+  {
+   "id": 9,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Verified Scope 2 market-based emissions, fiscal 2023"
+  },
+  {
+   "id": 10,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 2 market-based row, 2021 column"
+  },
+  {
+   "id": 11,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 2 market-based row, 2022 column"
+  },
+  {
+   "id": 12,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 2 market-based row, 2023 column"
+  },
+  {
+   "id": 13,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total gross scope 3 row, 2019 column"
+  },
+  {
+   "id": 14,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total gross scope 3 row, 2020 column"
+  },
+  {
+   "id": 15,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total gross scope 3 row, 2021 column"
+  },
+  {
+   "id": 16,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total gross scope 3 row, 2022 column"
+  },
+  {
+   "id": 17,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "15,980,000",
+   "corrected_unit_as_printed": "metric tons CO2e",
+   "reason": "412,800 is corporate scope 3 only; total gross scope 3 is 15,980,000"
+  },
+  {
+   "id": 18,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "14 is an endnote number, not emissions"
+  },
+  {
+   "id": 19,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "3 is a scope number; page prints no total footprint"
+  }
+ ]
+}

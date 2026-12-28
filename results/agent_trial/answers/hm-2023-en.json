@@ -1,0 +1,40 @@
+{
+ "prompt_sha256": "148fa35a4679d7e16abf643346f7f857d1038d12ecc79c90c3fe0b7b918f984c",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Target for 2030, not an achieved 2019 share."
+  },
+  {
+   "id": 1,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Added refrigerant and car categories for 2023 only, not total 2019 Scope 1."
+  },
+  {
+   "id": 2,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "48,733",
+   "corrected_unit_as_printed": "tonnes CO2e",
+   "reason": "38,451 is the 2023 value; 2019 baseline column prints 48,733."
+  },
+  {
+   "id": 3,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Value is for 2023; no 2019 location-based figure on page."
+  },
+  {
+   "id": 4,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Footnote marker on a reduction target, not an emissions value."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "prompt_sha256": "76add666a5cf8c71fece6ebef6cf8664f9c963bf5a0e38bc126eeb0053f09794",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Page prints this company total for 2025."
+  },
+  {
+   "id": 1,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "3 is a footnote marker; Scope 2 is only printed by stated method."
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Page prints this company total for 2025."
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Page prints this company total for 2025."
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed as total Scope 1 and Scope 2 (location) for 2025."
+  }
+ ]
+}

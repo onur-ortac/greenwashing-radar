@@ -1,0 +1,334 @@
+{
+ "prompt_sha256": "7fb8bd2e6ddd368f1e6cc9e5f1762681facee4cb0dbaab218b3d026c7d76936b",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 4,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "30,207,220",
+   "corrected_unit_as_printed": "MWh",
+   "reason": "Value is non-renewable fuel; total energy consumption row prints 30,207,220 MWh."
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 7,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 9,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 10,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 11,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Methane component of location-based Scope 2, not total Scope 2."
+  },
+  {
+   "id": 12,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Methane component of location-based Scope 2, not total Scope 2."
+  },
+  {
+   "id": 13,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Methane component of location-based Scope 2, not total Scope 2."
+  },
+  {
+   "id": 14,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Methane component of location-based Scope 2, not total Scope 2."
+  },
+  {
+   "id": 15,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Methane component of location-based Scope 2, not total Scope 2."
+  },
+  {
+   "id": 16,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 17,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 18,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 19,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 20,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 21,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 22,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 23,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 24,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 25,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 26,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Number from DEFRA table title; no Scope 3 figure on page."
+  },
+  {
+   "id": 27,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Emissions intensity per $M revenue, not absolute Scope 3."
+  },
+  {
+   "id": 28,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Emissions intensity per $M revenue, not absolute Scope 3."
+  },
+  {
+   "id": 29,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Emissions intensity per $M revenue, not absolute Scope 3."
+  },
+  {
+   "id": 30,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Emissions intensity per $M revenue, not absolute Scope 3."
+  },
+  {
+   "id": 31,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Category number 6 in a list; no Scope 3 emissions figure."
+  },
+  {
+   "id": 32,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 33,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 34,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 35,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 36,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 37,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 38,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 39,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 40,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 41,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 42,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 43,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 44,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 45,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  },
+  {
+   "id": 46,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed company-level total for this metric and fiscal year."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "prompt_sha256": "cd165b83b85f3df0ee2c3936a021700bb9b5caa33bbd73b7527717acead9c962",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "2024 renewable electricity share printed in text"
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 3,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "34.578,81",
+   "corrected_unit_as_printed": "ton CO2-e",
+   "reason": "Value is Scope 1 plus 2; Scope 2 market-based is printed separately"
+  },
+  {
+   "id": 4,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Page is a disclosure index; 3 is a section number"
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company total printed in the emissions table for this year"
+  }
+ ]
+}
