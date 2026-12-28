@@ -38,7 +38,7 @@ Greenwashing Radar does the first pass automatically and points the analyst to t
 | **Extract KPIs** | Scope 1, Scope 2 (market/location), Scope 3, total GHG, energy, renewable share, water withdrawal/consumption, waste. Year columns are matched by **x-position** to the header. Number formats are handled for both locales (`1.234,5` vs `1,234.5`), and units are converted (tCO2e/kt/Mt, MWh/GJ/TJ/"million GJ", m³/ML, "bin ton"). |
 | **Extract targets** | Reduction %, base year, target year, scopes, intensity vs absolute, net zero, carbon neutral, renewable %. Handles Turkish word order ("2030 yılına kadar 2019 yılına göre %42 azaltmayı…"). National pledges ("Türkiye'nin 2053 net sıfır hedefi") are excluded. |
 | **Check claims** | 11 checks that explain themselves (below), each with the pages to read, plus a 0–100 risk score. |
-| **Ask the report** | Hybrid retrieval (BM25 + character n-gram TF-IDF, fused with RRF) returns the cited passages. With Claude enabled, you also get a written answer with page citations. |
+| **Ask the report** | Hybrid retrieval (BM25 + character n-gram TF-IDF, fused with RRF) returns the cited passages. With Claude enabled, you also get a written answer with page citations. An [optional HNSW retriever](#optional-dense-search-with-hnsw) adds multilingual embeddings. |
 | **Optional Claude pass** | Two calls per report over one prompt-cached block of excerpts (the pages the rules read, plus retrieved passages). **Verify:** Claude confirms, corrects or rejects each rule value against its page. **Extract:** it adds values and targets the rules missed, *as printed*. Code converts the units and **drops any value or correction that does not literally appear on the cited page**, so a made-up number cannot get in. |
 
 ### The checks
@@ -161,7 +161,7 @@ greenradar analyze report.pdf                 # rule-based, no key needed
 greenradar ask report.pdf "Net sıfır hedef yılı nedir?"
 streamlit run app/streamlit_app.py            # demo; ?sample=3&lang=en loads a sample
 uvicorn greenradar.api:app                    # POST /analyze, POST /ask, GET /health
-pytest -q                                     # 71 tests, no API key required
+pytest -q                                     # 76 tests, no API key required
 
 # Docker (demo on :8501, API target on :8000) — see docs/deploy.md
 docker build -t greenradar . && docker run -p 8501:8501 greenradar
@@ -173,6 +173,41 @@ greenradar cost --reports <pdf dir>           # estimate first: ~$0.21 per repor
 scripts/eval_llm.sh data/reports               # rules vs rules+Claude on the dev set, with real token cost
 ```
 
+## Optional: dense search with HNSW
+
+`--retriever hnsw` fuses the default lexical ranking with multilingual embeddings
+(`multilingual-e5-small`), searched in an index from my
+[hnsw-from-scratch](https://github.com/onur-ortac/hnsw-from-scratch) project. It is off by default,
+and the normal install does not include it.
+
+```bash
+pip install -e ".[hnsw]"      # adds PyTorch; the model is downloaded on first use
+greenradar ask report.pdf "Kapsam 3 emisyonları ne kadar?" --retriever hnsw
+export GREENRADAR_RETRIEVER=hnsw   # same switch for the API, the demo and the Claude pass
+python scripts/eval_retrieval.py --reports data/reports --out results/retrieval_dev.json
+```
+
+Measured on the 41 **development** reports, without any Claude call (`results/retrieval_dev.json`).
+The hold-out set was not used for this.
+
+| | lexical (default) | hnsw |
+|---|---|---|
+| Right page in the top 5 (219 queries) | 72% | **82%** (27 gained, 5 lost) |
+| Right page in the top 10 | 88% | 91% |
+| Printed number is in the excerpts sent to Claude, for the 152 labels the rules got wrong or missed | 133 (88%) | 139 (91%) |
+| Mean time to index a report (one thread each, 4 reports in parallel) | 0.6 s | 81 s |
+| `greenradar ask` on a 363-passage report, whole command, 4 cores | 2.7 s | 37 s |
+
+- **It helps questions, hardly extraction.** The rule-based extractor does not use retrieval at all.
+  For the Claude pass, the default excerpts already hold most of the numbers the rules miss, and the
+  6 extra ones are the net result of only 3 reports (2 better, 1 worse). Whether Claude would then
+  read them correctly has not been measured.
+- **The cost is the embedding model, not the index.** One report is a few hundred passages, so exact
+  search would be just as good here. HNSW pays off with one index over many reports.
+- The API and the demo keep the last 4 indexed reports in memory; the command line re-embeds on
+  every call.
+- The page labels are AI-made (see [Evaluation](#evaluation)), so these numbers are provisional too.
+
 ## Project layout
 
 ```
@@ -181,7 +216,7 @@ src/greenradar/
   extract/          numbers.py (TR/EN numbers, units) · kpi_rules.py · targets.py
   checks.py         greenwashing checks + risk score (TR/EN texts)
   llm/              provider protocol, Claude provider, mock, grounded extractor, RAG Q&A
-  rag/              hybrid retriever
+  rag/              lexical retriever (default), optional HNSW hybrid
   evaluation.py     gold-label evaluation, dev/test split, synthetic benchmark
   api.py · cli.py · synthetic.py
 app/streamlit_app.py
@@ -199,7 +234,8 @@ results/            evaluation outputs + HISTORY.md
   [hnsw-from-scratch](https://github.com/onur-ortac/hnsw-from-scratch) measured the cost of that
   choice: on 51 of these reports the right page is in the top 5 for 70% of queries with this
   retriever and 81% with multilingual embeddings (66% vs 69% on the hold-out, where a hybrid of
-  both reached 76%, on only 58 queries). It is not wired in here yet.
+  both reached 76%, on only 58 queries). That hybrid is now available as an
+  [option](#optional-dense-search-with-hnsw), off by default.
 - **Explainable flags.** Each flag states the rule, the numbers and the pages, and every check has
   a Turkish and an English text.
 

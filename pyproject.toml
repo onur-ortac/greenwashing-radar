@@ -21,6 +21,11 @@ dependencies = [
 llm = ["anthropic>=0.70"]
 api = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
 demo = ["streamlit>=1.35", "pandas>=2.0"]
+# optional dense search (pulls in PyTorch); deliberately not part of "all"
+hnsw = [
+  "minihnsw @ git+https://github.com/onur-ortac/hnsw-from-scratch@0d7665b594caf98712939de297836006bc17d10e",
+  "sentence-transformers>=3",
+]
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5", "httpx>=0.27"]
 all = ["greenwashing-radar[llm,api,demo,dev]"]
 

@@ -7,6 +7,8 @@ import json
 import sys
 from pathlib import Path
 
+from .rag import RETRIEVERS
+
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="greenradar", description="Greenwashing Radar")
@@ -19,6 +21,12 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("pdf")
     q.add_argument("question")
     q.add_argument("--llm", default=None)
+    q.add_argument(
+        "--retriever",
+        choices=RETRIEVERS,
+        default=None,
+        help="lexical (default) | hnsw (adds dense search, needs the hnsw extra)",
+    )
     e = sub.add_parser("eval", help="evaluate on gold labels")
     e.add_argument("--gold", default="data/eval/gold")
     e.add_argument("--reports", default="data/reports")
@@ -65,7 +73,12 @@ def main(argv: list[str] | None = None) -> int:
         from .llm.extractor import answer_question
         from .pdf import load_pdf
 
-        out = answer_question(load_pdf(args.pdf), args.question, llm=get_provider(args.llm))
+        out = answer_question(
+            load_pdf(args.pdf),
+            args.question,
+            llm=get_provider(args.llm),
+            retriever=args.retriever,
+        )
         print(json.dumps(out, ensure_ascii=False, indent=2))
         return 0
     if args.cmd == "eval":

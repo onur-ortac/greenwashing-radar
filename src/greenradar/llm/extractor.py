@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 
 from ..extract.numbers import find_unit, parse_number
 from ..models import CANONICAL_UNIT, KPI, Document, Metric, Target, TargetType
-from ..rag import HybridRetriever
+from ..rag import get_retriever
 
 SYSTEM = (
     "You are an ESG data analyst. You extract reported sustainability KPIs and climate targets "
@@ -64,6 +64,7 @@ def build_context(
     k_per_query: int = 4,
     max_chars: int = 40000,
     kpi_pages: list[int] | None = None,
+    retriever: str | None = None,
 ) -> str:
     """Report excerpts for the model: the pages the rule extractor took values from (as
     visual lines, so table rows stay intact) plus the best retrieved passages."""
@@ -80,7 +81,7 @@ def build_context(
             break
         parts.append(block)
         total += len(block)
-    retr = HybridRetriever.from_document(doc)
+    retr = get_retriever(doc, retriever)
     seen: set[int] = set()
     for q in QUERIES.values():
         for chunk, _ in retr.search(q, k=k_per_query):
@@ -291,9 +292,11 @@ def verify_kpis(
     return out, stats
 
 
-def answer_question(doc: Document, question: str, llm=None, k: int = 5) -> dict:
+def answer_question(
+    doc: Document, question: str, llm=None, k: int = 5, retriever: str | None = None
+) -> dict:
     """RAG Q&A with page citations. Without an LLM, returns the best passages (extractive)."""
-    retr = HybridRetriever.from_document(doc)
+    retr = get_retriever(doc, retriever)
     hits = retr.search(question, k=k)
     sources = [{"page": c.page, "text": c.text[:800], "score": round(s, 4)} for c, s in hits]
     if llm is None:

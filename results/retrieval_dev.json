@@ -1,0 +1,10050 @@
+{
+ "summary": {
+  "n_reports": 41,
+  "n_chunks": 15280,
+  "n_queries": 219,
+  "n_labels": 558,
+  "n_labels_rules_wrong_or_missed": 152,
+  "lexical": {
+   "hit@1": 0.393,
+   "hit@3": 0.589,
+   "hit@5": 0.717,
+   "hit@10": 0.877,
+   "mrr@10": 0.528,
+   "label_page_in_context": 0.987,
+   "label_page_in_context_rules_wrong_or_missed": 0.954,
+   "label_number_in_context": 0.962,
+   "label_number_in_context_rules_wrong_or_missed": 0.875,
+   "mean_context_chars": 22877,
+   "index_s_per_report": 0.551
+  },
+  "hnsw": {
+   "hit@1": 0.42,
+   "hit@3": 0.662,
+   "hit@5": 0.817,
+   "hit@10": 0.913,
+   "mrr@10": 0.576,
+   "label_page_in_context": 0.993,
+   "label_page_in_context_rules_wrong_or_missed": 0.974,
+   "label_number_in_context": 0.973,
+   "label_number_in_context_rules_wrong_or_missed": 0.914,
+   "mean_context_chars": 22469,
+   "index_s_per_report": 80.957
+  },
+  "paired": {
+   "hit@5": {
+    "gained": 27,
+    "lost": 5
+   },
+   "number_in_context_rules_wrong_or_missed": {
+    "gained": 8,
+    "lost": 2
+   },
+   "context_reports_better_worse": {
+    "better": 2,
+    "worse": 1
+   }
+  }
+ },
+ "per_report": [
+  {
+   "id": "akcansa-2023-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 8,
+      "hnsw": 9
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 6,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": null,
+      "hnsw": 7
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 10,
+      "hnsw": 10
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 6,
+      "hnsw": 5
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 169,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 169,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 169,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2021,
+     "page": 169,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2022,
+     "page": 169,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 169,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2021,
+     "page": 169,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 169,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 169,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 169,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 169,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 169,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2021,
+     "page": 168,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 168,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 168,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2021,
+     "page": 169,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2022,
+     "page": 169,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 169,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2021,
+     "page": 169,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2022,
+     "page": 169,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2023,
+     "page": 169,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 29705,
+    "hnsw": 29407
+   },
+   "index_s": {
+    "lexical": 0.89,
+    "hnsw": 160.08
+   },
+   "n_chunks": 745
+  },
+  {
+   "id": "aksaenerji-2023-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 79,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 79,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 79,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2023,
+     "page": 79,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 79,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2023,
+     "page": 87,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": false,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2022,
+     "page": 87,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": false,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2021,
+     "page": 87,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": false,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2023,
+     "page": 88,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2022,
+     "page": 88,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2021,
+     "page": 88,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 17049,
+    "hnsw": 14735
+   },
+   "index_s": {
+    "lexical": 0.18,
+    "hnsw": 36.52
+   },
+   "n_chunks": 232
+  },
+  {
+   "id": "anadoluefes-2023-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": null,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": null,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": null,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 7,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 7
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": null,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2021,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2022,
+     "page": 104,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2023,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2021,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 104,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 104,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 104,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2021,
+     "page": 103,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 103,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 103,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2021,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2022,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2021,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2022,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2023,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2021,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2022,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2023,
+     "page": 104,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 19433,
+    "hnsw": 17769
+   },
+   "index_s": {
+    "lexical": 0.31,
+    "hnsw": 79.45
+   },
+   "n_chunks": 363
+  },
+  {
+   "id": "apple-2024-en",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 8,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 7,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 7,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 8,
+      "hnsw": 9
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": null,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 7,
+      "hnsw": 3
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 77,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 77,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 77,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 77,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2022,
+     "page": 77,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 77,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 77,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 77,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 77,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2019,
+     "page": 77,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2023,
+     "page": 81,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 82,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": false,
+      "hnsw": false
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 39745,
+    "hnsw": 39742
+   },
+   "index_s": {
+    "lexical": 1.46,
+    "hnsw": 74.87
+   },
+   "n_chunks": 379
+  },
+  {
+   "id": "arcelik-2022-trsum",
+   "queries": [
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "renewable_share",
+     "year": 2022,
+     "page": 20,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": false
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2021,
+     "page": 20,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": false
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 23489,
+    "hnsw": 21941
+   },
+   "index_s": {
+    "lexical": 0.14,
+    "hnsw": 21.29
+   },
+   "n_chunks": 134
+  },
+  {
+   "id": "aygaz-2024-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 16,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2024,
+     "page": 16,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2024,
+     "page": 16,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 15,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2023,
+     "page": 15,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 13,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 13,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2024,
+     "page": 16,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2024,
+     "page": 16,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2023,
+     "page": 15,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 20331,
+    "hnsw": 21126
+   },
+   "index_s": {
+    "lexical": 0.2,
+    "hnsw": 23.34
+   },
+   "n_chunks": 107
+  },
+  {
+   "id": "brisa-2022-tr",
+   "queries": [
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": null,
+      "hnsw": 10
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "renewable_share",
+     "year": 2022,
+     "page": 59,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2022,
+     "page": 59,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2021,
+     "page": 59,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2020,
+     "page": 59,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 24126,
+    "hnsw": 25933
+   },
+   "index_s": {
+    "lexical": 0.56,
+    "hnsw": 65.12
+   },
+   "n_chunks": 283
+  },
+  {
+   "id": "brisa-2024-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 43,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 43,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2024,
+     "page": 43,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 43,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2024,
+     "page": 8,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2023,
+     "page": 43,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2024,
+     "page": 8,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2024,
+     "page": 43,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 19155,
+    "hnsw": 18396
+   },
+   "index_s": {
+    "lexical": 0.19,
+    "hnsw": 33.29
+   },
+   "n_chunks": 161
+  },
+  {
+   "id": "cci-2024-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 9,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 7,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 9,
+      "hnsw": 8
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 7,
+      "hnsw": 7
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 309,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2024,
+     "page": 309,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2024,
+     "page": 309,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2024,
+     "page": 309,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2024,
+     "page": 309,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2024,
+     "page": 127,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 36897,
+    "hnsw": 37657
+   },
+   "index_s": {
+    "lexical": 3.01,
+    "hnsw": 317.34
+   },
+   "n_chunks": 1277
+  },
+  {
+   "id": "cimsa-2024-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 10,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": null,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 98,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 98,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 20,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2023,
+     "page": 98,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2024,
+     "page": 98,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 98,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2024,
+     "page": 98,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2021,
+     "page": 20,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 98,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2024,
+     "page": 98,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 98,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2024,
+     "page": 98,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2023,
+     "page": 98,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2024,
+     "page": 98,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 99,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2024,
+     "page": 99,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2023,
+     "page": 99,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2024,
+     "page": 99,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 35421,
+    "hnsw": 38150
+   },
+   "index_s": {
+    "lexical": 1.0,
+    "hnsw": 211.67
+   },
+   "n_chunks": 979
+  },
+  {
+   "id": "demisas-2024-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 16,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2024,
+     "page": 16,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2024,
+     "page": 16,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2024,
+     "page": 17,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2024,
+     "page": 17,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2024,
+     "page": 17,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2024,
+     "page": 17,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 12632,
+    "hnsw": 11082
+   },
+   "index_s": {
+    "lexical": 0.05,
+    "hnsw": 10.92
+   },
+   "n_chunks": 45
+  },
+  {
+   "id": "emlakkatilim-2023-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": 9,
+      "hnsw": 2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 64,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 64,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2022,
+     "page": 64,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2023,
+     "page": 64,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2022,
+     "page": 64,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2023,
+     "page": 64,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 13661,
+    "hnsw": 13023
+   },
+   "index_s": {
+    "lexical": 0.23,
+    "hnsw": 32.65
+   },
+   "n_chunks": 172
+  },
+  {
+   "id": "enerjisa-2024-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": null,
+      "hnsw": 8
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 8,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": null,
+      "hnsw": 8
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": null,
+      "hnsw": 6
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": null,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 9,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 160,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 160,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 160,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2024,
+     "page": 160,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 160,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2022,
+     "page": 160,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2024,
+     "page": 160,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 160,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 160,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2024,
+     "page": 160,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 160,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 160,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2024,
+     "page": 160,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 160,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 160,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2024,
+     "page": 161,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 161,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2022,
+     "page": 161,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2024,
+     "page": 161,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2023,
+     "page": 161,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2022,
+     "page": 161,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 28783,
+    "hnsw": 27370
+   },
+   "index_s": {
+    "lexical": 1.2,
+    "hnsw": 144.52
+   },
+   "n_chunks": 668
+  },
+  {
+   "id": "enerjisauretim-2023-tr",
+   "queries": [
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 7,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 11477,
+    "hnsw": 11857
+   },
+   "index_s": {
+    "lexical": 0.07,
+    "hnsw": 9.9
+   },
+   "n_chunks": 52
+  },
+  {
+   "id": "enka-2023-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 10,
+      "hnsw": 9
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": 9,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": null,
+      "hnsw": 10
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 9,
+      "hnsw": 10
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 9
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2023,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2022,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2021,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2021,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 63,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 29593,
+    "hnsw": 26727
+   },
+   "index_s": {
+    "lexical": 0.57,
+    "hnsw": 107.28
+   },
+   "n_chunks": 446
+  },
+  {
+   "id": "garanti-2023-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2023,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2022,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2021,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2021,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2020,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2020,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2020,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2020,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2019,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2019,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2019,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2019,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2018,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2018,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2018,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2018,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2017,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2017,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2017,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2017,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2016,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2016,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2016,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2016,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2015,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2015,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2015,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2015,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2018,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2019,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2020,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2021,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 10085,
+    "hnsw": 7625
+   },
+   "index_s": {
+    "lexical": 0.03,
+    "hnsw": 3.85
+   },
+   "n_chunks": 17
+  },
+  {
+   "id": "heinekenmy-2023-en",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": 6,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2018,
+     "page": 24,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2023,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2022,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2021,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 24,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 24,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2018,
+     "page": 24,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2023,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2022,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2021,
+     "page": 54,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 21530,
+    "hnsw": 20220
+   },
+   "index_s": {
+    "lexical": 0.13,
+    "hnsw": 30.93
+   },
+   "n_chunks": 152
+  },
+  {
+   "id": "hm-2023-en",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 3
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2019,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2022,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2023,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2019,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2023,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2022,
+     "page": 19,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 21336,
+    "hnsw": 23643
+   },
+   "index_s": {
+    "lexical": 0.6,
+    "hnsw": 80.45
+   },
+   "n_chunks": 353
+  },
+  {
+   "id": "holcim-2023-en",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2022,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2021,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2021,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 88,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 88,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2021,
+     "page": 88,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 19802,
+    "hnsw": 19129
+   },
+   "index_s": {
+    "lexical": 0.23,
+    "hnsw": 38.4
+   },
+   "n_chunks": 225
+  },
+  {
+   "id": "holmen-2023-en",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 6,
+      "hnsw": 5
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2020,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2019,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2022,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2021,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2020,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2019,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2021,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2020,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2019,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2020,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2019,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2022,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2021,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2020,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2019,
+     "page": 114,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 21611,
+    "hnsw": 18197
+   },
+   "index_s": {
+    "lexical": 0.42,
+    "hnsw": 100.86
+   },
+   "n_chunks": 489
+  },
+  {
+   "id": "kalekim-2023-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 6
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 68,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2021,
+     "page": 68,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2022,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2023,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2021,
+     "page": 68,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2021,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2022,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2021,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2022,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2023,
+     "page": 68,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 12639,
+    "hnsw": 11682
+   },
+   "index_s": {
+    "lexical": 0.36,
+    "hnsw": 50.27
+   },
+   "n_chunks": 210
+  },
+  {
+   "id": "kocmetalurji-2025-tr",
+   "queries": [
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": 7,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "energy",
+     "year": 2024,
+     "page": 43,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2025,
+     "page": 43,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2024,
+     "page": 43,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2025,
+     "page": 43,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2024,
+     "page": 44,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2025,
+     "page": 44,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2024,
+     "page": 44,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2025,
+     "page": 44,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 19369,
+    "hnsw": 20281
+   },
+   "index_s": {
+    "lexical": 0.15,
+    "hnsw": 41.07
+   },
+   "n_chunks": 168
+  },
+  {
+   "id": "microsoft-2025-en",
+   "queries": [],
+   "labels": [],
+   "context_chars": {
+    "lexical": 25204,
+    "hnsw": 25071
+   },
+   "index_s": {
+    "lexical": 0.27,
+    "hnsw": 43.6
+   },
+   "n_chunks": 291
+  },
+  {
+   "id": "microsoftfacts-2025-en",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": null,
+      "hnsw": 6
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 4,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 4,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2024,
+     "page": 4,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2023,
+     "page": 4,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2024,
+     "page": 4,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 4,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2024,
+     "page": 3,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 3,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2024,
+     "page": 3,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 3,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2020,
+     "page": 3,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2024,
+     "page": 6,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 6,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2024,
+     "page": 6,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2024,
+     "page": 6,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 6,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2024,
+     "page": 6,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2023,
+     "page": 6,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2024,
+     "page": 7,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": false,
+      "hnsw": false
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2023,
+     "page": 7,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": false,
+      "hnsw": false
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 39803,
+    "hnsw": 39955
+   },
+   "index_s": {
+    "lexical": 0.09,
+    "hnsw": 24.68
+   },
+   "n_chunks": 99
+  },
+  {
+   "id": "migros-2020-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": 8,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": null,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2020,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2019,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2018,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2020,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2019,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2018,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2020,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2019,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2018,
+     "page": 89,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2020,
+     "page": 92,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2019,
+     "page": 92,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2018,
+     "page": 92,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2020,
+     "page": 96,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 17702,
+    "hnsw": 19562
+   },
+   "index_s": {
+    "lexical": 1.02,
+    "hnsw": 67.71
+   },
+   "n_chunks": 346
+  },
+  {
+   "id": "oyakcimento-2023-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2023,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2021,
+     "page": 29,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2022,
+     "page": 29,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 29,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 17344,
+    "hnsw": 13227
+   },
+   "index_s": {
+    "lexical": 0.12,
+    "hnsw": 28.99
+   },
+   "n_chunks": 122
+  },
+  {
+   "id": "sabanci-2023-tr",
+   "queries": [
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 10,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": null,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": null,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": null,
+      "hnsw": null
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 28,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 28,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 28,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2020,
+     "page": 28,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 28,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 28,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2023,
+     "page": 28,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2022,
+     "page": 28,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2023,
+     "page": 28,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2022,
+     "page": 28,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2021,
+     "page": 28,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2020,
+     "page": 28,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 24492,
+    "hnsw": 25928
+   },
+   "index_s": {
+    "lexical": 1.19,
+    "hnsw": 167.97
+   },
+   "n_chunks": 728
+  },
+  {
+   "id": "sasa-2025-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 9,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": null,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 45,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2025,
+     "page": 45,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2024,
+     "page": 45,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2025,
+     "page": 45,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2024,
+     "page": 45,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2025,
+     "page": 45,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2024,
+     "page": 45,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2025,
+     "page": 45,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2024,
+     "page": 45,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2025,
+     "page": 45,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2024,
+     "page": 46,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2025,
+     "page": 46,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2024,
+     "page": 46,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2025,
+     "page": 46,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 16013,
+    "hnsw": 19861
+   },
+   "index_s": {
+    "lexical": 0.27,
+    "hnsw": 43.19
+   },
+   "n_chunks": 183
+  },
+  {
+   "id": "siemens-2023-en",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 6
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 9,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 4
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 60,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 60,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2023,
+     "page": 60,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2022,
+     "page": 60,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 60,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 60,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 60,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 60,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2019,
+     "page": 9,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": false,
+      "hnsw": false
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2023,
+     "page": 60,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 69,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 26336,
+    "hnsw": 26452
+   },
+   "index_s": {
+    "lexical": 0.76,
+    "hnsw": 113.76
+   },
+   "n_chunks": 504
+  },
+  {
+   "id": "siemensenergy-2023-en",
+   "queries": [
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": null,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": null,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 7,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": null,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 4
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 3,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 3,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 3,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 3,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 3,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 3,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2023,
+     "page": 3,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2022,
+     "page": 3,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2023,
+     "page": 3,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2022,
+     "page": 3,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 27112,
+    "hnsw": 24754
+   },
+   "index_s": {
+    "lexical": 0.34,
+    "hnsw": 62.75
+   },
+   "n_chunks": 414
+  },
+  {
+   "id": "sisecam-2025-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 8,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 9,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": null,
+      "hnsw": 6
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 6
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 42,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2025,
+     "page": 42,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2024,
+     "page": 42,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2025,
+     "page": 42,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2024,
+     "page": 42,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2025,
+     "page": 42,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2024,
+     "page": 43,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2025,
+     "page": 43,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2024,
+     "page": 45,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2025,
+     "page": 45,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2024,
+     "page": 46,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2025,
+     "page": 46,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 33820,
+    "hnsw": 35470
+   },
+   "index_s": {
+    "lexical": 0.19,
+    "hnsw": 56.89
+   },
+   "n_chunks": 224
+  },
+  {
+   "id": "storaenso-2023-en",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2019,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2020,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2019,
+     "page": 67,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2020,
+     "page": 67,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2021,
+     "page": 67,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2022,
+     "page": 67,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 67,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2019,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2020,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2021,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 67,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2019,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2020,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 67,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2023,
+     "page": 67,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2022,
+     "page": 67,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 71,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 71,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2021,
+     "page": 71,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 72,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2022,
+     "page": 72,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2021,
+     "page": 72,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2023,
+     "page": 72,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2022,
+     "page": 72,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2021,
+     "page": 72,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 36488,
+    "hnsw": 35288
+   },
+   "index_s": {
+    "lexical": 0.92,
+    "hnsw": 199.66
+   },
+   "n_chunks": 1037
+  },
+  {
+   "id": "thy-2023-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 7,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 8,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": null,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 3
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2020,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2019,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2023,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2022,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2021,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2021,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2019,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 193,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 194,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2022,
+     "page": 194,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2023,
+     "page": 194,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2022,
+     "page": 194,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 16979,
+    "hnsw": 17185
+   },
+   "index_s": {
+    "lexical": 0.54,
+    "hnsw": 148.11
+   },
+   "n_chunks": 638
+  },
+  {
+   "id": "tofas-2021-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 35,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2021,
+     "page": 35,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2021,
+     "page": 34,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2019,
+     "page": 20,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 17849,
+    "hnsw": 14207
+   },
+   "index_s": {
+    "lexical": 0.21,
+    "hnsw": 33.82
+   },
+   "n_chunks": 162
+  },
+  {
+   "id": "tofas-2024-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 21,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2024,
+     "page": 21,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2024,
+     "page": 21,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 24,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 16594,
+    "hnsw": 17798
+   },
+   "index_s": {
+    "lexical": 0.18,
+    "hnsw": 21.9
+   },
+   "n_chunks": 107
+  },
+  {
+   "id": "tupras-2022-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": null,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "scope2",
+     "rank": {
+      "lexical": null,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": null,
+      "hnsw": null
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 10,
+      "hnsw": 6
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "rank": {
+      "lexical": 8,
+      "hnsw": 5
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2018,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2019,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2020,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2018,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2019,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2020,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2021,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2",
+     "year": 2022,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2018,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2019,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2020,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 83,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2018,
+     "page": 82,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2019,
+     "page": 82,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2020,
+     "page": 82,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2021,
+     "page": 82,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 82,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2018,
+     "page": 82,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2019,
+     "page": 82,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2020,
+     "page": 82,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2021,
+     "page": 82,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_consumption",
+     "year": 2022,
+     "page": 82,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2018,
+     "page": 82,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2019,
+     "page": 82,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2020,
+     "page": 82,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2021,
+     "page": 82,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2022,
+     "page": 82,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 34686,
+    "hnsw": 33878
+   },
+   "index_s": {
+    "lexical": 0.6,
+    "hnsw": 137.31
+   },
+   "n_chunks": 503
+  },
+  {
+   "id": "turkcell-2024-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 95,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2024,
+     "page": 95,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2024,
+     "page": 95,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2024,
+     "page": 95,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2021,
+     "page": 96,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": false
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 96,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 96,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2024,
+     "page": 96,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2020,
+     "page": 98,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2021,
+     "page": 98,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2022,
+     "page": 98,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2023,
+     "page": 98,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2024,
+     "page": 98,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": false,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 31293,
+    "hnsw": 30153
+   },
+   "index_s": {
+    "lexical": 1.25,
+    "hnsw": 256.33
+   },
+   "n_chunks": 1237
+  },
+  {
+   "id": "turkiyesigorta-2025-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 3
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "rank": {
+      "lexical": 5,
+      "hnsw": 2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2024,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2025,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2023,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2024,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2025,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2024,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2025,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2024,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2025,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2024,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2025,
+     "page": 30,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2023,
+     "page": 29,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2024,
+     "page": 29,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "renewable_share",
+     "year": 2025,
+     "page": 29,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 29941,
+    "hnsw": 28802
+   },
+   "index_s": {
+    "lexical": 0.52,
+    "hnsw": 40.45
+   },
+   "n_chunks": 200
+  },
+  {
+   "id": "turktelekom-2023-tr",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 2,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 3,
+      "hnsw": 2
+     }
+    },
+    {
+     "metric": "energy",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 4
+     }
+    },
+    {
+     "metric": "waste",
+     "rank": {
+      "lexical": 4,
+      "hnsw": 2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2020,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2023,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2022,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2022,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 125,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 125,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2023,
+     "page": 125,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "energy",
+     "year": 2022,
+     "page": 125,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "water_withdrawal",
+     "year": 2023,
+     "page": 125,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2023,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "waste",
+     "year": 2022,
+     "page": 125,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 28740,
+    "hnsw": 27162
+   },
+   "index_s": {
+    "lexical": 2.12,
+    "hnsw": 195.13
+   },
+   "n_chunks": 810
+  },
+  {
+   "id": "videndum-2023-en",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope3",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2023,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2022,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope1",
+     "year": 2021,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2023,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2022,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2021,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2023,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2022,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2021,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2023,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2022,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope3",
+     "year": 2021,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2023,
+     "page": 1,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2022,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2021,
+     "page": 1,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 2504,
+    "hnsw": 2504
+   },
+   "index_s": {
+    "lexical": 0.01,
+    "hnsw": 0.42
+   },
+   "n_chunks": 2
+  },
+  {
+   "id": "wellsfargo-2025-en",
+   "queries": [
+    {
+     "metric": "scope1",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "rank": {
+      "lexical": 1,
+      "hnsw": 1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "metric": "scope1",
+     "year": 2025,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_location",
+     "year": 2025,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "scope2_market",
+     "year": 2025,
+     "page": 2,
+     "rules_ok": true,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    },
+    {
+     "metric": "total_ghg",
+     "year": 2025,
+     "page": 2,
+     "rules_ok": false,
+     "in_context": {
+      "lexical": true,
+      "hnsw": true
+     },
+     "number_in_context": {
+      "lexical": true,
+      "hnsw": true
+     }
+    }
+   ],
+   "context_chars": {
+    "lexical": 7175,
+    "hnsw": 8270
+   },
+   "index_s": {
+    "lexical": 0.02,
+    "hnsw": 2.5
+   },
+   "n_chunks": 16
+  }
+ ]
+}

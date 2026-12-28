@@ -19,6 +19,8 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -e ".[all]"
+      - name: HNSW index for the optional-retriever tests (no PyTorch, no model download)
+        run: pip install "$(python -c "import re; print(re.search(r'minihnsw @ [^\"]+', open('pyproject.toml').read())[0])")"
       - name: Lint
         run: |
           ruff check src tests app
