@@ -32,6 +32,7 @@ T = {
         "trend": "Emissions vs. target path",
         "ask": "Ask the report",
         "askph": "e.g. What is the net-zero target year?",
+        "notext": "No readable text found in this PDF. It may be a scan; run OCR on it and try again.",
         "pages": "pages",
         "llm": "Use Claude (if an API key is configured)",
         "disclaimer": "Flags are prompts for scrutiny, not verdicts. Always check the cited pages.",
@@ -51,6 +52,7 @@ T = {
         "trend": "Emisyonlar ve hedef yolu",
         "ask": "Rapora soru sorun",
         "askph": "örn. Net sıfır hedef yılı nedir?",
+        "notext": "Bu PDF'de okunabilir metin bulunamadı. Taranmış bir belge olabilir; OCR uygulayıp tekrar deneyin.",
         "pages": "sayfa",
         "llm": "Claude kullan (API anahtarı tanımlıysa)",
         "disclaimer": "Uyarılar bir hüküm değil, dikkat çağrısıdır. Atıf yapılan sayfaları mutlaka kontrol edin.",
@@ -219,7 +221,9 @@ if data:
     q = st.text_input(t["ask"], placeholder=t["askph"], label_visibility="collapsed")
     if q:
         out = answer_question(doc, q, llm=provider if use_llm else None)
-        if out["answer"]:
+        if out["mode"] == "no_text":
+            st.warning(t["notext"])
+        elif out["answer"]:
             st.write(out["answer"])
         for s in out["sources"][:3]:
             st.caption(f"p. {s['page']}")

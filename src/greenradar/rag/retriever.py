@@ -89,8 +89,8 @@ class HybridRetriever:
         self.vec = TfidfVectorizer(
             analyzer="char_wb", ngram_range=(3, 5), min_df=1, sublinear_tf=True, lowercase=True
         )
-        texts = [c.text for c in chunks] or [""]
-        self.mat = self.vec.fit_transform(texts)
+        # a scanned PDF has no text, and the vectorizer cannot be fitted on nothing
+        self.mat = self.vec.fit_transform([c.text for c in chunks]) if chunks else None
 
     @classmethod
     def from_document(cls, doc: Document) -> HybridRetriever:

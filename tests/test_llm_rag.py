@@ -3,6 +3,7 @@ from greenradar.llm import MockProvider, get_provider
 from greenradar.llm.anthropic_provider import _strict
 from greenradar.llm.extractor import LLMExtraction, answer_question
 from greenradar.models import Metric
+from greenradar.pdf import load_pdf
 from greenradar.rag import HybridRetriever
 
 
@@ -60,6 +61,17 @@ def test_answer_question_extractive_and_llm(en_doc):
         en_doc, "carbon neutral?", llm=MockProvider(responses={"text": "2040 (p. 1)"})
     )
     assert out["answer"] == "2040 (p. 1)"
+
+
+def test_scanned_pdf_without_text(scanned_pdf):
+    doc = load_pdf(scanned_pdf)
+    assert HybridRetriever.from_document(doc).search("net zero") == []
+    llm = MockProvider(responses={"text": "made up"})
+    for provider in (None, llm):
+        out = answer_question(doc, "What is the net zero target?", llm=provider)
+        assert out["mode"] == "no_text" and out["answer"] and out["sources"] == []
+    assert not llm.calls  # nothing to ground an answer on, so the model is not asked
+    assert analyze_document(doc, llm=MockProvider()).kpis == []
 
 
 def test_get_provider_defaults(monkeypatch):

@@ -35,6 +35,19 @@ Kapsam 1 ve 2 emisyonlarımızı 2030 yılına kadar 2021 yılına göre %42 aza
 
 
 @pytest.fixture(scope="session")
+def scanned_pdf():
+    """A PDF whose only page is an image, like a scan without OCR."""
+    import pymupdf
+
+    pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 50, 50))
+    pix.clear_with(200)
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        page.insert_image(page.rect, pixmap=pix)
+        return doc.tobytes()
+
+
+@pytest.fixture(scope="session")
 def synthetic_pdf():
     rep = generate(7, language="tr")
     return rep, to_pdf_bytes(rep)

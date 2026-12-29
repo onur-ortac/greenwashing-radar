@@ -22,6 +22,12 @@ def test_analyze_and_ask(synthetic_pdf):
     assert r.status_code == 200 and r.json()["sources"]
 
 
+def test_ask_scanned_pdf(scanned_pdf):
+    files = {"file": ("scan.pdf", scanned_pdf, "application/pdf")}
+    r = client.post("/ask", files=files, data={"question": "net zero?"})
+    assert r.status_code == 200 and r.json()["mode"] == "no_text"
+
+
 def test_rejects_non_pdf():
     r = client.post("/analyze", files={"file": ("x.txt", b"hello", "text/plain")})
     assert r.status_code == 415

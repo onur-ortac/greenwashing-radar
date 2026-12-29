@@ -161,7 +161,7 @@ greenradar analyze report.pdf                 # rule-based, no key needed
 greenradar ask report.pdf "Net sıfır hedef yılı nedir?"
 streamlit run app/streamlit_app.py            # demo; ?sample=3&lang=en loads a sample
 uvicorn greenradar.api:app                    # POST /analyze, POST /ask, GET /health
-pytest -q                                     # 71 tests, no API key required
+pytest -q                                     # 75 tests, no API key required
 
 # Docker (demo on :8501, API target on :8000) — see docs/deploy.md
 docker build -t greenradar . && docker run -p 8501:8501 greenradar

@@ -291,9 +291,14 @@ def verify_kpis(
     return out, stats
 
 
+NO_TEXT = "No readable text found in this PDF. It may be a scan; run OCR on it and try again."
+
+
 def answer_question(doc: Document, question: str, llm=None, k: int = 5) -> dict:
     """RAG Q&A with page citations. Without an LLM, returns the best passages (extractive)."""
     retr = HybridRetriever.from_document(doc)
+    if not retr.chunks:
+        return {"answer": NO_TEXT, "sources": [], "mode": "no_text"}
     hits = retr.search(question, k=k)
     sources = [{"page": c.page, "text": c.text[:800], "score": round(s, 4)} for c, s in hits]
     if llm is None:
