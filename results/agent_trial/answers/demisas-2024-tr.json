@@ -1,0 +1,33 @@
+{
+ "prompt_sha256": "de246d783216a7bbbd69618b77085f28c49b0fd5ff6725c562f2966390b78f0e",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Table prints 2024 Kapsam1 emissions as 31.853."
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Table prints 2024 Kapsam2 emissions as 42.544."
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Table prints 2024 total of Kapsam1 and 2 as 74.397."
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Table prints total water withdrawn as 222,7 binM3 for 2024."
+  }
+ ]
+}

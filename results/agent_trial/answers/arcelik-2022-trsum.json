@@ -1,0 +1,40 @@
+{
+ "prompt_sha256": "e2c2156dd55ce9649fcde517391c2ae3a51d85fd6fab9a7b5a8ecccd29d5a16d",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "2030 is a target year, not an emissions value"
+  },
+  {
+   "id": 1,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "30 is a chart axis label, not Scope 2 emissions"
+  },
+  {
+   "id": 2,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "159 is the number of suppliers providing data"
+  },
+  {
+   "id": 3,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Water savings at the Romanian plant, not consumption"
+  },
+  {
+   "id": 4,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Figure belongs to reporting year 2022; no 2018 withdrawal on page"
+  }
+ ]
+}

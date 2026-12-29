@@ -1,0 +1,236 @@
+{
+ "prompt_sha256": "770f981fe7fa4336ec8a58dad7b88de6a7b5ccd40f74c87c9c2aa08b3f909bf3",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total energy consumption row, 2021 column"
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total energy consumption row, 2022 column"
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total energy consumption row, 2023 column"
+  },
+  {
+   "id": 3,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "2020 cell is a dash; %54 belongs to 2023"
+  },
+  {
+   "id": 4,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "2021 cell is a dash; %80 is the 2030 target"
+  },
+  {
+   "id": 5,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Renewable capacity target for 2050, not a reported share"
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 row, 2021 column"
+  },
+  {
+   "id": 7,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 row, 2022 column"
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1 row, 2023 column"
+  },
+  {
+   "id": 9,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "21,3 million is 2022 total of all scopes; Scope 2 only as percentage"
+  },
+  {
+   "id": 10,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 market-based row, 2021 column"
+  },
+  {
+   "id": 11,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 market-based row, 2022 column"
+  },
+  {
+   "id": 12,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2 market-based row, 2023 column"
+  },
+  {
+   "id": 13,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 row, 2020 column"
+  },
+  {
+   "id": 14,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 row, 2021 column"
+  },
+  {
+   "id": 15,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 row, 2022 column"
+  },
+  {
+   "id": 16,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3 row, 2023 column"
+  },
+  {
+   "id": 17,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "2030 column is a target"
+  },
+  {
+   "id": 18,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1+2 only; scope 3 printed separately, no total"
+  },
+  {
+   "id": 19,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam row covering scopes 1-3, 2021 column"
+  },
+  {
+   "id": 20,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam row covering scopes 1-3, 2022 column"
+  },
+  {
+   "id": 21,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Toplam row covering scopes 1-3, 2023 column"
+  },
+  {
+   "id": 22,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "2030 column is a target, scope 1+2 only"
+  },
+  {
+   "id": 23,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total waste row, 2020 column (excludes Enerjisa Üretim ash)"
+  },
+  {
+   "id": 24,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total waste row, 2021 column (excludes Enerjisa Üretim ash)"
+  },
+  {
+   "id": 25,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total waste row, 2022 column (excludes Enerjisa Üretim ash)"
+  },
+  {
+   "id": 26,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total waste row, 2023 column (excludes Enerjisa Üretim ash)"
+  },
+  {
+   "id": 27,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su tüketimi row, 2021 column"
+  },
+  {
+   "id": 28,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su tüketimi row, 2022 column"
+  },
+  {
+   "id": 29,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su tüketimi row, 2023 column"
+  },
+  {
+   "id": 30,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su çekimi row, 2021 column"
+  },
+  {
+   "id": 31,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su çekimi row, 2022 column"
+  },
+  {
+   "id": 32,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Su çekimi row, 2023 column"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "prompt_sha256": "5e64936bb3abfcabbf5b9fab072ff3f6889806b1b98a92deae7ffb9b0620faa8",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 1, 2023 table"
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 2, 2023 table"
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kapsam 3, 2023 table"
+  },
+  {
+   "id": 3,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 1+2 only; scope 3 printed separately, no total"
+  },
+  {
+   "id": 4,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total waste used as input, not waste generated"
+  }
+ ]
+}

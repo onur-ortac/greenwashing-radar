@@ -1,0 +1,131 @@
+{
+ "prompt_sha256": "f4ade2b97cf3a5f2c3716f8f976567d90f8423ce6483305b8471db923c559127",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Figure is for 2024; page has no 2021 total energy"
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total energy consumption 2024 printed on page"
+  },
+  {
+   "id": 2,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "63% is the 2024 share; no 2021 figure on page"
+  },
+  {
+   "id": 3,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "63",
+   "corrected_unit_as_printed": "%",
+   "reason": "54 is 2023; 2024 market-based share is 63"
+  },
+  {
+   "id": 4,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "5.122.297",
+   "corrected_unit_as_printed": "ton CO2e / yıl",
+   "reason": "324.920 is Scope 2; Scope 1 2021 is 5.122.297"
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Gross Scope 1, 2023 column"
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Gross Scope 1, 2024 column"
+  },
+  {
+   "id": 7,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "40 is million kWh generation; page gives only a Scope 2 reduction"
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Location-based Scope 2, 2023 column"
+  },
+  {
+   "id": 9,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Location-based Scope 2, 2024 column"
+  },
+  {
+   "id": 10,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "73 is a percentage reduction; no 2033 Scope 2 figure"
+  },
+  {
+   "id": 11,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 3 total, 2023 column"
+  },
+  {
+   "id": 12,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Scope 3 total, 2024 column"
+  },
+  {
+   "id": 13,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Non-hazardous waste only; total waste not printed"
+  },
+  {
+   "id": 14,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Non-hazardous waste only; total waste not printed"
+  },
+  {
+   "id": 15,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total water consumption 2,30 million m3 printed"
+  },
+  {
+   "id": 16,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "2.408",
+   "corrected_unit_as_printed": "milyon L",
+   "reason": "98,6 is water-stress percentage; total withdrawal is 2.408"
+  },
+  {
+   "id": 17,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "2.328",
+   "corrected_unit_as_printed": "milyon L",
+   "reason": "99,6 is water-stress percentage; total withdrawal is 2.328"
+  }
+ ]
+}

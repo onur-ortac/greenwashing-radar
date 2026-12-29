@@ -1,0 +1,54 @@
+{
+ "prompt_sha256": "593ed876b920760f3ec2330522dabf6886e6cbc12d06daaf5ef4fe73a82131dd",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Planned additional solar generation, not total energy consumption."
+  },
+  {
+   "id": 1,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Wrapped digit of Osmaniye site value; no company total printed."
+  },
+  {
+   "id": 2,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Wrapped digits of Osmaniye site value; no company total printed."
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Tüketilen toplam su row prints this value for the year."
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Tüketilen toplam su row prints this value for the year."
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Çekilen toplam su row prints this value for the year."
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Çekilen toplam su row prints this value for the year."
+  }
+ ]
+}

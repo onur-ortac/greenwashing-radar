@@ -1,0 +1,222 @@
+{
+ "prompt_sha256": "9180d8e8396f0288ee6a04b58b121198a9ba5b1e12841b30ab2ab964362f2c3f",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 7,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 8,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 9,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 10,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 11,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 12,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 13,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 14,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 15,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Page 98 is a GRI index; 11.1.7 is a sector standard reference number."
+  },
+  {
+   "id": 16,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Combined Scope 1 and 2 total printed for this year."
+  },
+  {
+   "id": 17,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Combined Scope 1 and 2 total printed for this year."
+  },
+  {
+   "id": 18,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Combined Scope 1 and 2 total printed for this year."
+  },
+  {
+   "id": 19,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Combined Scope 1 and 2 total printed for this year."
+  },
+  {
+   "id": 20,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Combined Scope 1 and 2 total printed for this year."
+  },
+  {
+   "id": 21,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 22,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 23,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 24,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 25,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Company-level row prints this value in the matching year column."
+  },
+  {
+   "id": 26,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "29,9",
+   "corrected_unit_as_printed": "milyon m3",
+   "reason": "Value is raw water row; Toplam Su Tüketimi row prints the total."
+  },
+  {
+   "id": 27,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "29,6",
+   "corrected_unit_as_printed": "milyon m3",
+   "reason": "Value is raw water row; Toplam Su Tüketimi row prints the total."
+  },
+  {
+   "id": 28,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "23,8",
+   "corrected_unit_as_printed": "milyon m3",
+   "reason": "Value is raw water row; Toplam Su Tüketimi row prints the total."
+  },
+  {
+   "id": 29,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "26,3",
+   "corrected_unit_as_printed": "milyon m3",
+   "reason": "Value is raw water row; Toplam Su Tüketimi row prints the total."
+  },
+  {
+   "id": 30,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "27,1",
+   "corrected_unit_as_printed": "milyon m3",
+   "reason": "Value is raw water row; Toplam Su Tüketimi row prints the total."
+  }
+ ]
+}

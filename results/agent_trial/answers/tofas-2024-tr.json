@@ -1,0 +1,26 @@
+{
+ "prompt_sha256": "53d1f822efd3ae0b6e758518544123960104af54e1f697fe2d97c90a56f8fe1b",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total direct GHG emissions, company level"
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total indirect energy emissions, location-based"
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed total GHG emissions (direct plus energy indirect)"
+  }
+ ]
+}

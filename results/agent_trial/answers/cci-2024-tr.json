@@ -1,0 +1,208 @@
+{
+ "prompt_sha256": "1d36a9b4c318b83799d76e7d694422ff434422ca844563a78eb6d93ee49da296",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Planned green power purchase share for 2030, not a reported result"
+  },
+  {
+   "id": 1,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kazakhstan value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 2,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kazakhstan value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 3,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kazakhstan value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 4,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kazakhstan value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 5,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "192.613",
+   "corrected_unit_as_printed": "t CO2e",
+   "reason": "Value is Kazakhstan; all-countries Scope 1 is printed"
+  },
+  {
+   "id": 6,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 7,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 8,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 9,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 10,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "222.547",
+   "corrected_unit_as_printed": "t CO2e",
+   "reason": "Value is Türkiye; all-countries location-based figure is printed"
+  },
+  {
+   "id": 11,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 12,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 13,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 14,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 15,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "213.723",
+   "corrected_unit_as_printed": "t CO2e",
+   "reason": "Value is Türkiye; all-countries market-based figure is printed"
+  },
+  {
+   "id": 16,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kazakhstan value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 17,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kazakhstan value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 18,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kazakhstan value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 19,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Kazakhstan value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 20,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "4.060.282",
+   "corrected_unit_as_printed": "t CO2e",
+   "reason": "Value is Kazakhstan; all-countries Scope 3 is printed"
+  },
+  {
+   "id": 21,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 22,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 23,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "NOx total from fuel use, not greenhouse gas emissions"
+  },
+  {
+   "id": 24,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye value; all-countries total is printed only for 2024"
+  },
+  {
+   "id": 25,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "4.466.618",
+   "corrected_unit_as_printed": "t CO2e",
+   "reason": "Value is Türkiye; grand total is printed"
+  },
+  {
+   "id": 26,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Nine is the number of injury types, not waste"
+  },
+  {
+   "id": 27,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Türkiye 2024 value; no 2023 withdrawal on page"
+  },
+  {
+   "id": 28,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "CCI-wide total water withdrawal for 2024"
+  }
+ ]
+}

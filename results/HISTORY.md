@@ -43,3 +43,13 @@ Conclusion: more rules move the errors around rather than removing them. The nex
 is a verifier (the grounded Claude pass) on top of the rules, not more rules.
 Stopping bar: dev plateau (last three changes +0.5, +0.6, +0.0 points recall) reached;
 the stretch bar (dev 0.80 / 0.88) was not.
+
+## Claude verifier, agent trial (2026-12-28, provisional)
+
+Independent agents answered the verifier prompts instead of the API. Dev reports only; the hold-out
+was not used. Labels are Claude-made and not human-checked. Details: [agent_trial](agent_trial/README.md).
+
+| date (UTC) | version | split | docs | KPI recall | KPI precision |
+|---|---|---|---|---|---|
+| 2026-12-28 | rules v3 | dev, all 41 | 41 | 0.728 | 0.886 |
+| 2026-12-28 | rules v3 + verifier (agents, one run) | dev, all 41 | 41 | 0.765 | 0.966 |

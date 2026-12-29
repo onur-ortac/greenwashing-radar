@@ -1,0 +1,47 @@
+{
+ "prompt_sha256": "f0d15ce3249a9b7a56c5c324c74cb1c81b2fab0e3d0c5aa5d0303ece9b03c776",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "%17",
+   "corrected_unit_as_printed": "%",
+   "reason": "50% is the 2030 target; 2025 share is 17%"
+  },
+  {
+   "id": 1,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "347.400",
+   "corrected_unit_as_printed": "tCO2e",
+   "reason": "1 is a fragment; Scope 1 total 2025 is 347.400"
+  },
+  {
+   "id": 2,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "1.338",
+   "corrected_unit_as_printed": "1000 m3",
+   "reason": "Wrong scale: table is in 1000 m3"
+  },
+  {
+   "id": 3,
+   "verdict": "corrected",
+   "corrected_value_as_printed": "4.293",
+   "corrected_unit_as_printed": "1000 m3",
+   "reason": "Wrong scale: table is in 1000 m3"
+  },
+  {
+   "id": 4,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total water withdrawn 2024, in 1.000 m3"
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Total water withdrawn 2025, in 1.000 m3"
+  }
+ ]
+}

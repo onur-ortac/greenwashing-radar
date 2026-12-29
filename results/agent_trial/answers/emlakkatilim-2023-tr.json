@@ -1,0 +1,26 @@
+{
+ "prompt_sha256": "5bb50cb699b02cedc6e3b76d1bf7a3f4b5dd7a405bc1ce82523f0e6b01a53985",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Cited page prints this company-level value for the metric and year."
+  },
+  {
+   "id": 1,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Cited page prints this company-level value for the metric and year."
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Cited page prints this company-level value for the metric and year."
+  }
+ ]
+}

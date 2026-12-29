@@ -1,0 +1,110 @@
+{
+ "prompt_sha256": "744c0be2f3c7dc7ac3c6c9b7fd228c4bf4647d820d7e0290bf606b94d2779828",
+ "checks": [
+  {
+   "id": 0,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Page states more than 79% of purchased electricity was renewable in fiscal 2023."
+  },
+  {
+   "id": 1,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Electric vehicle share, not renewable electricity; no 2030 actual."
+  },
+  {
+   "id": 2,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed in emissions table for this scope and fiscal year."
+  },
+  {
+   "id": 3,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed in emissions table for this scope and fiscal year."
+  },
+  {
+   "id": 4,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Fragment of '1,000 metric tons'; no 2030 Scope 1 figure."
+  },
+  {
+   "id": 5,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed in emissions table for this scope and fiscal year."
+  },
+  {
+   "id": 6,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Printed in emissions table for this scope and fiscal year."
+  },
+  {
+   "id": 7,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Fiscal 2022 downstream subtotal; page has no 2019 Scope 3 figure."
+  },
+  {
+   "id": 8,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Fiscal 2022 upstream subtotal; page has no 2020 Scope 3 figure."
+  },
+  {
+   "id": 9,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Fiscal 2023 upstream subtotal; page has no 2030 Scope 3 figure."
+  },
+  {
+   "id": 10,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Sum of Scopes 1 and 2 only; excludes separately reported Scope 3."
+  },
+  {
+   "id": 11,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Sum of Scopes 1 and 2 only; excludes separately reported Scope 3."
+  },
+  {
+   "id": 12,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Fiscal 2022 emissions reduced through renewables, not total emissions; no 2030 figure."
+  },
+  {
+   "id": 13,
+   "verdict": "rejected",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Page reference number, not a water consumption figure."
+  },
+  {
+   "id": 14,
+   "verdict": "confirmed",
+   "corrected_value_as_printed": null,
+   "corrected_unit_as_printed": null,
+   "reason": "Page states total water withdrawal of 14.26 million m3 in fiscal 2023."
+  }
+ ]
+}
