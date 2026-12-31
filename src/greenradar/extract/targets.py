@@ -50,7 +50,7 @@ SCOPE_MENTION = re.compile(
 
 
 NATIONAL = re.compile(
-    r"türkiye[’'`]?(nin|’nin)\s+(20\d\d\s+)?(net|karbon)|turkey[’']s|türkiye[’']s|country[’']s|ulusal\s+(net|hedef)|national\s+(net|target)|paris\s+agreement[’']s|eu[’']s",
+    r"(?:türkiye[’'`]?(nin|’nin)|ülkemizin)\s+(20\d\d\s+)?(net|karbon)|turkey[’']s|türkiye[’']s|country[’']s|ulusal\s+(net|hedef)|national\s+(net|target)|paris\s+agreement[’']s|eu[’']s",
     re.I,
 )
 
@@ -78,8 +78,10 @@ PAST = re.compile(
     r"sağladık|sağlanmıştır|gerçekleştirdik|düşürdük|düşürülmüştür|ulaştık",
     re.I,
 )
+# "şirket" (the company) but not the generic plural "şirketler"; "şirketlerimiz" still counts
+# through the possessive suffix.
 FIRST_PERSON = re.compile(
-    r"\b(we|our|us)\b|[ıiuü]m[ıiuü]z\b|[ıiuü]m[ıiuü]z[ıiuüdaenl]|yoruz\b|şirket|company|group\b|grup",
+    r"\b(we|our|us)\b|[ıiuü]m[ıiuü]z\b|[ıiuü]m[ıiuü]z[ıiuüdaenl]|yoruz\b|şirket(?!ler)|company|group\b|grup",
     re.I,
 )
 
@@ -107,10 +109,6 @@ def _target_year_near(
     return cands[0][2]
 
 
-def _scopes_near(ctx: str) -> list[str]:
-    return _scopes(ctx)
-
-
 def _scopes(sentence: str) -> list[str]:
     scopes: set[str] = set()
     for m in SCOPE_MENTION.finditer(sentence):
@@ -121,6 +119,119 @@ def _scopes(sentence: str) -> list[str]:
     ):
         scopes = {"scope1", "scope2"}
     return sorted(scopes)
+
+
+_CLAUSE_SEP = re.compile(r"[,;]\s+|\s(?:and|while|ve|ile)\s", re.I)
+# A further percentage that is a coverage share or another topic, not a second reduction target.
+_NOT_REDUCTION = re.compile(
+    r"renewab|yenilenebilir|recycl|geri\s+dönüş|increas|improv|artır|arttır|supplier|tedarikçi",
+    re.I,
+)
+_OTHER_TOPIC = re.compile(
+    r"\b(water|waste|energy|electricity|su|suyu|atık|enerji|elektrik|klinker|clinker)", re.I
+)
+_EMISSION = re.compile(r"emission|emisyon|ghg|co2|carbon|karbon|sera\s+gaz", re.I)
+# "64% of suppliers", "%64'ünün" (a share) or "%25'e düşürmek" (a level to reach, not a cut)
+_NOT_A_CUT = re.compile(r"\s*(?:of\b|[’'](?:[ıiuü]n[ıiuü]n?|s[ıiuü]n[ıiuü]n?|y?[ea])\b)", re.I)
+# Sentences with more percentages than this are flattened tables, where pairing is unreliable.
+_MAX_PCTS = 4
+
+
+def _pct_clauses(s: str, pcts: list[re.Match]) -> list[tuple[int, int]]:
+    """Split a sentence into one (start, end) clause per percentage.
+
+    The scope may come before its percentage ("Scope 3 emissions by 25%", usual in Turkish) or
+    after it ("a 25% cut in Scope 3"). The order that pairs more percentages with a scope wins;
+    ties go to the one with the shorter scope-to-percentage distances.
+    """
+    scopes = list(SCOPE_MENTION.finditer(s))
+    before, after = [], []
+    for i, p in enumerate(pcts):
+        lo = pcts[i - 1].end() if i else 0
+        hi = pcts[i + 1].start() if i + 1 < len(pcts) else len(s)
+        before += [
+            min(d)
+            for d in [[p.start() - m.end() for m in scopes if lo <= m.start() < p.start()]]
+            if d
+        ]
+        after += [
+            min(d)
+            for d in [[m.start() - p.end() for m in scopes if p.end() <= m.start() < hi]]
+            if d
+        ]
+    scope_first = (-len(before), sum(before)) <= (-len(after), sum(after))
+
+    cuts = [0]
+    for p, nxt in zip(pcts, pcts[1:], strict=False):
+        start, limit = p.end(), nxt.start()
+        if scope_first:
+            limit = next((m.start() for m in scopes if start <= m.start() < limit), limit)
+        else:
+            start = max([start, *(m.end() for m in scopes if start <= m.start() < limit)])
+        seps = [m.start() for m in _CLAUSE_SEP.finditer(s, start, limit)]
+        cuts.append(seps[-1] if seps else limit)
+    return list(zip(cuts, cuts[1:] + [len(s)], strict=True))
+
+
+def _reduction_targets(
+    s: str, lang: str, b_year: int | None, claimed_years: set
+) -> list[tuple[float, int | None, int | None, list[str], bool]]:
+    """All reduction targets in a sentence: (pct, target year, base year, scopes, intensity).
+
+    The first valid percentage is always a target. A further one only counts when it covers
+    different scopes or has its own target year; otherwise it is more likely an interim result,
+    a coverage share or a restatement.
+    """
+    pcts = sorted([*PCT.finditer(s), *PCT_TR_WORD.finditer(s)], key=lambda m: m.start())
+    if not pcts:
+        return []
+    clauses = _pct_clauses(s, pcts)
+    clause_scopes = [_scopes(s[a:b]) for a, b in clauses]
+    out: list[tuple[float, int | None, int | None, list[str], bool]] = []
+    for i, (pm, (a, b)) in enumerate(zip(pcts, clauses, strict=True)):
+        pct = float(next(g for g in pm.groups() if g).replace(",", "."))
+        if not 0 < pct <= 100:
+            continue
+        if PAST.search(s[max(0, pm.start() - 80) : pm.end() + 40]) and not re.search(
+            r"\b(will|aim|target|plan)\b|hedef|amaçl|taahhüt",
+            s[pm.end() : pm.end() + 80],
+            re.I,
+        ):
+            continue  # an achievement ("we reduced ... by 22%"), not a target
+        window = s[max(0, pm.start() - 150) : pm.end() + 60]
+        if not 1 < len(pcts) <= _MAX_PCTS:
+            y = _target_year_near(s, pm.start(), lang, after=b_year, avoid=claimed_years)
+            return [(pct, y, b_year, _scopes(window), bool(INTENSITY.search(window)))]
+
+        clause = s[a:b]
+        bm = BASE_YEAR.search(clause)
+        base = int(next(g for g in bm.groups() if g)) if bm else b_year
+        # Turkish states the year before the percentage; a later one belongs to other text
+        year_part = s[a : pm.end()] if lang == "tr" else clause
+        own_years = [int(next(g for g in m.groups() if g)) for m in TARGET_YEAR.finditer(year_part)]
+        own_year = any(not base or y > base for y in own_years)
+        if own_year:
+            y = _target_year_near(year_part, pm.start() - a, lang, after=base, avoid=claimed_years)
+        elif lang == "tr" and out:
+            y = out[-1][1]
+        else:
+            y = _target_year_near(s, pm.start(), lang, after=base, avoid=claimed_years)
+        # "Scope 1 and 2 by 15% by 2025 and 42% by 2030": the second one shares the scopes
+        nearby = [*reversed(clause_scopes[:i]), *clause_scopes[i + 1 :]]
+        scopes = clause_scopes[i] or next((x for x in nearby if x), [])
+        if out:
+            if (
+                _NOT_REDUCTION.search(clause)
+                or (_OTHER_TOPIC.search(clause) and not _EMISSION.search(clause))
+                or _NOT_A_CUT.match(s, pm.end())
+            ):
+                continue
+            new_scopes = clause_scopes[i] and all(scopes != t[3] for t in out)
+            new_year = own_year and all(y != t[1] for t in out)
+            if not (new_scopes or new_year):
+                continue
+        out.append((pct, y, base, scopes, bool(INTENSITY.search(clause))))
+    return out
 
 
 def split_sentences(text: str) -> list[str]:
@@ -151,7 +262,7 @@ def split_sentences(text: str) -> list[str]:
 def extract_targets(doc: Document) -> list[Target]:
     lang = doc.language
     targets: list[Target] = []
-    seen: dict[tuple, Target] = {}
+    seen: dict[tuple, list[Target]] = {}
     for page in doc.pages:
         for s in split_sentences(page.text):
             if len(s) < 20 or len(s) > 600:
@@ -162,18 +273,20 @@ def extract_targets(doc: Document) -> list[Target]:
             b_year = int(next(g for g in by.groups() if g)) if by else None
             if b_year and t_year and b_year >= t_year:
                 b_year = None
-            found: list[tuple[TargetType, float | None, int | None, str]] = []
+            found: list[
+                tuple[TargetType, float | None, int | None, int | None, list[str], bool]
+            ] = []
             national = NATIONAL.search(s) or (NATIONAL_CTX.search(s) and not FIRST_PERSON.search(s))
             claimed_years: set[int] = set()
             nz = NET_ZERO.search(s)
             if nz and not national:
                 y = _target_year_near(s, nz.start(), lang, after=b_year)
-                found.append((TargetType.NET_ZERO, None, y, s))
+                found.append((TargetType.NET_ZERO, None, y, None, [], False))
                 claimed_years.add(y)
             nt = NEUTRAL.search(s)
             if nt and not nz and not national:
                 y = _target_year_near(s, nt.start(), lang, after=b_year)
-                found.append((TargetType.CARBON_NEUTRAL, None, y, s))
+                found.append((TargetType.CARBON_NEUTRAL, None, y, None, [], False))
                 claimed_years.add(y)
             rm = RENEW.search(s)
             if rm and t_year and COMMIT.search(s) and not national:
@@ -182,7 +295,9 @@ def extract_targets(doc: Document) -> list[Target]:
                         TargetType.RENEWABLE,
                         float(next((g for g in rm.groups() if g), 100)),
                         t_year,
-                        s,
+                        None,
+                        [],
+                        False,
                     )
                 )
             elif (
@@ -190,43 +305,36 @@ def extract_targets(doc: Document) -> list[Target]:
                 and t_year
                 and COMMIT.search(s)
                 and not national
-                and re.search(r"emission|emisyon|ghg|co2|carbon|karbon|sera\s+gaz", s, re.I)
+                and _EMISSION.search(s)
             ):
-                for pm in list(PCT.finditer(s)) + list(PCT_TR_WORD.finditer(s)):
-                    pct = float(next(g for g in pm.groups() if g).replace(",", "."))
-                    if not 0 < pct <= 100:
-                        continue
-                    if PAST.search(s[max(0, pm.start() - 80) : pm.end() + 40]) and not re.search(
-                        r"\b(will|aim|target|plan)\b|hedef|amaçl|taahhüt",
-                        s[pm.end() : pm.end() + 80],
-                        re.I,
-                    ):
-                        continue  # an achievement ("we reduced ... by 22%"), not a target
-                    y = _target_year_near(s, pm.start(), lang, after=b_year, avoid=claimed_years)
-                    win = s[max(0, pm.start() - 150) : pm.end() + 60]
-                    found.append((TargetType.REDUCTION, pct, y, win))
-                    break
-            for kind, pct, year, ctx in found:
+                found += [
+                    (TargetType.REDUCTION, *t)
+                    for t in _reduction_targets(s, lang, b_year, claimed_years)
+                ]
+            for kind, pct, year, base, scopes, intensity in found:
                 if year is None or (kind == TargetType.RENEWABLE and not pct):
                     continue
-                scopes = _scopes_near(ctx) if kind == TargetType.REDUCTION else []
-                key = (kind, pct, year)
-                if key in seen:
-                    # same target restated elsewhere: keep the first, fill a missing base year
-                    prev = seen[key]
-                    if prev.base_year is None and b_year and kind == TargetType.REDUCTION:
-                        prev.base_year = b_year
+                # same target restated elsewhere: keep the first, fill a missing base year.
+                # Equal numbers for disjoint scopes are separate targets.
+                same = seen.setdefault((kind, pct, year), [])
+                prev = next(
+                    (t for t in same if not (scopes and t.scopes) or set(scopes) & set(t.scopes)),
+                    None,
+                )
+                if prev:
+                    if prev.base_year is None:
+                        prev.base_year = base
                     continue
                 t = Target(
                     type=kind,
                     scopes=scopes,
                     target_pct=pct,
-                    base_year=b_year if kind == TargetType.REDUCTION else None,
+                    base_year=base,
                     target_year=year,
-                    intensity=bool(INTENSITY.search(ctx)) and kind == TargetType.REDUCTION,
+                    intensity=intensity,
                     text=s[:400],
                     page=page.number,
                 )
-                seen[key] = t
+                same.append(t)
                 targets.append(t)
     return targets
